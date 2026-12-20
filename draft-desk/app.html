@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Writing Doctor | Draft Desk</title>
-<meta content="Draft Desk: write in your own editor, send a tutor tool with your writing to your own AI chat, and keep the feedback beside your draft while you revise." name="description"/>
+<title>Writing Doctor</title>
+<meta content="Writing Doctor: write in your own editor, send a writing check with your writing to your own AI chat, and keep the feedback beside your draft while you revise." name="description"/>
 <script src="js/theme.js"></script>
 <link href="css/draft-desk.css" rel="stylesheet"/>
 </head>
@@ -13,23 +13,23 @@
 
 <!-- Top bar: the draft, its version and the few actions used all the time. -->
 <header class="dd-bar">
-  <strong class="dd-home-name">Writing Doctor</strong>
+  <strong data-label="app-name" class="dd-home-name">Writing Doctor</strong>
   <button class="dd-btn dd-btn-quiet" id="dd-drafts-btn" type="button" data-icon="back" title="All your drafts">All drafts</button>
   <label class="dd-sr" for="dd-piece-title">Title of this draft</label>
   <input class="dd-title" id="dd-piece-title" type="text" maxlength="120" placeholder="Title of this draft"/>
-  <span class="dd-vbadge" id="dd-version-badge" title="Versions are saved when you choose Save version and each time you send writing to the tutor"></span>
+  <span class="dd-vbadge" id="dd-version-badge" title="Versions are saved when you choose Save version and each time you send writing to the coach"></span>
   <span class="dd-saved" id="dd-saved" aria-live="polite"></span>
   <span class="dd-bar-gap"></span>
   <button class="dd-btn dd-btn-quiet" id="dd-unfold" type="button" hidden title="Show the tabs again">Show tabs &#9662;</button>
   <button class="dd-btn dd-btn-primary" id="dd-save" type="button" data-icon="save" title="Save this draft as a new version (Ctrl+S)">Save version</button>
   <button id="dd-running" class="dd-btn dd-btn-primary" hidden>View progress</button>
   <div class="dd-menu-wrap">
-    <button class="dd-btn" id="dd-help-btn" type="button" data-icon="help" aria-haspopup="menu" aria-expanded="false" aria-controls="dd-help-menu" title="How to use Draft Desk, and About (F1 opens the guide)">Help &#9662;</button>
+    <button class="dd-btn" id="dd-help-btn" type="button" data-icon="help" aria-haspopup="menu" aria-expanded="false" aria-controls="dd-help-menu" title="How to use Writing Doctor, and About (F1 opens the guide)">Help &#9662;</button>
     <div class="dd-menu" id="dd-help-menu" role="menu" aria-label="Help" hidden>
-      <a role="menuitem" id="dd-guide-link" href="guide.html" target="_blank" rel="noopener">How to use Draft Desk <kbd>F1</kbd></a>
-      <button type="button" role="menuitem" id="dd-check-open">Check for new versions</button>
+      <a role="menuitem" id="dd-guide-link" href="guide.html" target="_blank" rel="noopener">How to use Writing Doctor <kbd>F1</kbd></a>
+      <button type="button" role="menuitem" id="dd-check-open">Update information</button>
       <div class="dd-ctx-sep" role="separator"></div>
-      <button type="button" role="menuitem" id="dd-about-open">About Draft Desk</button>
+      <button type="button" role="menuitem" data-label="about-app" id="dd-about-open">About Writing Doctor</button>
     </div>
   </div>
   <button class="dd-btn dd-btn-quiet" id="dd-settings-btn" type="button" aria-haspopup="dialog" data-icon="gear" title="Settings for all your drafts">Settings</button>
@@ -42,11 +42,11 @@
   <form method="dialog"><button class="dd-btn dd-btn-primary">Done</button></form>
 </dialog>
 <!-- Tabs, Word style. File, Draft and Versions have a ribbon of buttons under them. -->
-<nav class="dd-tabs-bar" id="dd-tabs-bar" aria-label="Draft Desk">
-  <div class="dd-tabs" role="tablist" aria-label="Draft Desk tabs">
+<nav class="dd-tabs-bar" id="dd-tabs-bar" aria-label="Writing Doctor">
+  <div class="dd-tabs" role="tablist" aria-label="Writing Doctor tabs">
     <button class="dd-tab" role="tab" data-feature="tab-file" id="dd-tab-file" aria-selected="false" type="button" tabindex="-1">File</button>
     <button class="dd-tab" role="tab" data-feature="tab-draft" id="dd-tab-draft" aria-selected="true" type="button">Write</button>
-    <button class="dd-tab" role="tab" data-feature="tab-ask" id="dd-tab-ask" aria-controls="dd-panel-ask" aria-selected="false" type="button" tabindex="-1">Ask tutor</button>
+    <button class="dd-tab" role="tab" data-feature="tab-ask" data-label="review" id="dd-tab-ask" aria-controls="dd-panel-ask" aria-selected="false" type="button" tabindex="-1">Writing checks</button>
     <button class="dd-tab" role="tab" data-feature="tab-paste" id="dd-tab-paste" aria-controls="dd-paste-page" aria-selected="false" type="button" tabindex="-1">Paste reply</button>
     <button class="dd-tab" role="tab" data-feature="tab-feedback" id="dd-tab-feedback" aria-controls="dd-panel-feedback" aria-selected="false" type="button" tabindex="-1">Feedback <span class="dd-badge" id="dd-feedback-count"></span></button>
 
@@ -89,14 +89,14 @@
         <button type="button" class="dd-rbb" data-icon="save" data-act="saveVersion" title="Save this draft as a new version (Ctrl+S)">Save version</button>
         <button type="button" class="dd-rbb" data-icon="word" data-act="downloadDocx" title="Download this draft for Word (.docx)">Word file</button>
         <button type="button" class="dd-rbb" data-icon="markdown" data-act="downloadMd" title="Download this draft as Markdown (.md)">Markdown</button>
-        <button type="button" class="dd-rbb" data-icon="send" data-act="draftFile" title="Save this draft's text as one .draftdesk file to send to a teacher or open on another computer (no versions or feedback)">Draft file</button>
+        <button type="button" class="dd-rbb" data-icon="send" data-act="draftFile" title="Save this draft's text as one .draftdesk file to send to a colleague or open on another computer (no versions or feedback)">Draft file</button>
       </div>
       <span class="dd-rb-cap">Save</span>
     </div>
     <div class="dd-rb-group" data-feature="file-record">
       <div class="dd-rb-btns">
         <button type="button" class="dd-rbb" data-icon="record" data-act="record" title="Download the AI-use record for this draft (.md)">AI-use record</button>
-        <button type="button" class="dd-rbb" data-icon="report" data-act="viewReport" title="A page about this draft for you or your teacher: changes, mistakes, feedback and what you did">Analysis report</button>
+        <button type="button" class="dd-rbb" data-icon="report" data-act="viewReport" title="A page about this draft for you or a colleague: changes, mistakes, feedback and what you did">Analysis report</button>
         <button type="button" class="dd-rbb dd-rbb-danger" data-icon="trash" data-act="deleteDraft" title="Move this draft to Recently deleted">Delete draft</button>
       </div>
       <span class="dd-rb-cap">Record</span>
@@ -166,14 +166,14 @@
         <button type="button" class="dd-rbb" data-icon="list" id="dd-history-toggle" data-act="showHistory" aria-controls="dd-compare" aria-expanded="true" title="Show every step: versions, what you sent and the feedback">Show history</button>
         <button type="button" class="dd-rbb" id="dd-view-record" data-icon="record" data-act="viewRecord" title="Read the AI-use record for this draft here, then print it or save it">View record</button>
         <button type="button" class="dd-rbb" data-icon="markdown" data-act="record" title="Download the AI-use record for this draft (.md)">Download record</button>
-        <button type="button" class="dd-rbb" id="dd-view-report" data-icon="report" data-act="viewReport" title="A page about this draft for you or your teacher: changes, mistakes, feedback and what you did">Analysis report</button>
+        <button type="button" class="dd-rbb" id="dd-view-report" data-icon="report" data-act="viewReport" title="A page about this draft for you or a colleague: changes, mistakes, feedback and what you did">Analysis report</button>
       </div>
       <span class="dd-rb-cap">History</span>
     </div>
   </div>
 </div>
 
-<div class="dd-narrow-note" role="note">Draft Desk is designed for a laptop or desktop screen. On a small screen the draft and the tutor panel are shown one above the other.</div>
+<div class="dd-narrow-note" role="note">Writing Doctor is designed for a laptop or desktop screen. On a small screen the draft and the coach panel are shown one above the other.</div>
 
 <main class="dd-main" id="dd-main" data-tab="draft">
   <section class="dd-pane dd-draft" id="dd-draft-pane" aria-label="Your draft">
@@ -215,9 +215,9 @@
       <button type="button" role="menuitem" data-cmd="quote">Block quote</button>
       <button type="button" role="menuitem" data-cmd="clear">Clear formatting</button>
       <div class="dd-ctx-sep" role="separator"></div>
-      <button type="button" role="menuitem" data-cmd="askSelection" data-needs-selection>Ask the tutor about this selection</button>
+      <button type="button" role="menuitem" data-cmd="askSelection" data-needs-selection>Check this selection</button>
       <button type="button" role="menuitem" data-cmd="editFocus">Edit in focus</button>
-      <button type="button" role="menuitem" data-cmd="askParagraph">Ask the tutor about this paragraph</button>
+      <button type="button" role="menuitem" data-cmd="askParagraph">Check this paragraph</button>
       <button type="button" role="menuitem" data-cmd="related">Show related feedback</button>
       <button type="button" role="menuitem" data-cmd="readParagraph">Read this paragraph aloud</button>
       <button type="button" role="menuitem" data-cmd="snapshot">Save version <kbd>Ctrl+S</kbd></button>
@@ -226,11 +226,11 @@
     <p class="dd-editor-note" id="dd-editor-note">Only you write here. Feedback from the AI stays beside your draft. Shift + right-click for spelling suggestions.</p>
   </section>
 
-  <div class="dd-splitter" id="dd-splitter" role="separator" tabindex="0" aria-orientation="vertical" aria-controls="dd-draft-pane" aria-label="Resize the draft and tutor panels" aria-valuemin="25" aria-valuemax="75" aria-valuenow="55" title="Drag to resize. Arrow keys also work; double-click to reset."></div>
+  <div class="dd-splitter" id="dd-splitter" role="separator" tabindex="0" aria-orientation="vertical" aria-controls="dd-draft-pane" aria-label="Resize the draft and coach panels" aria-valuemin="25" aria-valuemax="75" aria-valuenow="55" title="Drag to resize. Arrow keys also work; double-click to reset."></div>
 
-  <section class="dd-pane dd-side" aria-label="Tutor">
+  <section class="dd-pane dd-side" aria-label="Writing coach">
     <div class="dd-panel" role="tabpanel" id="dd-panel-ask" aria-labelledby="dd-tab-ask" hidden>
-      <div class="dd-head dd-head-ask"><strong>Ask the tutor</strong><span>Choose a tool, then send your writing</span></div>
+      <div class="dd-head dd-head-ask"><strong>Writing checks</strong><span>Choose one check. You make every revision.</span></div>
       <ol class="dd-stepper" id="dd-stepper" aria-label="Steps">
         <li><button type="button" data-step="1"><span class="dd-step">1</span> Tool</button></li>
         <li><button type="button" data-step="2"><span class="dd-step">2</span> What to send</button></li>
@@ -239,11 +239,11 @@
       </ol>
       <div class="dd-wiz-content" id="dd-wiz-content">
         <div class="dd-wiz" data-wiz="1">
-          <h2 class="dd-step-title">Which kind of help do you want?</h2>
-          <div class="dd-tools" id="dd-tools" role="radiogroup" aria-label="Tutor tool"></div>
+          <h2 class="dd-step-title">Choose a writing check</h2>
+          <div class="dd-tools" id="dd-tools" role="radiogroup" aria-label="Writing check"></div>
         </div>
         <div class="dd-wiz" data-wiz="2" hidden>
-          <h2 class="dd-step-title">What should the tutor look at?</h2>
+          <h2 class="dd-step-title">Select your writing</h2>
           <div class="dd-scope-cards">
             <label id="dd-topic-choice" class="dd-scope-card" hidden><input type="radio" name="dd-scope" value="topic"/> <strong>A topic or question</strong><span class="dd-small">Start a conversation without sending your draft.</span></label>
             <label class="dd-scope-card"><input type="radio" name="dd-scope" value="selection" checked/> <strong>The passage I select</strong><span class="dd-small">Highlight it in your draft on the left. You can change the selection while this step is open.</span></label>
@@ -251,7 +251,7 @@
           </div>
           <textarea id="dd-topic" aria-label="Topic or question" rows="3" placeholder="What would you like to think through?" hidden></textarea>
           <p class="dd-scope-status" id="dd-scope-status" aria-live="polite"></p>
-          <label class="dd-check" id="dd-revision-wrap" hidden><input type="checkbox" id="dd-revision"/> This is a revision: include the version I sent last time with this tool, so the tutor can review my attempt</label>
+          <label class="dd-check" id="dd-revision-wrap" hidden><input type="checkbox" id="dd-revision"/> This is a revision: include the version I sent last time with this tool, so the coach can review my attempt</label>
           <div id="dd-exclusions" hidden>
             <strong>Leave out of this review</strong>
             <label><input type="checkbox" id="dd-first"/> Opening paragraph or question</label>
@@ -262,31 +262,31 @@
           <ul class="dd-warnings" id="dd-warnings" aria-live="polite"></ul>
         </div>
         <div class="dd-wiz" data-wiz="3" hidden>
-          <h2 class="dd-step-title">Check the options for this draft</h2>
-          <p class="dd-small">These go into the prompt so the tutor can pitch its help right.</p>
+          <h2 class="dd-step-title">Review settings</h2>
+          <p class="dd-small">These go into the prompt so the coach can pitch its help right.</p>
           <dl class="dd-optsum" id="dd-optsum"></dl>
           <p><button class="dd-btn dd-btn-quiet dd-btn-small" id="dd-settings-link" type="button">Change in Options</button></p>
           <p class="dd-small" id="dd-settings-summary" hidden></p>
           <div class="dd-extras" id="dd-extras" data-feature="ask-extras" hidden>
             <strong>Extras for this request</strong>
             <p class="dd-small">New and still being tested, so they are off unless you tick them, and they go back to off after each request.</p>
-            <label class="dd-check" id="dd-x-reply-wrap"><input type="checkbox" id="dd-x-reply"/> Ask for a short summary at the end of the reply. Draft Desk keeps it with your feedback, so you can send it with a later request.</label>
-            <label class="dd-check" id="dd-x-prev-wrap"><input type="checkbox" id="dd-x-prev"/> <span id="dd-x-prev-label">Include a short summary of earlier feedback, so the tutor knows what you were working on.</span></label>
+            <label class="dd-check" id="dd-x-reply-wrap"><input type="checkbox" id="dd-x-reply"/> Ask for a short summary at the end of the reply. Writing Doctor keeps it with your feedback, so you can send it with a later request.</label>
+            <label class="dd-check" id="dd-x-prev-wrap"><input type="checkbox" id="dd-x-prev"/> <span id="dd-x-prev-label">Include a short summary of earlier feedback, so the coach knows what you were working on.</span></label>
             <div class="dd-x-prev" id="dd-x-prev-box" hidden>
               <label class="dd-small" for="dd-x-prev-pick">Which summary</label>
               <select id="dd-x-prev-pick"></select>
               <label class="dd-small" for="dd-x-prev-text">What will be sent (you can change or shorten it)</label>
               <textarea id="dd-x-prev-text" rows="7" spellcheck="true"></textarea>
             </div>
-            <label class="dd-check" id="dd-x-paras-wrap"><input type="checkbox" id="dd-x-paras"/> Number my paragraphs ([P1], [P2] &hellip;) so the tutor can say where each point is. Draft Desk adds the numbers only to what it sends, not to your draft.</label>
+            <label class="dd-check" id="dd-x-paras-wrap"><input type="checkbox" id="dd-x-paras"/> Number my paragraphs ([P1], [P2] &hellip;) so the coach can say where each point is. Writing Doctor adds the numbers only to what it sends, not to your draft.</label>
           </div>
         </div>
         <div class="dd-wiz" data-wiz="4" hidden>
           <h2 class="dd-step-title" id="dd-step3-title">Copy the prompt into your AI chat</h2>
           <div class="dd-send">
-            <button class="dd-btn dd-btn-primary" id="dd-send-direct" type="button" hidden>Send to the tutor</button>
+            <button class="dd-btn dd-btn-primary" id="dd-send-direct" type="button" hidden>Send to AI</button>
             <button class="dd-btn dd-btn-primary" id="dd-copy-open" type="button">Copy and open ChatGPT</button>
-            <button class="dd-btn" id="dd-copy" type="button">Copy prompt</button>
+            <button class="dd-btn" data-label="copy" id="dd-copy" type="button">Copy prompt</button>
             <button class="dd-btn" id="dd-download-prompt" type="button">Save prompt as a file</button>
           </div>
           <p class="dd-status" id="dd-send-status" role="status" aria-live="polite"></p>
@@ -296,7 +296,7 @@
           <p class="dd-small" id="dd-send-help"></p>
           <p class="dd-small">How you use AI: <span id="dd-ai-summary"></span> <button class="dd-linkbtn" id="dd-ai-link" type="button">Change</button></p>
         </div>
-        <p class="dd-small dd-privacy">Follow your course rules on AI use. Do not include names or private information in what you send.</p>
+        <p class="dd-small dd-privacy">Follow your organisation’s rules on AI use. Leave out names and confidential details.</p>
         <p class="dd-small dd-version" id="dd-version"></p>
       </div>
       <div class="dd-wiz-nav">
@@ -338,7 +338,7 @@
         <div>
           <p id="dd-chat-note" class="dd-small"></p>
           <textarea id="dd-chat-input" rows="2" aria-label="Your reply" placeholder="Type your reply…"></textarea>
-          <textarea id="dd-chat-paste" rows="2" aria-label="Tutor reply" placeholder="Paste the tutor’s answer here…" hidden></textarea>
+          <textarea id="dd-chat-paste" rows="2" aria-label="Coach reply" placeholder="Paste the coach’s answer here…" hidden></textarea>
           <div class="dd-chat-actions">
             <button type="button" class="dd-btn dd-btn-small" id="dd-chat-summary">Ask for a summary</button>
             <span class="dd-status" id="dd-chat-status" role="status"></span>
@@ -369,7 +369,7 @@
       </div>
       <details class="dd-copies" id="dd-copies" hidden>
         <summary class="dd-step-title">Earlier copies<span id="dd-copies-count"></span></summary>
-        <p class="dd-small">While you write, Draft Desk keeps a copy of your text every few minutes, the last 20, on this computer only. They are a safety net for text lost between versions, such as after a bad paste. They are not versions: they are not in backups or the AI-use record. Going back to one saves your draft now as a version first.</p>
+        <p class="dd-small">While you write, Writing Doctor keeps a copy of your text every few minutes, the last 20, on this computer only. They are a safety net for text lost between versions, such as after a bad paste. They are not versions: they are not in backups or the AI-use record. Going back to one saves your draft now as a version first.</p>
         <ol class="dd-copies-list" id="dd-copies-list"></ol>
       </details>
       <h2 class="dd-step-title" id="dd-history-heading">History</h2>
@@ -393,7 +393,7 @@
         <select id="dd-paste-for"></select>
         <label id="dd-paste-title-row" hidden>Title (optional) <input id="dd-paste-title" maxlength="100" placeholder="e.g. Seminar notes"/></label>
       </div>
-      <textarea id="dd-paste-text" rows="16" aria-label="Feedback to save" placeholder="Paste feedback or a Draft Desk summary here."></textarea>
+      <textarea id="dd-paste-text" rows="16" aria-label="Feedback to save" placeholder="Paste feedback or a Writing Doctor summary here."></textarea>
       <div class="dd-paste-row">
         <button class="dd-btn dd-btn-quiet" id="dd-paste-clear" type="button" title="Empty the box and start again">Clear</button>
         <button class="dd-btn dd-btn-primary" id="dd-paste-save" type="button">Save feedback</button>
@@ -449,13 +449,13 @@
       <p class="dd-small">These apply to <strong id="dd-options-title"></strong> only. Settings (top right) hold what applies to all your drafts.</p>
       <section class="dd-sheet-section">
         <h2>Project</h2>
-        <p class="dd-small">The course, module or assignment this draft belongs to. The Drafts page can sort and show your drafts by project. It is not sent to the tutor.</p>
+        <p class="dd-small">The project or client this draft belongs to. The Drafts page can sort and show your drafts by project. It is not sent to the coach.</p>
         <label class="dd-block">Project
           <input id="dd-project" type="text" maxlength="80" list="dd-project-names" placeholder="For example, History module 2"/>
         </label>
       </section>
       <section class="dd-sheet-section">
-        <h2>For the tutor</h2>
+        <h2>Professional context</h2>
         <p class="dd-small">These go into every prompt you send from this draft.</p>
         <div class="dd-grid">
           <label>Level
@@ -465,7 +465,7 @@
             <span class="dd-small" id="dd-level-about"></span>
           </label>
           <label>Subject
-            <input id="dd-subject" type="text" maxlength="80" placeholder="For example, nursing or history"/>
+            <input id="dd-subject" type="text" maxlength="80" placeholder="For example, a client briefing"/>
           </label>
           <label>Task type
             <select id="dd-task">
@@ -498,12 +498,12 @@
         <label class="dd-block">What are you worried about? <span class="dd-small">(optional)</span>
           <input id="dd-focus" type="text" maxlength="200" placeholder="For example, I'm not sure my argument is clear"/>
         </label>
-        <label class="dd-block">Assignment brief <span class="dd-small">(optional: the tutor uses it as context and does not review it)</span>
+        <label class="dd-block">Document brief <span class="dd-small">(optional: the coach uses it as context and does not review it)</span>
           <textarea id="dd-brief" rows="4" placeholder="Paste the question or brief."></textarea>
         </label>
         <fieldset class="dd-sub">
           <legend>What will you bring back?</legend>
-          <label><input type="radio" name="dd-return" value="feedback" checked/> The tutor's feedback</label>
+          <label><input type="radio" name="dd-return" value="feedback" checked/> The coach's feedback</label>
           <label><input type="radio" name="dd-return" value="summary"/> A summary of the whole conversation</label>
         </fieldset>
       </section>
@@ -546,7 +546,7 @@
         <label class="dd-block">Title
           <input id="dd-new-title" type="text" maxlength="120" placeholder="For example, Essay 2: attendance and timetables"/>
         </label>
-        <label class="dd-block">Project <span class="dd-small">(optional: the course, module or assignment this draft belongs to)</span>
+        <label class="dd-block">Project <span class="dd-small">(optional: the project or client this draft belongs to)</span>
           <input id="dd-new-project" type="text" maxlength="80" list="dd-project-names" placeholder="For example, History module 2"/>
         </label>
         <label class="dd-block">Paste the text you are working on <span class="dd-small">(optional: you can also start with an empty page)</span>
@@ -561,7 +561,7 @@
         <p class="dd-small">Pasted text is saved as version v0 of the new draft.</p>
         <section class="dd-practice" id="dd-new-practice" aria-labelledby="dd-practice-heading">
           <h3 id="dd-practice-heading">Or start from a practice draft</h3>
-          <p class="dd-small">Made-up writing with the kinds of problem students often have, at GCSE, A level and university level. Try a tutor tool on one before you send your own work: it is not anyone's real work, so you can send it to any AI. Each says what a good tutor should notice, so you can check the tutor afterwards.</p>
+          <p class="dd-small">Try a fictional workplace document before sharing any of your own writing.</p>
           <div class="dd-practice-list" id="dd-practice-list"></div>
         </section>
       </form>
@@ -613,7 +613,7 @@
 <div class="dd-settings-page" id="dd-settings" role="dialog" aria-modal="true" aria-labelledby="dd-settings-heading" hidden>
   <div class="dd-set-header">
     <h1 id="dd-settings-heading">Settings <span class="dd-set-for">for all drafts</span></h1>
-    <button class="dd-btn dd-btn-quiet dd-btn-small" id="dd-set-options" type="button" title="Project, tutor settings and how the draft that is open looks">This draft&rsquo;s options</button>
+    <button class="dd-btn dd-btn-quiet dd-btn-small" id="dd-set-options" type="button" title="Project, coach settings and how the draft that is open looks">This draft&rsquo;s options</button>
     <span class="dd-bar-gap"></span>
     <span class="dd-small dd-set-saved">Changes are saved as you make them</span>
     <button class="dd-btn dd-btn-primary" data-close type="button" data-icon="close">Close</button>
@@ -634,24 +634,24 @@
           </select>
         </label>
       </div>
-      <p class="dd-small">Only changes the screen. Downloads, Word files and what is sent to the tutor stay the same. Both keep the same draft, so you can switch at any time. The Word-like one shows bold, headings, lists, tables and footnotes as they look, with no marks.</p>
+      <p class="dd-small">Only changes the screen. Downloads, Word files and what is sent to the coach stay the same. Both keep the same draft, so you can switch at any time. The Word-like one shows bold, headings, lists, tables and footnotes as they look, with no marks.</p>
     </section>
     <section class="dd-sheet-section dd-set-group" id="dd-set-word" data-feature="set-word">
       <h2>Word and clipboard</h2>
-      <p class="dd-small">When you paste text with formatting, such as from Word, Draft Desk asks how to paste it. If you ticked "Don't ask again", this brings the question back.</p>
+      <p class="dd-small">When you paste text with formatting, such as from Word, Writing Doctor asks how to paste it. If you ticked "Don't ask again", this brings the question back.</p>
       <button type="button" class="dd-btn dd-btn-quiet" id="dd-paste-reset">Ask again before rich paste</button>
     </section>
     <section class="dd-sheet-section dd-set-group" id="dd-set-diag" data-feature="set-diag">
       <h2>Connection diagnostics</h2>
-      <p class="dd-small">Direct requests stay in Draft Desk history. Signing in with ChatGPT does not create a chat in your sidebar. Local diagnostics include timing, provider and counts. They exclude writing, replies and keys.</p>
+      <p class="dd-small">Direct requests stay in Writing Doctor history. Signing in with ChatGPT does not create a chat in your sidebar. Local diagnostics include timing, provider and counts. They exclude writing, replies and keys.</p>
       <button type="button" class="dd-btn dd-btn-quiet" id="dd-logs">View or export log</button>
     </section>
     <section class="dd-sheet-section dd-set-group" id="dd-ai-section" data-feature="set-ai">
       <h2>How you use AI</h2>
       <fieldset class="dd-sub dd-ai-modes">
-        <legend class="dd-sr">How Draft Desk reaches the AI</legend>
-        <label class="dd-ai-mode"><input type="radio" name="dd-ai-mode" value="paste"/> <strong>Copy and paste</strong> <span class="dd-small">(recommended) Draft Desk copies the prompt and opens your own AI chat. You paste the reply back. Nothing is sent from Draft Desk.</span></label>
-        <label class="dd-ai-mode"><input type="radio" name="dd-ai-mode" value="signin"/> <strong>Sign in with an AI service</strong> <span class="dd-small">OpenRouter (free and paid models), or your ChatGPT Plus or Pro plan in the desktop app. Draft Desk sends the prompt for you and the reply appears under Feedback.</span></label>
+        <legend class="dd-sr">How Writing Doctor reaches the AI</legend>
+        <label class="dd-ai-mode"><input type="radio" name="dd-ai-mode" value="paste"/> <strong>Copy and paste</strong> <span class="dd-small">(recommended) Writing Doctor copies the prompt and opens your own AI chat. You paste the reply back. Nothing is sent from Writing Doctor.</span></label>
+        <label class="dd-ai-mode"><input type="radio" name="dd-ai-mode" value="signin"/> <strong>Sign in with an AI service</strong> <span class="dd-small">OpenRouter (free and paid models), or your ChatGPT Plus or Pro plan in the desktop app. Writing Doctor sends the prompt for you and the reply appears under Feedback.</span></label>
         <label class="dd-ai-mode"><input type="radio" name="dd-ai-mode" value="apikey"/> <strong>Use an API key</strong> <span class="dd-small">Your own key for OpenAI, Anthropic, Google or OpenRouter, or a model on your own computer (Ollama).</span></label>
       </fieldset>
 
@@ -672,7 +672,7 @@
             <input id="dd-chat-url" type="url" maxlength="300" placeholder="https://…"/>
           </label>
         </div>
-        <p class="dd-small">"Copy and open" copies the prompt and opens a new chat in your browser. Paste it there (Ctrl+V), and paste the tutor's reply back under Feedback.</p>
+        <p class="dd-small">"Copy and open" copies the prompt and opens a new chat in your browser. Paste it there (Ctrl+V), and paste the coach's reply back under Feedback.</p>
       </div>
 
       <div class="dd-ai-box" id="dd-ai-signin" hidden>
@@ -681,7 +681,7 @@
           <label><input type="radio" name="dd-signin-provider" value="chatgpt"/> <span id="dd-cg-label">ChatGPT</span></label>
         </div>
         <div id="dd-or-box">
-          <p class="dd-small">OpenRouter gives one account for many AI models, including some free ones. Signing in gives Draft Desk a key tied to your account, which you can limit or delete on OpenRouter.</p>
+          <p class="dd-small">OpenRouter gives one account for many AI models, including some free ones. Signing in gives Writing Doctor a key tied to your account, which you can limit or delete on OpenRouter.</p>
           <p class="dd-ai-state" id="dd-or-state"></p>
           <div class="dd-sheet-buttons">
             <button class="dd-btn dd-btn-primary" id="dd-or-signin" type="button">Sign in with OpenRouter</button>
@@ -744,7 +744,7 @@
         <p class="dd-status" id="dd-api-msg" role="status" aria-live="polite"></p>
       </div>
 
-      <p class="dd-note" id="dd-ai-safety" hidden>With sign-in or an API key, Draft Desk sends your writing and settings to that AI service, under its terms and privacy policy, and any cost is charged to your account there. These options are meant for adults, or for younger students with a parent's or guardian's agreement. Follow your course rules on AI use. If a request fails, you can always copy the prompt into a chat instead.</p>
+      <p class="dd-note" id="dd-ai-safety" hidden>With sign-in or an API key, Writing Doctor sends your writing and settings to that AI service, under its terms and privacy policy, and any cost is charged to your account there. These options are meant for adults, or for younger writers with a parent's or guardian's agreement. Follow your course rules on AI use. If a request fails, you can always copy the prompt into a chat instead.</p>
     </section>
     <section class="dd-sheet-section dd-set-group" id="dd-set-defaults" data-feature="set-defaults">
       <h2>Defaults for every draft</h2>
@@ -771,9 +771,9 @@
       <p class="dd-small" id="dd-storage-use" aria-live="polite"></p>
       <button id="dd-manage-storage" class="dd-btn" type="button">Manage storage</button>
       <h3 class="dd-h3">Automatic backup to a folder</h3>
-      <p class="dd-small" id="dd-autobackup-web">In the desktop app, Draft Desk can keep a backup of all your drafts in a folder you choose, such as a OneDrive, Google Drive or Dropbox folder, so it is copied to your other computers too. In a browser, use Back up all drafts at the top of the Drafts page.</p>
+      <p class="dd-small" id="dd-autobackup-web">In the desktop app, Writing Doctor can keep a backup of all your drafts in a folder you choose, such as a OneDrive, Google Drive or Dropbox folder, so it is copied to your other computers too. In a browser, use Back up all drafts at the top of the Drafts page.</p>
       <div id="dd-autobackup-desk" hidden>
-        <p class="dd-small">Draft Desk writes a ZIP named after this library when you save a version, switch libraries or close the app. It keeps the latest backup and up to 14 dated copies. Each holds every draft, with a readable copy of each draft's text, versions and AI-use record. Restore one with Restore a backup, at the top of the Drafts page.</p>
+        <p class="dd-small">Writing Doctor writes a ZIP named after this library when you save a version, switch libraries or close the app. It keeps the latest backup and up to 14 dated copies. Each holds every draft, with a readable copy of each draft's text, versions and AI-use record. Restore one with Restore a backup, at the top of the Drafts page.</p>
         <p class="dd-ai-state" id="dd-autobackup-state"></p>
         <div class="dd-sheet-buttons">
           <button class="dd-btn dd-btn-quiet" id="dd-autobackup-choose" type="button">Choose a folder…</button>
@@ -784,7 +784,7 @@
     </section>
     <section class="dd-sheet-section dd-set-group" id="dd-set-simple">
       <h2>Simple view</h2>
-      <p class="dd-small">The simple view hides parts of Draft Desk that a student does not need yet. Nothing is hidden for now: this is where a parent or teacher will later choose what to show. Untick a part to hide it while the simple view is on.</p>
+      <p class="dd-small">The simple view hides parts of Writing Doctor that a writer does not need yet. Nothing is hidden for now: this is where you will later choose what to show. Untick a part to hide it while the simple view is on.</p>
       <label class="dd-check"><input type="checkbox" id="dd-simple-on"/> Use the simple view</label>
       <div id="dd-feature-table" class="dd-feature-table"></div>
       <button class="dd-btn dd-btn-quiet dd-btn-small" id="dd-feature-reset" type="button">Show everything again</button>
@@ -809,7 +809,7 @@
   </div>
 </div>
 
-<!-- The analysis report: one page about this draft, for the student or a teacher. Shown in a frame
+<!-- The analysis report: one page about this draft, for the writer or a colleague. Shown in a frame
      with no scripts; Print and Save as a web page (the same page as one .html file). -->
 <div class="dd-overlay" id="dd-report" hidden>
   <div class="dd-sheet dd-report-sheet" role="dialog" aria-modal="true" aria-labelledby="dd-report-heading">
@@ -817,37 +817,37 @@
       <h1 id="dd-report-heading">Analysis report</h1>
       <span class="dd-bar-gap"></span>
       <button class="dd-btn dd-btn-small" id="dd-report-print" type="button">Print</button>
-      <button class="dd-btn dd-btn-small" id="dd-report-html" type="button" title="One .html file that opens in any browser, to keep or send to your teacher">Save as a web page</button>
+      <button class="dd-btn dd-btn-small" id="dd-report-html" type="button" title="One .html file that opens in any browser, to keep or send to a colleague">Save as a web page</button>
       <button class="dd-btn dd-btn-primary" data-close type="button">Close</button>
     </div>
-    <p class="dd-small dd-report-lead">Made from what Draft Desk has saved for this draft. Nothing is sent to an AI. You choose whether to share it.</p>
+    <p class="dd-small dd-report-lead">Made from what Writing Doctor has saved for this draft. Nothing is sent to an AI. You choose whether to share it.</p>
     <iframe class="dd-report-frame" id="dd-report-frame" title="Analysis report" sandbox="allow-same-origin allow-modals"></iframe>
   </div>
 </div>
 
-<!-- About Draft Desk (Help > About): version, new versions, what's new and what it is made with. -->
+<!-- About Writing Doctor (Help > About): version, new versions, what's new and what it is made with. -->
 <div class="dd-overlay" id="dd-about" hidden>
   <div class="dd-sheet dd-about" role="dialog" aria-modal="true" aria-labelledby="dd-about-heading">
     <div class="dd-sheet-head">
-      <h1 id="dd-about-heading">About Draft Desk</h1>
+      <h1 data-label="about-app" id="dd-about-heading">About Writing Doctor</h1>
       <span class="dd-bar-gap"></span>
       <button class="dd-btn dd-btn-primary" data-close type="button">Close</button>
     </div>
     <div class="dd-about-head">
-      <p class="dd-about-version"><strong>Draft Desk <span id="dd-about-version"></span></strong> <span class="dd-pill" id="dd-about-edition"></span></p>
+      <p class="dd-about-version"><strong>Writing Doctor <span id="dd-about-version"></span></strong> <span class="dd-pill" id="dd-about-edition"></span></p>
       <p class="dd-small" id="dd-about-release"></p>
-      <p>Write in your own editor, ask an AI tutor about your writing, and keep its feedback beside your draft. The tutor explains; you make every change yourself.</p>
+      <p>Write in your own editor, ask an AI coach about your writing, and keep its feedback beside your draft. The coach explains; you make every change yourself.</p>
     </div>
     <section class="dd-sheet-section">
       <h2>New versions</h2>
       <div class="dd-check-row">
-        <button class="dd-btn" id="dd-check-btn" type="button" title="Ask GitHub, where Draft Desk is published, for the newest version">Check for new versions</button>
-        <p class="dd-small" id="dd-check-line" aria-live="polite" hidden><span id="dd-check-text"></span> <a id="dd-check-link" href="https://markbeachill.github.io/tutorprompts/draft-desk/#desktop" target="_blank" rel="noopener" hidden>Download it from the website</a></p>
+        <button class="dd-btn" id="dd-check-btn" type="button" title="Ask GitHub, where Writing Doctor is published, for the newest version">Update information</button>
+        <p class="dd-small" id="dd-check-line" aria-live="polite" hidden><span id="dd-check-text"></span> <a id="dd-check-link" href="https://markbeachill.github.io/writing-doctor/#desktop" target="_blank" rel="noopener" hidden>Download it from the website</a></p>
       </div>
     </section>
     <section class="dd-sheet-section">
       <h2>What&rsquo;s new</h2>
-      <div class="dd-about-changes" data-dd-changes></div>
+      <p>Each writing check now keeps its name from selection through feedback.</p>
     </section>
     <section class="dd-sheet-section">
       <h2>Made with</h2>
@@ -855,16 +855,16 @@
         <li><strong>CodeMirror 6</strong>, Marijn Haverbeke and others: the editor. MIT licence.</li>
         <li><strong>Atkinson Hyperlegible Next</strong>, Braille Institute of America: the easy-to-read font. SIL Open Font License 1.1.</li>
         <li data-desktop-only hidden><strong>Electron</strong> and <strong>electron-builder</strong>: the desktop app and its installers. MIT licence.</li>
-        <li>The tutor prompts come from the <strong>AI Personal Tutor Toolkit</strong> by Mark Beachill.</li>
+        <li>The coach prompts come from <strong>TutorPrompts</strong> by Mark Beachill.</li>
       </ul>
-      <p class="dd-small"><a href="https://markbeachill.github.io/tutorprompts/draft-desk/" target="_blank" rel="noopener">Draft Desk website</a> · <a href="guide.html" target="_blank" rel="noopener">How to use Draft Desk</a> · <a href="https://github.com/markbeachill/tutorprompts" target="_blank" rel="noopener">Source on GitHub</a></p>
+      <p class="dd-small"><a href="https://markbeachill.github.io/writing-doctor/" target="_blank" rel="noopener">Writing Doctor website</a> · <a href="guide.html" target="_blank" rel="noopener">How to use Writing Doctor</a> · <a href="https://github.com/markbeachill/tutorprompts" target="_blank" rel="noopener">Source on GitHub</a></p>
     </section>
   </div>
 </div>
 
 <div class="dd-toast" id="dd-toast" role="status" aria-live="polite" hidden><span id="dd-toast-text"></span><button class="dd-btn dd-btn-small" id="dd-toast-action" type="button" hidden></button><button class="dd-toast-close" id="dd-toast-close" type="button" aria-label="Close message">&times;</button></div>
 
-<noscript><p class="dd-noscript">Draft Desk needs JavaScript. You can still <a href="../download/">download the prompt libraries</a> and use them in any AI chat.</p></noscript>
+<noscript><p class="dd-noscript">Writing Doctor needs JavaScript. You can still <a href="../download/">download the prompt libraries</a> and use them in any AI chat.</p></noscript>
 
 <script src="../prompt-libraries/app/app_prompts.js"></script>
 <script src="js/releases.js"></script>
@@ -892,6 +892,8 @@
 <script src="js/archive.js"></script>
 <script src="js/features.js"></script>
 <script src="js/icons.js"></script>
+<script src="js/product-labels.js"></script>
+<script src="js/catalogue.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* Draft Desk: the "How you use AI" settings and the connection to an AI service.
+/* Writing Doctor: the "How you use AI" settings and the connection to an AI service.
    Loaded in the browser as window.DraftDeskConnect; app.js creates one with create().
 
    - Copy and paste (default) needs nothing here but the chosen chat app.
@@ -94,7 +94,7 @@
       const model = modelFor(c);
       const out = { mode: c.mode, provider: c.provider, model, name: p ? p.name.replace(/ \(.*\)$/, "") : c.provider, ready: true, problem: "" };
       if (c.mode === "signin" && c.provider === "chatgpt") {
-        if (!desktop) Object.assign(out, { ready: false, problem: "Sign in with ChatGPT works in the Draft Desk desktop app only." });
+        if (!desktop) Object.assign(out, { ready: false, problem: "Sign in with ChatGPT works in the Writing Doctor desktop app only." });
         else if (!chatgpt.signedIn) Object.assign(out, { ready: false, problem: "Sign in with ChatGPT first, in Settings." });
         else if (!chatgpt.plan) Object.assign(out, { ready: false, problem: "Your ChatGPT sign-in does not allow plan use. Sign in again and allow it, or use an API key." });
       } else if (c.mode === "signin" && !secrets["signin:openrouter"]) {
@@ -206,7 +206,7 @@
       }
       sessionStorage.removeItem(OR_PENDING);
       history.replaceState(null, "", location.pathname + location.hash);
-      if (!pending) return { ok: false, message: "Draft Desk was not expecting a sign-in. Try Sign in with OpenRouter again from Settings." };
+      if (!pending) return { ok: false, message: "Writing Doctor was not expecting a sign-in. Try Sign in with OpenRouter again from Settings." };
       if (q.get("state") && q.get("state") !== pending.state) return { ok: false, message: "That sign-in did not match. Try again from Settings." };
       const res = await rawFetch(A.openRouterKeyExchange(code, pending.verifier));
       if (!res.ok || !res.data || !res.data.key) return { ok: false, message: A.errorText("openrouter", res.status, res.data) };
@@ -215,7 +215,7 @@
       s.mode = "signin";
       s.signinProvider = "openrouter";
       opts.save();
-      return { ok: true, message: "Signed in with OpenRouter. Draft Desk will send prompts to OpenRouter and put the replies under Feedback." };
+      return { ok: true, message: "Signed in with OpenRouter. Writing Doctor will send prompts to OpenRouter and put the replies under Feedback." };
     }
 
     // ------------------------------------------------------------ settings UI
@@ -254,13 +254,13 @@
       // Sign in
       document.querySelectorAll('input[name="dd-signin-provider"]').forEach((r) => (r.checked = r.value === s.signinProvider));
       const orIn = !!secrets["signin:openrouter"];
-      $("dd-or-state").textContent = orIn ? "Signed in. Draft Desk has a key tied to your OpenRouter account." : "Not signed in.";
+      $("dd-or-state").textContent = orIn ? "Signed in. Writing Doctor has a key tied to your OpenRouter account." : "Not signed in.";
       $("dd-or-signin").hidden = orIn;
       $("dd-or-signout").hidden = !orIn;
       $("dd-or-box").hidden = s.signinProvider !== "openrouter";
       $("dd-cg-box").hidden = s.signinProvider !== "chatgpt";
       if (!desktop) {
-        $("dd-cg-state").textContent = "Not available on the website. Sign in with ChatGPT works in the Draft Desk desktop app, which can receive the sign-in on your own computer.";
+        $("dd-cg-state").textContent = "Not available on the website. Sign in with ChatGPT works in the Writing Doctor desktop app, which can receive the sign-in on your own computer.";
         $("dd-cg-signin").hidden = true;
         $("dd-cg-signout").hidden = true;
         $("dd-cg-model-row").hidden = true;
@@ -295,7 +295,7 @@
       $("dd-ollama-web").textContent = A.ollamaWebHelp(location.origin);
       fillModelSelect($("dd-api-model"), apiC);
       $("dd-key-where").textContent = desktop
-        ? "Keys are kept by the Draft Desk app on this computer (encrypted where your system allows), never in backups."
+        ? "Keys are kept by the Writing Doctor app on this computer (encrypted where your system allows), never in backups."
         : "Keys are kept in this browser on this computer only, never in backups. Anyone using this browser could use them: use Forget key on a shared computer.";
     }
 
@@ -367,7 +367,7 @@
       });
       $("dd-or-signout").addEventListener("click", async () => {
         await setSecret("signin:openrouter", "");
-        msg("dd-signin-msg", "Signed out. To remove Draft Desk's key completely, delete it in your OpenRouter account under Keys.");
+        msg("dd-signin-msg", "Signed out. To remove Writing Doctor's key completely, delete it in your OpenRouter account under Keys.");
         render();
         opts.onChange();
       });

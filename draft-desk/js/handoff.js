@@ -1,16 +1,16 @@
-/* Draft Desk: the paste box (after ChordMusic's website paste box).
+/* Writing Doctor: the paste box (after ChordMusic's website paste box).
 
-   On the Draft Desk intro page (and the toolkit's home page) a student pastes a paragraph,
-   chooses what they want help with and presses Open in Draft Desk. The page keeps the text
+   On the Writing Doctor intro page (and the toolkit's home page) a student pastes a paragraph,
+   chooses what they want help with and presses Open in Writing Doctor. The page keeps the text
    in this browser tab's session storage (sessionStorage, which the browser clears when the
-   tab closes) and opens app.html#start. Draft Desk takes it once, makes a new draft with the
-   text as v0 and opens Ask tutor with that tool chosen. Nothing is sent anywhere: both pages
+   tab closes) and opens app.html#start. Writing Doctor takes it once, makes a new draft with the
+   text as v0 and opens Writing checks with that tool chosen. Nothing is sent anywhere: both pages
    are on this site and the text never leaves the browser.
 
    #practice opens New draft at the practice drafts instead.
 
    Pure apart from the small `give` and `take` helpers, which are passed the storage to use.
-   Tested by src/draft-desk/test-core.mjs (the tool codes must be Draft Desk tools). */
+   Tested by src/draft-desk/test-core.mjs (the tool codes must be Writing Doctor tools). */
 (function (root, factory) {
   const api = factory();
   if (typeof module === "object" && module.exports) module.exports = api;
@@ -20,25 +20,69 @@
 
   const KEY = "writingDoctor.handoff";
   const MAX_CHARS = 30000;
-  // A handoff older than this is ignored (the student came back to Draft Desk much later).
+  // A handoff older than this is ignored (the student came back to Writing Doctor much later).
   const MAX_AGE_MS = 30 * 60 * 1000;
 
-  // What the student can ask for, in plain words, and the Draft Desk tool for each.
+  // What the student can ask for, in plain words, and the Writing Doctor tool for each.
   const CHOICES = [
-    { tool: "WT4-S", label: "Find my mistakes, sentence by sentence (grammar, spelling, punctuation)" },
-    { tool: "WT3", label: "Does my paragraph get its idea across?" },
-    { tool: "WT2", label: "Make a sentence or paragraph clearer, step by step" },
-    { tool: "WT6", label: "My style: tone, wordiness, readability" },
-    { tool: "WT9", label: "Does it flow from one sentence to the next?" },
-    { tool: "ST2", label: "The structure of a whole piece" },
-  ];
+  {
+    "tool": "WT4-S",
+    "label": "Find my mistakes",
+    "choiceId": "mistakes"
+  },
+  {
+    "tool": "WT9",
+    "label": "Check sentence flow",
+    "choiceId": "flow"
+  },
+  {
+    "tool": "WT2",
+    "label": "Check sentence clarity",
+    "choiceId": "clarity"
+  },
+  {
+    "tool": "WT6",
+    "label": "Identify unnecessary words",
+    "choiceId": "wordiness"
+  },
+  {
+    "tool": "WT3",
+    "label": "Check a paragraph",
+    "choiceId": "paragraph"
+  },
+  {
+    "tool": "WT6",
+    "label": "Check my tone",
+    "choiceId": "tone"
+  },
+  {
+    "tool": "ST1",
+    "label": "Check paragraph structure",
+    "choiceId": "paragraphs"
+  },
+  {
+    "tool": "ST2",
+    "label": "Check document structure",
+    "choiceId": "structure"
+  },
+  {
+    "tool": "ST4",
+    "label": "Map my document",
+    "choiceId": "outline"
+  },
+  {
+    "tool": "WT10",
+    "label": "Identify sentence subjects",
+    "choiceId": "subjects"
+  }
+];
   const TOOLS = new Set(["WT4-S", "WT9", "WT2", "WT3", "WT6", "WT10", "ST1", "ST2", "ST4"]);
 
   /* The handoff for this text and tool, or an error in plain words. */
   function make(text, tool, now) {
     const t = String(text || "").replace(/\r\n?/g, "\n").trim();
     if (!/[\p{L}\d]/u.test(t)) return { error: "Paste a paragraph of your writing first." };
-    if (t.length > MAX_CHARS) return { error: "That is very long for the paste box. Open Draft Desk and start a new draft with it instead." };
+    if (t.length > MAX_CHARS) return { error: "That is very long for the paste box. Open Writing Doctor and start a new draft with it instead." };
     return { text: t, tool: TOOLS.has(tool) ? tool : CHOICES[0].tool, time: Number(now) || Date.now() };
   }
 
@@ -54,7 +98,7 @@
     const age = (Number(now) || Date.now()) - Number(h.time);
     if (!(age >= 0 && age <= MAX_AGE_MS)) return null;
     const ok = make(h.text, h.tool, h.time);
-    return ok.error ? null : {...ok, focus: String(h.focus || ""), audience: String(h.audience || "")};
+    return ok.error ? null : {...ok, choiceId: String(h.choiceId || ""), focus: String(h.focus || ""), audience: String(h.audience || "")};
   }
 
   // A title from the first words: "Pasted: Students need quiet places to work …".
