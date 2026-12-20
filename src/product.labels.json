@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "product": "writing-doctor",
+  "defaultLocale": "en-GB",
+  "apps": {
+    "writing-doctor-web": {
+      "default": "writing-doctor",
+      "libraries": [
+        "writing-doctor"
+      ],
+      "labels": {
+        "en-GB": {
+          "app-name": "Writing Doctor"
+        }
+      }
+    },
+    "writing-doctor-desktop": {
+      "default": "writing-doctor",
+      "libraries": [
+        "writing-doctor"
+      ],
+      "labels": {
+        "en-GB": {
+          "app-name": "Writing Doctor Desktop"
+        }
+      }
+    }
+  },
+  "libraries": {
+    "writing-doctor": {
+      "tools": {
+        "mistakes": {
+          "code": "WT4-S",
+          "icon": "M3 14 8 3l5 11M5 10h6M10 18l4 4 8-10"
+        },
+        "flow": {
+          "code": "WT9",
+          "icon": "M2 7Q6 2 12 7T22 7M2 12Q6 7 12 12T22 12M2 17Q6 12 12 17T22 17"
+        },
+        "clarity": {
+          "code": "WT2",
+          "icon": "M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6M7 10h6M10 7v6"
+        },
+        "wordiness": {
+          "code": "WT6",
+          "icon": "M9 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0M9 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 9l13 11M8 15 21 4"
+        },
+        "paragraph": {
+          "code": "WT3",
+          "icon": "M20 4H9a5 5 0 0 0 0 10h3M12 4v17M17 4v17"
+        },
+        "tone": {
+          "code": "WT6",
+          "icon": "M4 4h16v13H9l-5 4Z M8 9h8M8 12h5"
+        },
+        "practice": {
+          "code": "WT5-E",
+          "icon": "M4 12a8 8 0 1 1 2 6M4 6v6h6",
+          "requires": "mistakes",
+          "picker": "hidden"
+        },
+        "paragraphs": {
+          "code": "ST1",
+          "icon": "M3 4h18M3 8h14M3 15h18M3 19h12"
+        },
+        "structure": {
+          "code": "ST2",
+          "icon": "M3 3h18v5H3zM3 12h8v9H3zM15 12h6v9h-6z"
+        },
+        "outline": {
+          "code": "ST4",
+          "icon": "M3 5h17M7 10h12M7 15h10M3 20h17"
+        },
+        "subjects": {
+          "code": "WT10",
+          "icon": "M3 6h18M3 12h12M3 18h18M3 8h6M3 14h5"
+        }
+      },
+      "labels": {
+        "en-GB": {
+          "library-name": "Writing Doctor"
+        }
+      }
+    }
+  },
+  "labels": {
+    "en-GB": {
+      "review": "Writing checks",
+      "ai-role": "Writing coach",
+      "user-role": "Writer",
+      "document-name": "Document",
+      "feedback": "Writing feedback",
+      "tool.mistakes.title": "Find my mistakes",
+      "tool.mistakes.category": "Proofreading",
+      "tool.mistakes.description": "Spot spelling, grammar and punctuation issues, sentence by sentence.",
+      "tool.mistakes.focus": "Which mistakes need attention, and why?",
+      "tool.flow.title": "Check sentence flow",
+      "tool.flow.category": "Flow",
+      "tool.flow.description": "Follow the subject of each sentence to see where readers might lose the thread.",
+      "tool.flow.focus": "Where does a change of subject make the connection hard to follow?",
+      "tool.clarity.title": "Check sentence clarity",
+      "tool.clarity.category": "Clarity",
+      "tool.clarity.description": "Explore what makes a sentence difficult to understand, step by step.",
+      "tool.clarity.focus": "Which part could a reader interpret in more than one way?",
+      "tool.wordiness.title": "Identify unnecessary words",
+      "tool.wordiness.category": "Style",
+      "tool.wordiness.description": "Find places to save words while protecting essential detail.",
+      "tool.wordiness.focus": "Focus only on unnecessary words. Where could I cut words? Give me ideas only. Leave the shortening to me.",
+      "tool.paragraph.title": "Check a paragraph",
+      "tool.paragraph.category": "Flow",
+      "tool.paragraph.description": "Check whether one paragraph gets its main idea across.",
+      "tool.paragraph.focus": "What main point comes through, and where does the paragraph wander?",
+      "tool.tone.title": "Check my tone",
+      "tool.tone.category": "Style",
+      "tool.tone.description": "Consider how your words might sound to a colleague or client.",
+      "tool.tone.focus": "Focus only on tone. Where might my tone come across differently from what I intend?",
+      "tool.practice.title": "Learn from a mistake",
+      "tool.practice.category": "Proofreading",
+      "tool.practice.description": "Choose one finding from $tool.mistakes.title to understand and practise the correction.",
+      "tool.practice.focus": "Can we work through this one mistake interactively?",
+      "tool.paragraphs.title": "Check paragraph structure",
+      "tool.paragraphs.category": "Structure",
+      "tool.paragraphs.description": "Spot paragraphs that split an idea or try to do too much.",
+      "tool.paragraphs.focus": "How does each paragraph contribute to the document?",
+      "tool.structure.title": "Check document structure",
+      "tool.structure.category": "Structure",
+      "tool.structure.description": "Examine the order and balance of sections across a whole report.",
+      "tool.structure.focus": "Where might the order of sections confuse my reader?",
+      "tool.outline.title": "Map my document",
+      "tool.outline.category": "Structure",
+      "tool.outline.description": "Build a reverse outline to see what each part actually does.",
+      "tool.outline.focus": "What job does each section do in the draft as written?",
+      "tool.subjects.title": "Identify sentence subjects",
+      "tool.subjects.category": "Flow",
+      "tool.subjects.description": "Practise finding the subject of each sentence in your own writing.",
+      "tool.subjects.focus": "Help me identify the subjects before I test the flow.",
+      "open-app": "Open $app-name editor",
+      "continue-app": "Continue in $app-name editor",
+      "select-text": "Select your writing",
+      "options": "Review settings",
+      "copy": "Copy prompt and text",
+      "choose": "Choose a writing check",
+      "context": "Professional context",
+      "focus": "What would you like to examine?",
+      "practice": "$tool.practice.title",
+      "history-copy": "copied into your own AI chat",
+      "history-feedback": "the writing coach’s feedback",
+      "privacy": "Follow your organisation’s rules on AI use. Leave out names and confidential details."
+    }
+  }
+}
