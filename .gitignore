@@ -1,0 +1,7 @@
+.build/
+node_modules/
+
+.openai/
+.env
+.env.*
+*.zip

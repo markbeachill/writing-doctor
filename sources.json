@@ -1,0 +1,136 @@
+{
+  "commit": "04191bab41158bd659718665388cd19f820e3067",
+  "version": "4.5.0",
+  "tools": {
+    "WT4-S": {
+      "chat": {
+        "source": "docs/prompt-libraries/app/wt4_s_find_my_mistakes_sentence_by_sentence_app.md",
+        "upstream": "d1aa5e4956c0105d8a427ed18394aeec1ce94c635c307de5de699934cf0f04f0",
+        "assembled": "35d4b6a0c5eafe0a67fe4214cd5cc556517f8d8596d4332b9536bc16685fc51c"
+      },
+      "direct": {
+        "source": "docs/prompt-libraries/app/wt4_s_find_my_mistakes_sentence_by_sentence_app_direct.md",
+        "upstream": "ecec3d4e7ff69d10dc6f1df05378fa94a83f06d18ef94c3a05fc189da46e3926",
+        "assembled": "ba902224921e713032fb4c72efce5276f9f700d7ef85d09df2864be205f7f2c6"
+      }
+    },
+    "WT9": {
+      "chat": {
+        "source": "docs/prompt-libraries/app/wt9_flow_and_coherence_the_running_subject_app.md",
+        "upstream": "8c533c5b0b61b82d6e84fc932130aa104a41b9825b4e74e223fbef0a6413825a",
+        "assembled": "b2ffc380dd33344ff7467513d8975520306363ba9379f1c1a2d155cdfeb9b655"
+      },
+      "direct": {
+        "source": "docs/prompt-libraries/app/wt9_flow_and_coherence_the_running_subject_app_direct.md",
+        "upstream": "3530f4a3efd1f44dbf2bd6a3becc147836dd9f77904ae5877e30b908de17d5b2",
+        "assembled": "70cf58fc7676f52bf87aa2fadf43f0713fb8276bc194df5f2d1c8ae50a98f679"
+      }
+    },
+    "WT2": {
+      "chat": {
+        "source": "docs/prompt-libraries/app/wt2_clarity_clinic_app.md",
+        "upstream": "f3709013fe308ce4c172454cfd237c5de933dfbfbb4e33ea5523c8bfc6cad6b6",
+        "assembled": "93f63f76d719c6550efb9e04da39c127a0e41e68c9725ae5833b0f606615b40c"
+      },
+      "direct": {
+        "source": "docs/prompt-libraries/app/wt2_clarity_clinic_app_direct.md",
+        "upstream": "07fa583a7d8a42bb422e7cbd3d0eeb296f224a190c239713662c0813b52171be",
+        "assembled": "d7ceecce520cc79c062cbbbd2b2759bce73522f1fb10d75f2463c49cc4913957"
+      }
+    },
+    "WT3": {
+      "chat": {
+        "source": "docs/prompt-libraries/app/wt3_single_paragraph_analysis_app.md",
+        "upstream": "5b135536ed5652c32d47364726eb0f91f4325f50ed0d782768a8f704718544ac",
+        "assembled": "0c4c1bf09e9dcc08905346484f3a8d1d63498786f13ff0cf68a384f6e0bc93d5"
+      },
+      "direct": {
+        "source": "docs/prompt-libraries/app/wt3_single_paragraph_analysis_app_direct.md",
+        "upstream": "2f674ca269585fcfd31c635a6be0e13b3ef08c61a8057b76cec50f200e6a1616",
+        "assembled": "4f97e36aa7a0f5a3c76197f9c1b4914573effcf011160048d827db73db857c18"
+      }
+    },
+    "WT6": {
+      "chat": {
+        "source": "docs/prompt-libraries/app/wt6_style_and_clarity_review_app.md",
+        "upstream": "f863f2b5c11a0f8f51e5bc796461093b3b66fe903ef15f9ecfe96f96d81da54e",
+        "assembled": "e462e33c2c17fd861536fcec7cef3cd455fb54045863921e6a4ebaef0c3dd31c"
+      },
+      "direct": {
+        "source": "docs/prompt-libraries/app/wt6_style_and_clarity_review_app_direct.md",
+        "upstream": "b1d8fa82f09854c07bee0efa2d164a053477d6a558e75ab2e6eddca93161953a",
+        "assembled": "ab3e113219aee30c0657e99747e1d502681caf8e857a6a5284c58cd4d1275766"
+      }
+    },
+    "WT10": {
+      "chat": {
+        "source": "docs/prompt-libraries/app/wt10_learn_subjects_parsing_your_own_sentences_app.md",
+        "upstream": "80907b521352f52f47db3b4bcff985da7c9e02ef8a1c9f564b63f6400cfeeb3a",
+        "assembled": "4b9c3632335e27208910c5341ed0bfad9c427530d01d42b7bdcb6ed81749c23a"
+      },
+      "direct": {
+        "source": "docs/prompt-libraries/app/wt10_learn_subjects_parsing_your_own_sentences_app_direct.md",
+        "upstream": "de2edee13cb21a85b091e6cf5bae4ed57ec55529a9402bb7e1fcc4267f0b4190",
+        "assembled": "5af81105ccd8dfca101b387cdb51a80aa8d287fd6a1d0d74663b75372bebf283"
+      }
+    },
+    "ST1": {
+      "chat": {
+        "source": "docs/prompt-libraries/app/st1_paragraph_structure_review_across_a_whole_draft_app.md",
+        "upstream": "84a7d2a45f4fef8e8ef8a33d1ab5a7639a65eef9d3e090b0a10d5e51a83a4c46",
+        "assembled": "4798aa0ad47c2b5ac73efd2dbfbdb00248eb7675e00b3cb53ea784e3f483416c"
+      },
+      "direct": {
+        "source": "docs/prompt-libraries/app/st1_paragraph_structure_review_across_a_whole_draft_app_direct.md",
+        "upstream": "04aeb587c61b75d254833d395d250651ead8c1b9b5c4caeb806d8f2f739ab3a3",
+        "assembled": "6c3edd4d7b32bdbde7703f60683a8dedfd83f3db9e2036f7a025b2fa2d66ab4b"
+      }
+    },
+    "ST2": {
+      "chat": {
+        "source": "docs/prompt-libraries/app/st2_whole_work_structure_review_app.md",
+        "upstream": "3bfb297784ed8fbfaff4334fd04f805ad78b7478f8c849a819f98a9bf2ea1f83",
+        "assembled": "01f1a704b7ed5a8319374434cac4ceda25b3cb2a7e57e356fba4a261c6ded564"
+      },
+      "direct": {
+        "source": "docs/prompt-libraries/app/st2_whole_work_structure_review_app_direct.md",
+        "upstream": "9cc166765c2368ef545788abfb2e4b505d4991c7809c57588203942170f6109f",
+        "assembled": "57cce29afa3d9e72d8382af5c4e13f9f364a45853f6d7cdd441fabc53839db6a"
+      }
+    },
+    "ST4": {
+      "chat": {
+        "source": "docs/prompt-libraries/app/st4_reverse_outline_mapper_app.md",
+        "upstream": "c33e655bfba60a4e4c7f463aefd7dc4d950ff46bab929a64a80e3eac0b862fe2",
+        "assembled": "c0c208447a77d2739e43ea14b96bacef847d1c672efbaff5c2889b9695892ec1"
+      },
+      "direct": {
+        "source": "docs/prompt-libraries/app/st4_reverse_outline_mapper_app_direct.md",
+        "upstream": "afd7aa3e239b66593ddbb1406cfff6779460156d2ba9e787b8a48c7bdb690e39",
+        "assembled": "036a8f63029045b048893053c003baad1f238d166ea7d34d2189bdb119efdae2"
+      }
+    },
+    "WT5-E": {
+      "chat": {
+        "source": "docs/prompt-libraries/app/wt5_e_explain_this_mistake_app.md",
+        "upstream": "b6b6248e389268e8f0c006f8f6a2be99ffb71f80559cdc492df02940fcd06242",
+        "assembled": "3ff4529946c137930dbbf696ba718f7a703889f615c4c07e74cc19faf92f6cb0"
+      },
+      "direct": {
+        "source": "docs/prompt-libraries/app/wt5_e_explain_this_mistake_app_direct.md",
+        "upstream": "274c4e14f1127571c4de9df4c453145ea6ba3b5d4992073bbfc40109da6b2bb5",
+        "assembled": "619ad09c7e5dffa3752c112df19c2470bf8d5821a67903e847d3d8d6eba3d8dd"
+      }
+    }
+  },
+  "exceptions": {
+    "WT6": [
+      "Do not rewrite the whole piece unless asked.",
+      "Do not rewrite the whole piece, even if asked."
+    ],
+    "WT2": [
+      "Do not use the student's own sentence as the \u201cAfter\u201d version unless the student has already attempted a rewrite or explicitly asks for a model.",
+      "Do not use the student\u2019s own sentence as the \u201cAfter\u201d version. Use an invented example."
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 300">
+<defs>
+<linearGradient id="ink" x2="0" y2="1"><stop stop-color="#071d29"/><stop offset=".14" stop-color="#274e55"/><stop offset=".21" stop-color="#719392"/><stop offset=".27" stop-color="#2d555c"/><stop offset=".5" stop-color="#112e37"/><stop offset=".85" stop-color="#071b27"/><stop offset="1" stop-color="#27525a"/></linearGradient>
+<linearGradient id="gold" x2=".12" y2="1"><stop stop-color="#906234"/><stop offset=".18" stop-color="#ffe6a5"/><stop offset=".32" stop-color="#fff4d8"/><stop offset=".47" stop-color="#e4b973"/><stop offset=".8" stop-color="#a36931"/><stop offset="1" stop-color="#ffe5a1"/></linearGradient>
+<filter id="shadow" x="-30%" width="160%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<g fill="none" stroke="#097464" stroke-linecap="round">
+<path stroke-width="3" d="M4 205C70 241 216 78 141 108C82 132 35 275 150 223S214 149 188 180S110 291 258 250Q328 231 304 246Q256 270 219 258"/>
+<path stroke-width="1.3" d="M5 205C82 229 217 73 140 107M130 231Q177 215 192 195M155 262Q202 277 291 240"/>
+</g>
+<g fill="#11685f"><circle cx="212" cy="271" r="2"/><circle cx="198" cy="278" r="4"/><circle cx="177" cy="275" r="1.6"/></g>
+<g transform="translate(219 258) rotate(-42)">
+<path d="M0 5L79 -12L301 -16Q347 7 300 27L79 25Z" fill="#503a1b" opacity=".19" filter="url(#shadow)"/>
+<g stroke="#1c3032" stroke-width="1">
+<path d="M0 0Q29 -6 48 -17L87 -13V13L48 17Q28 6 0 0" fill="url(#gold)"/>
+<path d="M4 0H43M20 -3L49 -13L68 -9M20 3L49 13L68 9M48 0L59 -6L67 0L59 6Z" fill="none"/>
+<circle cx="41" r="3" fill="#152f31"/>
+<path fill="url(#ink)" d="M73 -18Q104 -12 139 -21V21Q104 12 73 18Z"/>
+<rect x="70" y="-19" width="6" height="38" rx="2" fill="url(#gold)"/>
+<path fill="url(#ink)" d="M139 -24Q224 -27 294 -20C332 -16 332 16 294 20Q222 27 139 24Z"/>
+<path fill="url(#gold)" d="M132 -23H144V23H132ZM149 -24H152V24H149ZM292 -20H297V20H292Z"/>
+<path d="M298 -13L298 -5L207 -5Q189 -8 207 -11L290 -12Z" fill="url(#gold)"/>
+</g></g></svg>

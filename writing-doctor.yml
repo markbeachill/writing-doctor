@@ -1,0 +1,22 @@
+id: writing-doctor
+title: Writing Doctor
+kind: app
+output_dir: docs/prompt-libraries/app
+deliveries:
+  - chat
+  - direct
+include_tools:
+  - WT4
+  - WT9
+  - WT2
+  - WT3
+  - WT6
+  - WT10
+  - ST1
+  - ST2
+  - ST4
+whole_piece:
+  - ST4
+include_variants:
+  - wt4-sentence-review.md
+  - wt5-explain-mistake.md
