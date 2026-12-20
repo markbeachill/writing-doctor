@@ -103,6 +103,9 @@ js.write_text(text[:text.index('  async function upstreamVersionCheck()')] + tex
 sys.path.insert(0,str(here/'scripts'))
 from editor_labels import install, desktop_name
 install(desk,patch,bundle)
+# Keep the web editor and packaged desktop on the same product theme.
+patch(desk/'app.html','</head>', '<link rel="icon" href="css/doctor.svg"/>\n<link rel="stylesheet" href="css/doctor.css"/>\n</head>')
+patch(desk/'app.html','<header class="dd-bar">','<header class="dd-bar">\n  <img class="doctor-mark" src="css/doctor.svg" width="28" height="28" alt=""/>')
 # Desktop is a generated build directory. The original packaging script reads ../docs.
 stage=here/'.build'
 desktop=stage/'desktop'
@@ -111,6 +114,7 @@ for path in (desktop,stage/'docs'):
 shutil.copytree(root/'desktop',desktop,ignore=shutil.ignore_patterns('node_modules','web','dist'))
 for folder in ('draft-desk','prompt-libraries'):
     shutil.copytree(dist/folder,stage/'docs'/folder)
+shutil.copyfile(here/'branding/icon.png',desktop/'build/icon.png')
 pkg=json.loads((desktop/'package.json').read_text())
 pkg.update(version=product['version'],name=product['slug'],productName=desktop_name,desktopName='writing-doctor.desktop',description='Writing checks for professional writers')
 pkg['build'].update(appId='io.github.markbeachill.writingdoctor',productName=desktop_name,artifactName='Writing-Doctor-${version}-${os}-${arch}.${ext}')

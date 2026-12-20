@@ -2,3 +2,9 @@
 @media(max-width:900px){#grid{grid-template-columns:1fr 1fr}nav{gap:15px}.hero p{font-size:17px}.brand{font-size:24px}}
 @media(max-width:730px){header .bar{height:auto;flex-wrap:wrap;padding-top:14px;gap:6px}nav{order:3;width:100%;justify-content:space-between}nav button,#filters button{font-size:14px}.hero{display:block;position:relative;padding:36px 0 24px}.hero img{position:absolute;right:0;width:32%;top:67px}.hero p{margin-top:38px}.library .bar{align-items:stretch;flex-direction:column;gap:14px}h1{font-size:9vw}h2{font-size:32px}#filters button{padding:6px 12px}#grid{grid-template-columns:1fr}.library{padding-top:23px}dialog{padding:25px 20px}#saved{padding:7px 10px}input{width:90%}}
 button:disabled{opacity:.55;cursor:default}#context{min-height:52px}#original{font-size:14px}#count{margin-top:-10px}
+
+.first-check{margin:18px 0;max-width:34rem}
+.first-check summary{font-weight:650;cursor:pointer;color:#096857}
+.first-check blockquote{border-left:3px solid #096857;padding-left:14px;margin:16px 0}
+.hero .first-check p{font-size:16px;margin:12px 0}
+#desktop .actions{flex-wrap:wrap;gap:10px}

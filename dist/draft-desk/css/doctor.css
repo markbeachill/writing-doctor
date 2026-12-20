@@ -1,0 +1,19 @@
+/* Writing Doctor overrides the shared editor palette. Keep feedback and warning colours distinct. */
+:root {
+  --bg:#faf9f4; --ink:#152f31; --muted:#49625e; --line:#d5dcd3;
+  --accent:#096857; --accent-hover:#154f46; --band:#096857; --tab-on-ink:#096857;
+  --soft:#e1f2e9; --hover-panel:#eff8f3; --focus:rgba(9,104,87,.38);
+  --focus-strong:#096857; --split-hover:#cbe7db; --split-focus:#83c7b3;
+  --split-ring:#096857; --rb-blue:#096857; --rb-hover:#e1f2e9;
+  --rb-hover-line:#cbe7db; --rb-active:#c3e5d7; --head-ask:#096857;
+}
+:root[data-theme="dark"] {
+  --accent:#88dfc4; --accent-hover:#b0eedc; --on-accent:#102d28;
+  --soft:#173d38; --hover-panel:#203c37; --focus:rgba(136,223,196,.45);
+  --focus-strong:#88dfc4; --tab-on-ink:#b0eedc; --split-focus:#39796a;
+  --split-ring:#88dfc4; --rb-blue:#b0eedc; --rb-hover:#173d38;
+  --rb-hover-line:#39796a; --rb-active:#245044; --band:#124b43; --head-ask:#165b50;
+}
+.doctor-mark{flex:none;border-radius:7px}
+@media(max-width:700px){body:not([data-home="yes"]) .doctor-mark{display:none}}
+input[type=radio],input[type=checkbox]{accent-color:var(--accent)}
