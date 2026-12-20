@@ -82,6 +82,8 @@ def install(desk, patch, bundle):
     source=source.replace("AI tutor feedback","Writing feedback").replace("school or work computer","shared or work computer")
     source=source.replace("the AI tutor's feedback",'${ui.label("history-feedback")}')
     source=source.replace('C.viaLine(s.via).replace', '(s.via?.provider ? C.viaLine(s.via).replace(/^sent by Draft Desk to /, "sent by "+ui.label("app-name")+" to ") : ui.label("history-copy")).replace')
+    version=json.loads((root/'product.json').read_text())['version']
+    source=source.replace('"· editor v"+top.version',json.dumps('v'+version))
     app.write_text(source)
     patch(js/'handoff.js','focus: String(h.focus || "")','choiceId: String(h.choiceId || ""), focus: String(h.focus || "")')
     practice=js/'practice.js'

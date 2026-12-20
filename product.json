@@ -1,5 +1,6 @@
 {
   "name": "Writing Doctor",
+  "version": "0.25.0",
   "slug": "writing-doctor",
   "source": "https://github.com/markbeachill/tutorprompts.git",
   "commit": "03fd7e5f0be08b04b6be7a8e60197edf7afac815",

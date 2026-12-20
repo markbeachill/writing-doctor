@@ -1,0 +1,81 @@
+name: Writing Doctor release
+on:
+  push:
+    branches: [main]
+    paths: ['product.json']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: product
+      - uses: actions/checkout@v4
+        with:
+          repository: markbeachill/tutorprompts
+          ref: 03fd7e5f0be08b04b6be7a8e60197edf7afac815
+          path: upstream
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify assemblies and test web and desktop handoff
+        working-directory: product
+        run: |
+          npm ci --ignore-scripts
+          python sync.py ../upstream
+          python tools/label-review/map.py --check
+          node test.cjs
+          node test-desk.cjs
+          node test-desk.cjs --desktop
+          git diff --exit-code -- dist sources.json
+      - name: Package the checksum-pinned Windows runtime
+        working-directory: product
+        run: |
+          version=$(node -p "require('./product.json').version")
+          curl -fLsS --retry 3 https://github.com/electron/electron/releases/download/v39.8.10/electron-v39.8.10-win32-x64.zip -o ../runtime.zip
+          python windows.py ../runtime.zip "../Writing-Doctor-Desktop-$version-Windows-x64.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Writing-Doctor-Windows
+          path: Writing-Doctor-Desktop-*.zip
+          if-no-files-found: error
+  smoke:
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Writing-Doctor-Windows
+      - name: Open a temporary Windows profile and test library switching
+        timeout-minutes: 3
+        shell: pwsh
+        run: |
+          Expand-Archive -Path (Get-Item Writing-Doctor-Desktop-*.zip).FullName -DestinationPath app
+          $env:DRAFT_DESK_SMOKE = "1"
+          $process = Start-Process -FilePath ".\app\Writing Doctor Desktop.exe" -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw "Startup test failed" }
+  release:
+    needs: smoke
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Writing-Doctor-Windows
+          path: installers
+      - name: Publish Writing Doctor Desktop
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p "require('./product.json').version")
+          gh release create "desktop-v$version" installers/*.zip --target "$GITHUB_SHA" --title "Writing Doctor Desktop $version" --notes "Extract the complete Windows x64 ZIP and open Writing Doctor Desktop.exe. Unsigned build. Choose one writing check at a time, keep tone and wordiness separate and make each revision yourself."

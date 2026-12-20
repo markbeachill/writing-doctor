@@ -103,7 +103,7 @@ shutil.copytree(root/'desktop',desktop,ignore=shutil.ignore_patterns('node_modul
 for folder in ('draft-desk','prompt-libraries'):
     shutil.copytree(dist/folder,stage/'docs'/folder)
 pkg=json.loads((desktop/'package.json').read_text())
-pkg.update(name=product['slug'],productName=desktop_name,desktopName='writing-doctor.desktop',description='Writing checks for professional writers')
+pkg.update(version=product['version'],name=product['slug'],productName=desktop_name,desktopName='writing-doctor.desktop',description='Writing checks for professional writers')
 pkg['build'].update(appId='io.github.markbeachill.writingdoctor',productName=desktop_name,artifactName='Writing-Doctor-${version}-${os}-${arch}.${ext}')
 pkg['build']['nsis']['shortcutName']=desktop_name
 (desktop/'package.json').write_text(json.dumps(pkg,indent=2))

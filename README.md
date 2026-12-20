@@ -17,4 +17,4 @@ The Windows portable build uses the official electron-v39.8.10-win32-x64.zip fro
 
     python windows.py /path/to/electron-v39.8.10-win32-x64.zip /output/Writing-Doctor-Windows-x64.zip
 
-Extract the entire archive and run Writing Doctor.exe. The build is unsigned. On Windows, set DRAFT_DESK_SMOKE=1 only for the temporary-profile startup test. Browser drafts and desktop libraries do not automatically synchronise. The standard desktop host offers optional AI connections, so use copy mode for a manual workflow. No live AI provider test was performed.
+Extract the entire archive and run Writing Doctor Desktop.exe. The build is unsigned. On Windows, set DRAFT_DESK_SMOKE=1 only for the temporary-profile startup test. Browser drafts and desktop libraries do not automatically synchronise. The standard desktop host offers optional AI connections, so use copy mode for a manual workflow. No live AI provider test was performed.
