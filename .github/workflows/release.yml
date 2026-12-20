@@ -130,4 +130,4 @@ jobs:
           test -s "installers/Writing-Doctor-Desktop-$version-win-x64.exe"
           test -s "installers/Writing-Doctor-Desktop-$version-linux-x86_64.AppImage"
           test -s "installers/Writing-Doctor-Desktop-$version-Windows-x64.zip"
-          gh release create "desktop-v$version" installers/* --target "$GITHUB_SHA" --title "Writing Doctor Desktop $version" --notes "Windows x64 installer (.exe) and optional portable ZIP. On Linux x86_64 make the AppImage executable and run it. Builds are unsigned."
+          gh release create "desktop-v$version" installers/* --target "$GITHUB_SHA" --title "Writing Doctor Desktop $version" --notes "New teal pen icon and matching light and dark editor colours. Windows x64 installer (.exe) and optional portable ZIP. On Linux x86_64 make the AppImage executable and run it. Builds are unsigned."
