@@ -1,6 +1,6 @@
 """Assemble the site and desktop from the same upstream sources. No upstream writes."""
 from pathlib import Path
-import hashlib,json,subprocess,sys,shutil
+import re,hashlib,json,subprocess,sys,shutil
 sys.dont_write_bytecode=True
 here=Path(__file__).resolve().parent
 product=json.loads((here/'product.json').read_text())
@@ -10,6 +10,15 @@ def run(*args,cwd=root):
     return subprocess.check_output(args,cwd=cwd,text=True).strip()
 if run('git','rev-parse','HEAD')!=product['commit'] or run('git','status','--porcelain'):
     raise SystemExit('Expected clean pinned TutorPrompts checkout')
+# Update all visible versions and asset URLs together when a new version is built.
+home=here/'dist/index.html'
+html=home.read_text()
+old=re.search(r'Writing Doctor Desktop (\d+\.\d+\.\d+)', html)[1]
+new=product['version']
+if old != new:
+    for prefix in ('Writing Doctor Desktop ', 'Writing Doctor ', ' · ', 'desktop-v', 'Writing-Doctor-Desktop-'):
+        html=html.replace(prefix+old,prefix+new)
+    home.write_text(html)
 # Independent checksums from the two reviewed platform releases.
 pins=json.loads((here/'platforms.lock.json').read_text())
 def verify_platform(base,name):
