@@ -5273,7 +5273,7 @@
 
   function openAbout(check) {
     const top = window.DraftDeskReleases[0];
-    $("dd-about-version").textContent = "v0.25.1";
+    $("dd-about-version").textContent = "v0.25.2";
     $("dd-about-edition").textContent = IS_DESKTOP ? "Desktop app" : "Website";
     $("dd-about-release").textContent = ui.label("library-name")+" · "+tools.length+" checks and one follow-up";
     document.querySelectorAll("[data-desktop-only]").forEach((n) => (n.hidden = !IS_DESKTOP));
