@@ -9,3 +9,7 @@ The optional compiler and renderer are pinned separately in labels.lock.json. Ru
 Run the sync command in README.md, then node test.cjs, node test-desk.cjs and node test-desk.cjs --desktop. The scripts rebuild the editor from the pinned upstream checkout. The tool titles in product.json are historical bundle metadata. Change user-facing titles in src/product.labels.json and keep the choice order stable for saved bookmarks and pathways.
 
 Check my tone and Identify unnecessary words share WT6. Each stores its choice ID and focus with the sent step. Learn from a mistake is a follow-up to Find my mistakes and needs one finding. Existing saved steps retain their original names. The prompt bodies and their checksums are independent of these labels.
+
+## Trace wording across screens
+
+See [the review guide](tools/label-review/README.md) for the searchable label map, comparison commands and limitations. Run the commands at the repository root. Rebuild this product with `python sync.py ../tutorprompts`. Use the pinned checkout specified in the product instructions when applicable.

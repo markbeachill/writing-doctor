@@ -1,0 +1,24 @@
+{
+  "product": "writing-doctor",
+  "title": "Writing Doctor",
+  "site": "dist",
+  "ui": "dist/draft-desk",
+  "catalogue": "dist/draft-desk/js/catalogue.js",
+  "bundle": "dist/prompt-libraries/app/app_prompts.js",
+  "engine": "desk",
+  "sources": [
+    "dist/index.html",
+    "dist/draft-desk/app.html",
+    "dist/draft-desk/js/app.js",
+    "dist/app.js",
+    "dist/draft-desk/guide.html",
+    "scripts/editor_labels.py",
+    "dist/draft-desk/js/features.js",
+    "dist/draft-desk/js/connect.js",
+    "sync.py"
+  ],
+  "rebuild": "python sync.py ../tutorprompts",
+  "topic": "Client update",
+  "text": "The revised dates is in the calendar. Please confirm your availability by Friday.",
+  "reply": "What might a reader understand by Friday? Decide whether you need a more precise deadline."
+}

@@ -708,7 +708,7 @@
         `<p class="dd-practice-meta">${esc(C.levelLabel(d.level))} &middot; ${esc(d.subject)} &middot; ${esc(d.kind)}</p>` +
         `<p>${esc(d.about)}</p>` +
         `<p class="dd-practice-meta">Tools to try: ${d.tools.map(code => esc(toolByCode(code)?.title || code)).join(", ")}</p>` +
-        `<details><summary>What a good tutor should notice</summary><ul>${d.lookFor.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>`;
+        `<details><summary>What to look for</summary><ul>${d.lookFor.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>`;
       const b = document.createElement("button");
       b.type = "button";
       b.className = "dd-btn dd-btn-small";
@@ -1072,7 +1072,7 @@
       </section>
       <section class="dd-voices" data-v="win" hidden>
         <h3>Windows: the Narrator voices in every app <span class="dd-voices-tag">free add-on</span></h3>
-        <p>Windows 11 has natural voices for Narrator that work offline, but it does not offer them to other apps. A free add-on, NaturalVoiceSAPIAdapter, makes them available to every app, Writing Doctor included. You install it yourself (ask first on a school or work computer); it is not part of Writing Doctor. After installing it and adding voices in Narrator's settings, restart Writing Doctor and choose one under Voice.</p>
+        <p>Windows 11 has natural voices for Narrator that work offline, but it does not offer them to other apps. A free add-on, NaturalVoiceSAPIAdapter, makes them available to every app, Writing Doctor included. You install it yourself (ask first on a shared or work computer); it is not part of Writing Doctor. After installing it and adding voices in Narrator's settings, restart Writing Doctor and choose one under Voice.</p>
         <p><a href="https://github.com/gexgd0419/NaturalVoiceSAPIAdapter" target="_blank" rel="noopener">NaturalVoiceSAPIAdapter on GitHub</a></p>
       </section>`
     );
@@ -2752,7 +2752,7 @@
     if (meta.request && meta.request !== sent.id)
       throw Error("This record belongs to a different request. Check the draft and original request.");
     const named = meta["tool tested"]?.match(/^([A-Z]{2}\d+(?:-[A-Z])?)\b/)?.[1];
-    if (named && named !== sent.toolCode) throw Error("The record names a different tutor tool.");
+    if (named && named !== sent.toolCode) throw Error("The record names a different writing check.");
     const opening = turns[0].content;
     const clean = text => text.replace(/\r\n?/g,"\n").trim();
     let prompt;
@@ -3143,7 +3143,7 @@
         else expanded.delete(f.id);
         rememberFeedback();
       });
-      const label = f.kind === "summary" ? "AI summary of the conversation" : f.kind === "sentence_review" ? "AI sentence review" : "AI tutor feedback";
+      const label = f.kind === "summary" ? "AI summary of the conversation" : f.kind === "sentence_review" ? "AI sentence review" : "Writing feedback";
       const model = f.kind === "sentence_review" ? reviewModel(f) : null;
       const preview = C.feedbackPreview(f.shortSummary?.mainPoint || model?.parsed.firstFocus ||
         model?.parsed.meaning || model?.cards[0]?.mistakes[0]?.explanation ||
@@ -3586,10 +3586,10 @@
       let detail = "";
       if (s.type === "sent") {
         title = s.scope === "mistake" ? `Asked the coach to explain a mistake (${s.toolCode} ${s.toolTitle})` : `Sent ${s.scope === "topic" ? "a topic" : s.scope === "whole" ? "the whole piece" : "a passage"} to ${s.toolCode} ${s.toolTitle}`;
-        detail = `${typeof s.version === "number" ? `Draft v${s.version}. ` : ""}${C.formatNumber(s.words)} words${s.previousText ? ", with the previous version" : ""}. ${C.settingsLine(s.settings)}. Prompt v${s.promptVersion}. ${C.viaLine(s.via).replace(/^./, (c) => c.toUpperCase())}.`;
+        detail = `${typeof s.version === "number" ? `Draft v${s.version}. ` : ""}${C.formatNumber(s.words)} words${s.previousText ? ", with the previous version" : ""}. ${C.settingsLine(s.settings)}. Prompt v${s.promptVersion}. ${(s.via?.provider ? C.viaLine(s.via).replace(/^sent by Draft Desk to /, "sent by "+ui.label("app-name")+" to ") : ui.label("history-copy")).replace(/^./, (c) => c.toUpperCase())}.`;
       } else if (s.type === "feedback") {
         const got = s.via ? "Received" : "Pasted";
-        title = s.kind === "summary" ? `${got} the AI's conversation summary` : s.kind === "sentence_review" ? `${got} the AI's sentence review` : `${got} the AI tutor's feedback`;
+        title = s.kind === "summary" ? `${got} the AI's conversation summary` : s.kind === "sentence_review" ? `${got} the AI's sentence review` : `${got} ${ui.label("history-feedback")}`;
         if (s.studentTurn) title += " (after your reply)";
         detail = s.toolCode ? `From ${s.toolCode}.` : "";
         if (s.kind === "sentence_review") {

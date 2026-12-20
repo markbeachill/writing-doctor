@@ -46,7 +46,7 @@ step=s
 const i=path[s],[id,cat,name,desc,q]=checks[i],lesson=id==='practice'
 show(`<small>${path.length>1?'Step '+(s+1)+' of '+path.length+' · ':''}TutorPrompts ${code(id)}</small><h2 id="title">${name}</h2><p>${desc}</p>
 <label>Document and audience (optional)<textarea id="context" rows="1" placeholder="A briefing for department heads"></textarea></label>
-<label>${lesson?'Paste one finding from Find my mistakes (WT4-S), including the sentence, mistake, correction and explanation':code(id).startsWith('ST')?'Your full draft':'Your writing'}<textarea id="draft" rows="5" placeholder="Paste or type here"></textarea></label>
+<label>${lesson?'Paste one finding from '+ui.tools.mistakes.title+' (WT4-S), including the sentence, mistake, correction and explanation':code(id).startsWith('ST')?'Your full draft':'Your writing'}<textarea id="draft" rows="5" placeholder="Paste or type here"></textarea></label>
 <small id="count"></small><p>Copy this check into a fresh AI chat. It includes the text above. Remove sensitive details first.</p>
 <div class="actions"><button id="copy" class="action primary">${ui.label('copy')}</button><button id="take" class="action">Copy text only</button></div>
 ${lesson?'':'<button id="transfer" class="action">'+ui.label("continue-app")+'</button><small id="transferNote" role="status">Creates a locally saved draft with this check selected. Copy any separate notes before leaving.</small>'}

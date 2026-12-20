@@ -89,14 +89,14 @@
         <button type="button" class="dd-rbb" data-icon="save" data-act="saveVersion" title="Save this draft as a new version (Ctrl+S)">Save version</button>
         <button type="button" class="dd-rbb" data-icon="word" data-act="downloadDocx" title="Download this draft for Word (.docx)">Word file</button>
         <button type="button" class="dd-rbb" data-icon="markdown" data-act="downloadMd" title="Download this draft as Markdown (.md)">Markdown</button>
-        <button type="button" class="dd-rbb" data-icon="send" data-act="draftFile" title="Save this draft's text as one .draftdesk file to send to a teacher or open on another computer (no versions or feedback)">Draft file</button>
+        <button type="button" class="dd-rbb" data-icon="send" data-act="draftFile" title="Save this draft's text as one .draftdesk file to send to a colleague or open on another computer (no versions or feedback)">Draft file</button>
       </div>
       <span class="dd-rb-cap">Save</span>
     </div>
     <div class="dd-rb-group" data-feature="file-record">
       <div class="dd-rb-btns">
         <button type="button" class="dd-rbb" data-icon="record" data-act="record" title="Download the AI-use record for this draft (.md)">AI-use record</button>
-        <button type="button" class="dd-rbb" data-icon="report" data-act="viewReport" title="A page about this draft for you or your teacher: changes, mistakes, feedback and what you did">Analysis report</button>
+        <button type="button" class="dd-rbb" data-icon="report" data-act="viewReport" title="A page about this draft for you or a colleague: changes, mistakes, feedback and what you did">Analysis report</button>
         <button type="button" class="dd-rbb dd-rbb-danger" data-icon="trash" data-act="deleteDraft" title="Move this draft to Recently deleted">Delete draft</button>
       </div>
       <span class="dd-rb-cap">Record</span>
@@ -166,7 +166,7 @@
         <button type="button" class="dd-rbb" data-icon="list" id="dd-history-toggle" data-act="showHistory" aria-controls="dd-compare" aria-expanded="true" title="Show every step: versions, what you sent and the feedback">Show history</button>
         <button type="button" class="dd-rbb" id="dd-view-record" data-icon="record" data-act="viewRecord" title="Read the AI-use record for this draft here, then print it or save it">View record</button>
         <button type="button" class="dd-rbb" data-icon="markdown" data-act="record" title="Download the AI-use record for this draft (.md)">Download record</button>
-        <button type="button" class="dd-rbb" id="dd-view-report" data-icon="report" data-act="viewReport" title="A page about this draft for you or your teacher: changes, mistakes, feedback and what you did">Analysis report</button>
+        <button type="button" class="dd-rbb" id="dd-view-report" data-icon="report" data-act="viewReport" title="A page about this draft for you or a colleague: changes, mistakes, feedback and what you did">Analysis report</button>
       </div>
       <span class="dd-rb-cap">History</span>
     </div>
@@ -296,7 +296,7 @@
           <p class="dd-small" id="dd-send-help"></p>
           <p class="dd-small">How you use AI: <span id="dd-ai-summary"></span> <button class="dd-linkbtn" id="dd-ai-link" type="button">Change</button></p>
         </div>
-        <p class="dd-small dd-privacy">Follow your course rules on AI use. Do not include names or private information in what you send.</p>
+        <p class="dd-small dd-privacy">Follow your organisation’s rules on AI use. Leave out names and confidential details.</p>
         <p class="dd-small dd-version" id="dd-version"></p>
       </div>
       <div class="dd-wiz-nav">
@@ -784,7 +784,7 @@
     </section>
     <section class="dd-sheet-section dd-set-group" id="dd-set-simple">
       <h2>Simple view</h2>
-      <p class="dd-small">The simple view hides parts of Writing Doctor that a writer does not need yet. Nothing is hidden for now: this is where a parent or teacher will later choose what to show. Untick a part to hide it while the simple view is on.</p>
+      <p class="dd-small">The simple view hides parts of Writing Doctor that a writer does not need yet. Nothing is hidden for now: this is where you will later choose what to show. Untick a part to hide it while the simple view is on.</p>
       <label class="dd-check"><input type="checkbox" id="dd-simple-on"/> Use the simple view</label>
       <div id="dd-feature-table" class="dd-feature-table"></div>
       <button class="dd-btn dd-btn-quiet dd-btn-small" id="dd-feature-reset" type="button">Show everything again</button>
@@ -809,7 +809,7 @@
   </div>
 </div>
 
-<!-- The analysis report: one page about this draft, for the writer or a teacher. Shown in a frame
+<!-- The analysis report: one page about this draft, for the writer or a colleague. Shown in a frame
      with no scripts; Print and Save as a web page (the same page as one .html file). -->
 <div class="dd-overlay" id="dd-report" hidden>
   <div class="dd-sheet dd-report-sheet" role="dialog" aria-modal="true" aria-labelledby="dd-report-heading">
@@ -817,7 +817,7 @@
       <h1 id="dd-report-heading">Analysis report</h1>
       <span class="dd-bar-gap"></span>
       <button class="dd-btn dd-btn-small" id="dd-report-print" type="button">Print</button>
-      <button class="dd-btn dd-btn-small" id="dd-report-html" type="button" title="One .html file that opens in any browser, to keep or send to your teacher">Save as a web page</button>
+      <button class="dd-btn dd-btn-small" id="dd-report-html" type="button" title="One .html file that opens in any browser, to keep or send to a colleague">Save as a web page</button>
       <button class="dd-btn dd-btn-primary" data-close type="button">Close</button>
     </div>
     <p class="dd-small dd-report-lead">Made from what Writing Doctor has saved for this draft. Nothing is sent to an AI. You choose whether to share it.</p>

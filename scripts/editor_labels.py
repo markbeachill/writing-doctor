@@ -12,6 +12,7 @@ def install(desk, patch, bundle):
         raise ValueError("Review tool mapping")
     emit(root/'src/product.labels.json', js/'catalogue.js')
     shutil.copyfile(root/'src/product-labels.js', js/'product-labels.js')
+    shutil.copyfile(root/'src/guide-labels.js', js/'guide-labels.js')
     page = desk/'app.html'
     patch(page,'<script src="js/app.js">','''<script src="js/product-labels.js"></script>
 <script src="js/catalogue.js"></script>
@@ -37,6 +38,8 @@ def install(desk, patch, bundle):
                     ('Check for new versions','Update information'),('student','writer'),('Ask tutor','Writing checks'),('Tutor ','Coach '),(' tutor',' coach'),
                     ('Draft Desk',web['labels']['app-name'])]:
         html=html.replace(old,new)
+    html=html.replace("Follow your course rules on AI use. Do not include names or private information in what you send.",web['labels']['privacy'])
+    html=html.replace("a parent or teacher","you").replace("your teacher","a colleague").replace("a teacher","a colleague")
     page.write_text(html)
     app=js/'app.js'
     patch(app,'const tools = allTools.filter((t) => t.picker !== "hidden");','''const ui = ProductLabels.select(window.PRODUCT_CATALOGUE,
@@ -75,6 +78,10 @@ def install(desk, patch, bundle):
     source=source.replace('Ask tutor','Writing checks').replace('Tutor prompts v','Writing checks v')
     source=source.replace('"Tutor"', 'ui.label("ai-role")').replace('the tutor','the coach').replace('The tutor','The coach')
     source=re.sub(r'(?<!sent by )Draft Desk',web['labels']['app-name'],source)
+    source=source.replace("What a good tutor should notice","What to look for").replace("a different tutor tool","a different writing check")
+    source=source.replace("AI tutor feedback","Writing feedback").replace("school or work computer","shared or work computer")
+    source=source.replace("the AI tutor's feedback",'${ui.label("history-feedback")}')
+    source=source.replace('C.viaLine(s.via).replace', '(s.via?.provider ? C.viaLine(s.via).replace(/^sent by Draft Desk to /, "sent by "+ui.label("app-name")+" to ") : ui.label("history-copy")).replace')
     app.write_text(source)
     patch(js/'handoff.js','focus: String(h.focus || "")','choiceId: String(h.choiceId || ""), focus: String(h.focus || "")')
     practice=js/'practice.js'

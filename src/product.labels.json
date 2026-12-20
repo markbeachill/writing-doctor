@@ -116,7 +116,7 @@
       "tool.tone.focus": "Focus only on tone. Where might my tone come across differently from what I intend?",
       "tool.practice.title": "Learn from a mistake",
       "tool.practice.category": "Proofreading",
-      "tool.practice.description": "Choose one finding from Find my mistakes to understand and practise the correction.",
+      "tool.practice.description": "Choose one finding from $tool.mistakes.title to understand and practise the correction.",
       "tool.practice.focus": "Can we work through this one mistake interactively?",
       "tool.paragraphs.title": "Check paragraph structure",
       "tool.paragraphs.category": "Structure",
@@ -142,7 +142,10 @@
       "choose": "Choose a writing check",
       "context": "Professional context",
       "focus": "What would you like to examine?",
-      "practice": "Learn from a mistake"
+      "practice": "$tool.practice.title",
+      "history-copy": "copied into your own AI chat",
+      "history-feedback": "the writing coach’s feedback",
+      "privacy": "Follow your organisation’s rules on AI use. Leave out names and confidential details."
     }
   }
 }
