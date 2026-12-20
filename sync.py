@@ -10,6 +10,16 @@ def run(*args,cwd=root):
     return subprocess.check_output(args,cwd=cwd,text=True).strip()
 if run('git','rev-parse','HEAD')!=product['commit'] or run('git','status','--porcelain'):
     raise SystemExit('Expected clean pinned TutorPrompts checkout')
+# Independent checksums from the two reviewed platform releases.
+pins=json.loads((here/'platforms.lock.json').read_text())
+def verify_platform(base,name):
+    for rel,expected in pins[name]['files'].items():
+        path=base/rel
+        if hashlib.sha256(path.read_bytes().replace(b'\r\n',b'\n')).hexdigest()!=expected:
+            raise ValueError(f'{name} platform mismatch in {path}')
+    print(name, pins[name]['version'], 'verified in', base)
+for name in pins:
+    verify_platform(root,name)
 sys.path.insert(0,str(root/'scripts'))
 import build_prompt_libraries as generator
 generator.APP_PACK_DIR=here
@@ -106,3 +116,5 @@ tests.mkdir(exist_ok=True,parents=True)
 for file in ('test-libraries.cjs','test-archive.cjs'):
     shutil.copyfile(root/'src/draft-desk'/file,tests/file)
     print(run('node','src/draft-desk/'+file,cwd=stage))
+
+verify_platform(stage,'desktop')

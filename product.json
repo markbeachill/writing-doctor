@@ -2,7 +2,7 @@
   "name": "Writing Doctor",
   "slug": "writing-doctor",
   "source": "https://github.com/markbeachill/tutorprompts.git",
-  "commit": "04191bab41158bd659718665388cd19f820e3067",
+  "commit": "03fd7e5f0be08b04b6be7a8e60197edf7afac815",
   "tools": {
     "WT4-S": "Find mistakes",
     "WT9": "Test flow",

@@ -1,0 +1,26 @@
+{
+  "desktop": {
+    "version": "1.0.0",
+    "commit": "b36f090e297d662bad040a85f6cdd6a148801096",
+    "files": {
+      "docs/draft-desk/js/ai.js": "d31f1056d0b2822fbcbb77e7654eda639a037e26bfbbc3fc30a1a3b3e2475ed7",
+      "desktop/desktop-shell.js": "bec3b2d5d58e96467efb4674029d1f9da7bde6373e4cf59c4c3075a8d3e767d3",
+      "docs/draft-desk/js/diff.js": "7108deed79cba364154c3cbeba118cee16fadcc9d3b004006520fc72987083a5",
+      "docs/draft-desk/js/docx.js": "b180825921a6411df77b77c5d1609459ff6d7e3310e761765ebe6d5c3600bafc",
+      "docs/draft-desk/js/editor.js": "0ecccce8805c45f06e5806e4ecdeaa9644694d0325e3b22bd7224a9d07297b65",
+      "docs/draft-desk/js/revisions.js": "df970af0d2b94a35311615982420e7394e1a25b625fd78cd32f1003cb380a311",
+      "desktop/safe-write.js": "e550ac20f21d9856f693176454f4b774bc2ae463d4bf189d3c26c131ea54555e",
+      "docs/draft-desk/js/updates.js": "9d97aeb30f39dbc7b10947422b58cc2c11551b7063ec498144f447c6586f2993",
+      "docs/draft-desk/js/zip.js": "ba94bfb7d211f1e32c1d1259f3f0d8e3d561989caaab24536ca9fc8d15f505d4"
+    }
+  },
+  "prompt": {
+    "version": "1.0.0",
+    "commit": "3ffd1a69cb6ab9082071f37d6a6d9591837f8c7f",
+    "files": {
+      "scripts/prompt_engine.py": "eb79853681eac7b4e2fad0698b6ce1564447488ae360fb3a85fe373a4606ae53",
+      "scripts/compose.py": "b1360f49321cb1cd115942f95ca21cc7282b470c5f1dbdf667d12e8e9f49b7e4",
+      "scripts/test_prompt_engine.py": "480d1c6ab6a82c438b6eaf9001669f4fb6a71dc0443481235ea8484db2ff5703"
+    }
+  }
+}

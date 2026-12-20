@@ -1,6 +1,6 @@
 # Writing Doctor
 
-The site uses the upstream TutorPrompts generator, Draft Desk web editor and Electron host directly. The separate shared platform checkouts from the earlier project were unavailable. No equivalence to those repositories is assumed.
+The site uses the upstream TutorPrompts generator, Draft Desk web editor and Electron host directly. TutorPrompts supplies prompt-platform and desktop-platform 1.0.0. platforms.lock.json records the independently verified release commits and file checksums. The build checks both before import and checks the staged desktop again. The generated prompts are unchanged from 690b804.
 
 ## Reproduce
 
