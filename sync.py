@@ -106,6 +106,12 @@ pkg=json.loads((desktop/'package.json').read_text())
 pkg.update(version=product['version'],name=product['slug'],productName=desktop_name,desktopName='writing-doctor.desktop',description='Writing checks for professional writers')
 pkg['build'].update(appId='io.github.markbeachill.writingdoctor',productName=desktop_name,artifactName='Writing-Doctor-${version}-${os}-${arch}.${ext}')
 pkg['build']['nsis']['shortcutName']=desktop_name
+pkg['build']['files'].append('desktop-platform.json')
+pkg['build']['win']['artifactName']='Writing-Doctor-Desktop-${version}-win-x64.${ext}'
+pkg['build']['linux']['artifactName']='Writing-Doctor-Desktop-${version}-linux-x86_64.${ext}'
+pkg['build']['linux']['category']='Office'
+pkg['homepage']='https://markbeachill.github.io/writing-doctor/'
+pkg['repository']['url']='https://github.com/markbeachill/writing-doctor.git'
 (desktop/'package.json').write_text(json.dumps(pkg,indent=2))
 native=desktop/'main.js'
 patch(native,'const SMOKE =', '''// Keep the pre-upgrade Windows profile.
