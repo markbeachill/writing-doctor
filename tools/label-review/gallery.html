@@ -62,7 +62,7 @@ function show(){
    if(l.value!==l.raw)source.append(el('div',l.raw))
    const cell=row.insertCell()
    for(const id of l.screens){
-    const r=data.results.find(x=>x.id===id)
+    const r=data.results.find(x=>x.id===x.device+'-'+id)
     if(!r)continue
     const button=el('button',id);button.onclick=()=>{map=false;current=r.id;$('#q').value=$('#filter').value='';show();window.scrollTo(0,0);$('aside [aria-pressed=true]')?.scrollIntoView({block:'nearest'})}
     cell.append(button)
