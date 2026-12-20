@@ -1,27 +1,17 @@
 @echo off
 setlocal
-pushd "%~dp0..\.."
+pushd "%~dp0..\.." || exit /b 1
+if not exist "Label review\logs" mkdir "Label review\logs"
 where node >nul 2>nul || goto :missing
-where python >nul 2>nul || goto :missing
-if exist "desktop\prepare.py" if exist "desktop\ui\model.js" (
-  python desktop\prepare.py
-  if errorlevel 1 goto :failed
-)
-python tools\label-review\map.py --check
-if errorlevel 1 goto :failed
-if not exist "tools\label-review\node_modules\playwright-core\package.json" (
-  call npm ci --prefix tools\label-review --ignore-scripts --no-audit --no-fund
-  if errorlevel 1 goto :failed
-)
-node tools\label-review\run.mjs %*
+node tools\label-review\run.mjs --local %*
 if errorlevel 1 goto :failed
 if "%~1"=="" start "" "Label review\index.html"
 popd
 exit /b 0
 :missing
-echo Install Python 3 and Node.js 22 or later.
+echo Node.js 22 or later is required. > "Label review\logs\latest.log"
 :failed
-echo Review failed. See the messages above and any gallery path printed.
+echo Review failed. See "Label review\logs\latest.log".
 popd
 pause
 exit /b 1

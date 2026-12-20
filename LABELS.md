@@ -13,3 +13,5 @@ Check my tone and Identify unnecessary words share WT6. Each stores its choice I
 ## Trace wording across screens
 
 See [the review guide](tools/label-review/README.md) for the searchable label map, comparison commands and limitations. Run the commands at the repository root. Rebuild this product with `python sync.py ../tutorprompts`. Use the pinned checkout specified in the product instructions when applicable.
+
+Windows users can double-click Review-UI.cmd and then Copy-to-Website.cmd at the repository root. The second command stages a local website preview. See tools/label-review/README.md for logs, the capture index, repeat commands and optional GitHub Pages publishing.

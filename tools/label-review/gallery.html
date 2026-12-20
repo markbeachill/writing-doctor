@@ -8,7 +8,7 @@ input,select,button,textarea{font:inherit;padding:9px 13px;border:1px solid #a6b
 @media(max-width:760px){#layout{display:block}aside{max-height:155px;margin-bottom:12px}h1{font-size:26px}}
 </style>
 <header><div><h1></h1><p id="summary"></p></div><button id="save">Export notes</button></header>
-<main><nav><button id="screens" aria-pressed="true">Screens</button><button id="labels" aria-pressed="false">Label map</button>
+<main><nav><a href="captures.html">Capture index</a><a href="captures.csv">CSV</a><button id="screens" aria-pressed="true">Screens</button><button id="labels" aria-pressed="false">Label map</button>
 <input id="q" type="search" placeholder="Search text, a tool code or a label key" aria-label="Search">
 <select id="filter" aria-label="Screen filter"><option value="">All screens</option><option value="failed">Failed</option><option value="changed">Changed or new</option></select></nav>
 <p id="total" role="status"></p><section id="layout"><aside></aside><article></article></section><section hidden id="map"></section></main>
@@ -19,7 +19,7 @@ const notes={},key='review-notes-'+data.product
 try{Object.assign(notes,JSON.parse(localStorage.getItem(key)||'{}'))}catch{}
 const failed=data.results.filter(r=>r.errors.length).length
 $('h1').textContent=data.title+' · Interface review'
-$('#summary').textContent=data.results.length+' screens  /  '+failed+' failed  /  '+Object.keys(data.prompts).length+' prompt bodies verified  /  Fictional examples'
+$('#summary').textContent=data.results.length+' screens  /  '+(data.complete?'':'RUN INCOMPLETE  /  ')+failed+' failed  /  '+Object.keys(data.prompts).length+' prompt bodies verified  /  Fictional examples'
 for(const device of new Set(data.results.map(s=>s.device)))$('#filter').add(new Option(device,device))
 let map=false,current=''
 function openScreen(r){
@@ -27,7 +27,7 @@ function openScreen(r){
  for(const button of document.querySelectorAll('aside button'))button.setAttribute('aria-pressed',String(button.dataset.id===r.id))
  const host=$('article')
  host.replaceChildren(el('small',r.app+' · '+r.device+' · '+r.id),el('h2',r.question))
- const status=el('p',r.errors.length?r.errors.join(' '):r.added?'New screen':r.before?(r.changed?'Image changed':'Image unchanged'):'Automated checks passed')
+ const status=el('p',r.status==='Pending'?'Pending':r.errors.length?r.errors.join(' '):r.added?'New screen':r.before?(r.changed?'Image changed':'Image unchanged'):'Automated checks passed')
  status.className=r.errors.length?'bad':'ok';host.append(status)
  const pair=el('div');pair.className='pair'
  for(const [label,path] of [['Before',r.before],[r.before?'After':'Open full size',r.image]])if(path){
@@ -75,8 +75,8 @@ function show(){
  $('#total').textContent=list.length+' screens. Desktop views use the packaged interface with simulated local storage. No AI service was contacted.'
  const menu=$('aside');menu.replaceChildren()
  for(const r of list){
-  const button=el('button',r.step+' '+(r.choice||''));button.dataset.id=r.id
-  button.append(el('small',r.device+' · '+r.app+(r.errors.length?' · FAILED':r.added?' · NEW':r.changed?' · CHANGED':'')))
+  const button=el('button',r.name);button.dataset.id=r.id
+  button.append(el('small',r.device+' · '+r.appName+(r.errors.length?' · FAILED':r.added?' · NEW':r.changed?' · CHANGED':'')))
   button.onclick=()=>openScreen(r);menu.append(button)
  }
  if(list.length)openScreen(list.find(r=>r.id===current)||list[0]);else $('article').textContent='No matching screens.'

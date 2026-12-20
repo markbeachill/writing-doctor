@@ -13,6 +13,34 @@ Work from a product repository root. The shared source lives in desktop-platform
 5. Use `node tools/label-review/run.mjs --before "Label review/before" --out "Label review/after"`. Add `--label app-name` to select planned screens and dependent labels, or `--scene home` for one checkpoint. Use `--size all` for desktop, laptop, ipad and dark, or choose one size on both runs. Dark requests the dark colour scheme where supported. The screenshots are browser viewports, not physical devices.
 6. Open index.html and inspect the screenshots, including text clipping, readability and whether an action does what its name suggests. The gallery distinguishes changed image bytes from failed checks. Dates, focus and rendering can cause differences. Text matches are substring evidence in page text and accessible attributes, including off-screen controls. They do not establish that a string is visible in the picture. The JSON report includes the resolved map, each question, text, errors and matching keys. Export notes before moving the gallery. Browser storage for local files varies.
 
-If a screen fails, the command returns a failure code and the report identifies the failed step. Use separate output folders for partial runs. Keep reports local. Updating a screenshot does not publish it or change the application.
+If a screen fails, the command returns a failure code and the report identifies the failed step. Filtered runs default to Label review/selection. Use separate output folders for comparisons. Keep reports local. Updating a screenshot does not publish it or change the application.
 
 The scene design, dimensions, fictional draft records, correction protocol and review questions build on the Draft Desk review suite. The original 50 scenes, guide captures and editable working examples remain available in TutorPrompts.
+
+## Local files and failure recovery
+
+Run these from the product root. For the first run use the launcher or add --local so the review dependency is installed and Reflective Desktop templates are prepared. On Windows double-click Review-UI.cmd at the repository root. Review.cmd is the same entry point inside tools/label-review.
+
+    Review-UI.cmd
+    Review-UI.cmd --size all
+    Review-UI.cmd --scene home
+    node tools/label-review/run.mjs --local --size all
+
+The default laptop run covers every checkpoint. Select the capture index in the gallery or open Label review/captures.html directly. Each name links to its PNG. captures.csv includes the capture ID, screen name, application and ID, tool, choice, viewport, status, filename, page, review question, repeat command and error. review.json preserves the machine-readable records and image hashes. The index starts with pending screens before launching the browser. The latest report is authoritative if older images remain on disk.
+
+Label review/logs contains timestamped runs, latest.log, last-review.log and last-copy.log. A launcher error before Node starts may only have latest.log. Look for FAIL, a scene ID, a stack trace or a missing executable. Blocked external lookups can appear as network warnings in an offline run. A failed scene is identified in failed-screens.json and a failed or incomplete run cannot be exported. After a targeted retry, run the full set again before export. Logs may contain local paths. Keep logs and exported notes private.
+
+## Copy and publication
+
+1. Inspect the fictional examples. Run Copy-to-Website.cmd. It stages a clean website gallery at Label review/website/ui-review/PRODUCT/index.html. Open that index before sharing. Export includes only reviewed PNGs, the generated HTML and an ownership manifest of filenames and hashes. It excludes the private report, prompts, label map, logs, notes, comparison images and unrelated files. It checks the prompt lock, source fingerprint, coverage and each image checksum. Existing unmanaged or edited galleries are protected.
+2. To integrate a prepared Pages site, run the following from the app root. Supply the actual staging directory containing the website index. This makes a local copy only. Use a disposable build directory when the site gets rebuilt. Copy again after assembly and before packaging. Do not copy the maintainer gallery into a product's published docs or dist tree.
+
+    Copy-to-Website.cmd --site-root "C:\path to\prepared Pages site"
+
+3. For direct GitHub upload, use a separate existing gallery repository with Pages configured from an existing branch root or docs folder and an index.html. Git, an authenticated GitHub CLI and Git commit identity are required. Replace OWNER/REPO below. The command checks the Pages source, clones it into a temporary directory and stages only ui-review/PRODUCT. It displays the target and waits for PUBLISH before committing and pushing. A push can make screenshots public. It never changes repository visibility or Pages settings. A protected branch may reject the push. Check the deployment afterwards. The command excludes the five product and builder repositories.
+
+    Copy-to-Website.cmd --github OWNER/REPO
+
+For a non-default report add --from "Label review/after". A review-only run never copies or publishes. Leave generated content out of product Git history. Keep an optional published selection separate from complete developer evidence. TutorPrompts packages docs, Reflective Writer uses docs and Writing Doctor builds a separate gh-pages tree with a fixed copy list. A manual commit to that last branch can stop the normal publisher. This tooling does not alter any of those release processes.
+
+After a complete run, test the index and export safeguards offline with `python tools/label-review/test-export.py`. The test uses a temporary folder.

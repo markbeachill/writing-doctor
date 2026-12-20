@@ -106,6 +106,14 @@ def rows():
                        purpose=purposes.get(key.split('.')[-1],'Interface wording for '+key),code=code,
                        policy=policy,screens=screens)
 
+def source_id():
+    # Hash display sources and fixtures independently of the prompt-body lock.
+    paths={root/path for path in cfg['sources']}|{here/'product.json',root/cfg['catalogue']}
+    for folder in (root/cfg['ui'],root/cfg['ui']/'js',root/cfg['ui']/'css',root/cfg['site']):
+        for pattern in ('*.css','*.js','*.html'):
+            paths.update(folder.glob(pattern))
+    return digest(json.dumps([(p.relative_to(root).as_posix(),digest(read(p))) for p in sorted(paths)]))
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--find')
@@ -137,7 +145,7 @@ def main():
             if digest(read(here/file))!=sha: raise ValueError('Shared review module drift: '+file)
         if bodies!=lock['prompts']: raise ValueError('Protected prompt bodies differ from the reviewed baseline')
         if opt.json:
-            print(json.dumps(dict(cfg=cfg,scenes=scenes,labels=entries,apps=apps,prompts=bodies)))
+            print(json.dumps(dict(source=source_id(),cfg=cfg,scenes=scenes,labels=entries,apps=apps,prompts=bodies)))
         else: print(product,len(entries),'resolved labels,',len(scenes),'scenes,',len(bodies),'protected prompts verified')
     else: print(json.dumps(entries,indent=2,ensure_ascii=False))
 if __name__=='__main__': main()
