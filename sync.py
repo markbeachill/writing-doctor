@@ -91,6 +91,9 @@ patch(desk/'app.html','<option>Essay</option>','<option>Email</option><option>Br
 js=desk/'js/app.js'
 text=js.read_text()
 js.write_text(text[:text.index('  async function upstreamVersionCheck()')] + text[text.index('  // ---------------------------------------------------------------- automatic backup'):])
+sys.path.insert(0,str(here/'scripts'))
+from editor_labels import install, desktop_name
+install(desk,patch,bundle)
 # Desktop is a generated build directory. The original packaging script reads ../docs.
 stage=here/'.build'
 desktop=stage/'desktop'
@@ -100,11 +103,22 @@ shutil.copytree(root/'desktop',desktop,ignore=shutil.ignore_patterns('node_modul
 for folder in ('draft-desk','prompt-libraries'):
     shutil.copytree(dist/folder,stage/'docs'/folder)
 pkg=json.loads((desktop/'package.json').read_text())
-pkg.update(name=product['slug'],productName=product['name'],desktopName='writing-doctor.desktop',description='Writing Doctor with Draft Desk for professional writers')
-pkg['build'].update(appId='io.github.markbeachill.writingdoctor',productName=product['name'],artifactName='Writing-Doctor-${version}-${os}-${arch}.${ext}')
-pkg['build']['nsis']['shortcutName']=product['name']
+pkg.update(name=product['slug'],productName=desktop_name,desktopName='writing-doctor.desktop',description='Writing checks for professional writers')
+pkg['build'].update(appId='io.github.markbeachill.writingdoctor',productName=desktop_name,artifactName='Writing-Doctor-${version}-${os}-${arch}.${ext}')
+pkg['build']['nsis']['shortcutName']=desktop_name
 (desktop/'package.json').write_text(json.dumps(pkg,indent=2))
-patch(desktop/'main.js','title: "Draft Desk",','title: "Writing Doctor",')
+native=desktop/'main.js'
+patch(native,'const SMOKE =', '''// Keep the pre-upgrade Windows profile.
+if (process.env.DRAFT_DESK_SMOKE !== "1") {
+  const profile = path.join(app.getPath("appData"),"Writing Doctor");
+  fs.mkdirSync(profile,{recursive:true});
+  app.setPath("userData",profile);
+}
+const SMOKE =''')
+patch(native,'github.io/tutorprompts/','github.io/writing-doctor/')
+patch(native,'SITE + "draft-desk/"','SITE')
+native.write_text(''.join(line.replace('Draft Desk',desktop_name) for line in native.read_text().splitlines(True)
+                          if 'AI Personal Tutor Toolkit website' not in line))
 print(run('node','scripts/copy-web.mjs',cwd=desktop))
 print(run('node','scripts/check-web.mjs',cwd=desktop))
 for file in (desktop/'web').rglob('*'):
@@ -115,6 +129,10 @@ tests=stage/'src/draft-desk'
 tests.mkdir(exist_ok=True,parents=True)
 for file in ('test-libraries.cjs','test-archive.cjs'):
     shutil.copyfile(root/'src/draft-desk'/file,tests/file)
+    if file=='test-libraries.cjs':
+        # Exercise the profile selection in the simulated Electron host.
+        patch(tests/file,'app:{getPath:()=>home,',
+              'app:{setPath:(key,val)=>{assert.equal(key,"userData");assert.equal(val,path.join(home,"Writing Doctor"))},getPath:()=>home,')
     print(run('node','src/draft-desk/'+file,cwd=stage))
 
 verify_platform(stage,'desktop')

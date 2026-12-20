@@ -1,13 +1,13 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm')
 const nodes={}
 const el=k=>nodes[k]??={value:'',classList:{toggle(){}},focus(){},scrollIntoView(){},showModal(){this.open=true},close(){this.open=false}}
-const ctx=vm.createContext({DraftDeskCore:require("./dist/draft-desk/js/core.js"),DraftDeskSentences:require("./dist/draft-desk/js/sentences.js"),DraftDeskHandoff:require("./dist/draft-desk/js/handoff.js"),window:{},document:{querySelector:el},localStorage:{},assert})
-vm.runInContext(fs.readFileSync("dist/prompt-libraries/app/app_prompts.js","utf8")+fs.readFileSync('dist/app.js','utf8')+`
+const ctx=vm.createContext({DraftDeskCore:require("./dist/draft-desk/js/core.js"),DraftDeskSentences:require("./dist/draft-desk/js/sentences.js"),DraftDeskHandoff:require("./dist/draft-desk/js/handoff.js"),window:{ProductLabels:require('./dist/draft-desk/js/product-labels.js')},document:{querySelector:el,querySelectorAll:()=>[]},localStorage:{},assert})
+vm.runInContext(fs.readFileSync("dist/draft-desk/js/catalogue.js","utf8")+fs.readFileSync("dist/prompt-libraries/app/app_prompts.js","utf8")+fs.readFileSync('dist/app.js','utf8')+`
 assert.equal($('#grid').innerHTML.split('<article>').length,12)
 search.value='wordiness';render();assert.equal($('#grid').innerHTML.split('<article>').length,2)
 search.value=''
 $('#grid').onclick({target:{closest:()=>({dataset:{save:'1'}})}})
-$('#saved').onclick();assert.match($('#grid').innerHTML,/Test flow/)
+$('#saved').onclick();assert.match($('#grid').innerHTML,/Check sentence flow/)
 assert.equal(saved.length,1)
 for(let i=0;i<checks.length;i++){const value=prepare(i,"my draft","email");assert.ok(value.includes("my draft")&&value.includes(code(checks[i][0]))&&!value.includes("[[STUDENT_TEXT]]")&&!value.includes("rewrite the whole piece unless asked"))}
 for(const [,ids] of paths){
