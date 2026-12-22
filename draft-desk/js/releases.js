@@ -9,14 +9,14 @@
 // - date: "14 December 2026"; changes: one line each, saying what the student can now do.
 window.DraftDeskReleases = [
   {
-    "version": "0.27.0",
-    "tag": "desktop-v0.27.0",
+    "version": "0.28.0",
+    "tag": "desktop-v0.28.0",
     "date": "22 December 2026",
     "minor": false,
-    "headline": "Help with choosing how to use AI",
+    "headline": "Clearer teaching examples",
     "changes": [
-      "How to use AI is now the first section in Settings.",
-      "Its Help button opens a page that explains the choices, says which suits you, and links to each AI service."
+      "The writing coach now picks made-up examples that are less like your own sentence, so the thinking stays with you.",
+      "Replies now tell you to go back to Writing Doctor. They used to say Draft Desk, the editor it is built from."
     ]
   }
 ];
