@@ -19,6 +19,7 @@ spec = json.loads(read('src/product.labels.json'))
 product = cfg['product']
 journal = cfg['engine']=='journal'
 doctor = product=='writing-doctor'
+sports = product=='sports-reporter'
 web, desktop = product+'-web', product+'-desktop'
 if spec['product']!=product or set(apps)!={web,desktop}:
     raise ValueError('Review product registration')
@@ -34,24 +35,32 @@ if journal:
     add('action',desktop,'action','Can the writer decide and record what to try next?')
     add('versions',desktop,'versions','Can the writer return to their own earlier words?')
 else:
-    pick = 'tone' if doctor else 'wt3-p'
+    pick = 'tone' if doctor else 'report' if sports else 'wt3-p'
     if doctor:
         add('guide',web,'guide','Does the guide use the same names as the editor?')
         for k in apps[web]['tools']:
             add('card-'+k,web,'card','Does the description explain the check and keep the writer in control?',k)
         add('transfer',web,'transfer','Does the website open the editor with the same focus?',pick)
+    if sports:
+        add('directory',web,'directory','Can a writer tell which tool suits their piece?')
+        add('guide',web,'guide','Does the guide point to every tool?')
     for a in (web,desktop):
         add(a+'-drafts',a,'drafts','Does the draft list identify the app correctly?')
         add(a+'-choose',a,'choose','Can the writer recognise the selected check?',pick)
     for k,t in apps[desktop]['tools'].items():
         if t['code']=='WT5-E':
             add('finding',desktop,'finding','Does a specific finding lead to the lesson?',k)
-        elif doctor or k in ('wt3-p','wt4-s','wt6','st2','at10'):
+        elif doctor or sports or k in ('wt3-p','wt4-s','wt6','st2','at10'):
             add('choose-'+k,desktop,'choose','Is the tool name readable beside the draft?',k)
-    for k in (('tone','wordiness') if doctor else ('wt3-p',)):
+    for k in (('tone','wordiness') if doctor else (pick,)):
         for step,question in [('send','Is it clear who sends what to the provider?'),('feedback','Is the check recognisable in the response?'),('history','Can the writer trace which check they used?')]:
             add(step+'-'+k,desktop,step,question,k)
     add('settings',desktop,'settings','Do the document options suit this audience?')
+
+if cfg.get('detail'):
+    for key,entry in json.loads(read(cfg['detail']+'/catalog.json')).items():
+        add(key.lower(),web,'detail',entry[4] if len(entry)>4 else '')
+        scenes[-1].update(group=entry[0],name=key+' '+entry[1])
 
 def hashes():
     if journal:
@@ -73,11 +82,11 @@ def trace(a,key):
             'open-app':['home'],'continue-app':['card'],'select-text':['transfer'],
             'library-name':['home','settings'],'about-app':['settings'],'ai-role':['feedback','reply']}
     def relevant(s):
-        if s['app']!=a: return False
+        if s['app']!=a or s['step']=='detail': return False
         if not k: return key=='app-name' or s['step'] in stages.get(key,[])
-        if s['step']=='guide': return k in ('mistakes','tone','wordiness','practice') and parts[-1]=='title'
+        if s['step']=='guide': return doctor and k in ('mistakes','tone','wordiness','practice') and parts[-1]=='title'
         if s['step']=='directory': return True
-        if s['step']=='home': return doctor and parts[-1]!='focus'
+        if s['step']=='home': return (doctor and parts[-1]!='focus') or (sports and parts[-1] in ('title','description'))
         if s['step']=='card' and s['choice']=='practice' and k=='mistakes': return parts[-1]=='title'
         if s['step']=='choose' and s['choice']!=k:
             return s['id']==a+'-choose' and choices[k]['code']!='WT5-E' and parts[-1]!='focus'
@@ -109,6 +118,8 @@ def rows():
 def source_id():
     # Hash display sources and fixtures independently of the prompt-body lock.
     paths={root/path for path in cfg['sources']}|{here/'product.json',root/cfg['catalogue']}
+    if cfg.get('detail'):
+        paths.update(p for p in (root/cfg['detail']).iterdir() if p.is_file())
     for folder in (root/cfg['ui'],root/cfg['ui']/'js',root/cfg['ui']/'css',root/cfg['site']):
         for pattern in ('*.css','*.js','*.html'):
             paths.update(folder.glob(pattern))
