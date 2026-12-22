@@ -6,6 +6,11 @@
   "catalogue": "dist/draft-desk/js/catalogue.js",
   "bundle": "dist/prompt-libraries/app/app_prompts.js",
   "engine": "desk",
+  "pictures": {
+    "laptop-choose-tone": "dist/screens/choose.png",
+    "laptop-send-wordiness": "dist/screens/send.png",
+    "laptop-feedback-wordiness": "dist/screens/feedback.png"
+  },
   "sources": [
     "dist/index.html",
     "dist/draft-desk/app.html",
