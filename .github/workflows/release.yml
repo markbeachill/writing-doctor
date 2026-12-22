@@ -36,6 +36,7 @@ jobs:
           node test-desk.cjs
           node test-desk.cjs --desktop
           git diff --exit-code -- dist sources.json
+          python scripts/website.py ../website "$GITHUB_SHA"
       - name: Package the checksum-pinned Windows runtime
         working-directory: product
         run: |
