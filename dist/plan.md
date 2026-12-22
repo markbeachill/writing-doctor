@@ -27,7 +27,7 @@ Eleven entries use ten [TutorPrompts v4.5.0](https://github.com/markbeachill/tut
 
 The website and Windows build share the resulting bundle, Draft Desk 0.24.2 editor and revision tools. The full editor offers WT5-E from a sentence finding. Its default level is Work. The Windows build uses the upstream Electron code with a separate Writing Doctor application identity. Product terminology is compiled separately from src/product.labels.json. Both shared platforms are pinned at v1.0.0 through TutorPrompts. Their module checksums match the original platform bundles.
 
-The source templates stay intact upstream. At assembly time a short authorship restriction applies within each individual check. WT2 uses invented examples in place of the exception for modelling the writer’s own sentence. WT6 loses its exception allowing a full rewrite on request. Other wording, including student terminology and turn order, remains inherited. UK English is the default. External AI responses can vary. No live model comparison has been completed.
+The source templates stay intact upstream. At assembly time a short authorship restriction applies within each individual check. WT2 uses invented examples in place of the exception for modelling the writer’s own sentence. WT6 loses its exception allowing a full rewrite on request. Other wording, including student terminology and turn order, remains inherited. Since 0.28.0 the prompts come from TutorPrompts 4.5.1, and the phrases the writer sees name Writing Doctor in place of Draft Desk. Two of eleven example chats had sent the writer to Draft Desk (testing/records, 22 December 2026). UK English is the default. External AI responses can vary. No live model comparison has been completed.
 
 ## Review pathways
 

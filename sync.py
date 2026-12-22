@@ -40,6 +40,13 @@ policy=(here/'authorship.txt').read_text().strip()
 edits={
  'WT6':('Do not rewrite the whole piece unless asked.','Do not rewrite the whole piece, even if asked.'),
  'WT2':("Do not use the student's own sentence as the “After” version unless the student has already attempted a rewrite or explicitly asks for a model.",'Do not use the student’s own sentence as the “After” version. Use an invented example.')}
+# The writer reads these phrases, so they name this app. Instructions to the AI and the
+# === markers === keep Draft Desk: the editor looks for the markers.
+names=[(old,old.replace('Draft Desk','Writing Doctor')) for old in (
+ 'copy this feedback into Draft Desk','copy this into Draft Desk','copy the summary into Draft Desk',
+ 'help me take this back to Draft Desk','Help you take this back to Draft Desk','choose another tool in Draft Desk',
+ "in Draft Desk's reply box",'press "Ask for a summary" in Draft Desk')]
+renamed=set()
 def digest(text):return hashlib.sha256(text.encode()).hexdigest()
 registry={t['code']:t for t in bundle['tools']}
 bundle['tools']=[]
@@ -57,17 +64,22 @@ for code,title in product['tools'].items():
             old,new=edits[code]
             if body.count(old)!=1:raise ValueError(f'Review adaptation {src}')
             body=body.replace(old,new)
+        for old,new in names:
+            if old in body:
+                renamed.add(old)
+                body=body.replace(old,new)
         body=policy+'\n\n'+body
         audit[code][mode]=dict(source=str(src),upstream=digest(original),assembled=digest(body))
         info.update(sha256=digest(body),characters=len(body))
         if mode=='chat':t.update(template=body,**info)
         else:t['templates'][mode]=body
     bundle['tools'].append(t)
+if len(renamed)!=len(names):raise ValueError(f'Review app names: {[o for o,_ in names if o not in renamed]}')
 bundle['tool_count']=len(bundle['tools'])
 dest=dist/'prompt-libraries/app'
 dest.mkdir(parents=True,exist_ok=True)
 (dest/'app_prompts.js').write_text('window.DRAFT_DESK_PROMPTS = '+json.dumps(bundle,ensure_ascii=False)+';\n')
-(here/'sources.json').write_text(json.dumps(dict(commit=product['commit'],version=bundle['release_version'],tools=audit,exceptions=edits),indent=2)+'\n')
+(here/'sources.json').write_text(json.dumps(dict(commit=product['commit'],version=bundle['release_version'],tools=audit,exceptions=edits,app_name=dict(names)),indent=2)+'\n')
 print('Verified 20 source assemblies and built',bundle['title'])
 # Turn Draft Desk into Writing Doctor with TutorPrompts' own builder (settings: product-app.mjs).
 sys.path.insert(0,str(here/'scripts'))

@@ -1,6 +1,6 @@
 # Writing Doctor
 
-The site uses the upstream TutorPrompts generator, Draft Desk web editor and Electron host directly. TutorPrompts supplies prompt-platform and desktop-platform 1.0.0. platforms.lock.json records the independently verified release commits and file checksums. The build checks both before import. The generated prompts are unchanged from 690b804.
+The site uses the upstream TutorPrompts generator, Draft Desk web editor and Electron host directly. TutorPrompts supplies prompt-platform and desktop-platform 1.0.0. platforms.lock.json records the independently verified release commits and file checksums. The build checks both before import. The prompts come from the pinned commit. `sync.py` adds the authorship rule, makes the two edits listed in `sources.json`, and names this app in the phrases the writer sees (0.28.0).
 
 ## Reproduce
 
