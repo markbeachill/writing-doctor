@@ -1,14 +1,14 @@
-/* Writing Doctor: the simple view (Settings > Simple view), after ChordMusic's feature levels.
+/* Draft Desk: the simple view (Settings > Simple view), after ChordMusic's feature levels.
 
    One table names every part of the screen that the simple view can hide. Each control in
    app.html that belongs to a row carries data-feature="id" (every tab, every ribbon group
-   and the Settings sections). With the simple view on, Writing Doctor marks the controls of the
+   and the Settings sections). With the simple view on, Draft Desk marks the controls of the
    hidden rows with data-feature-off and the CSS hides them.
 
    For now the simple view hides nothing: no row is hidden by default (DEFAULT_HIDDEN is
    empty). It is the frame for a later step, where a parent or teacher chooses what a
    student sees and can lock it, settings included. A row with `keep: true` can never be
-   hidden, so Writing Doctor always has a way to write, save and reach Settings.
+   hidden, so Draft Desk always has a way to write, save and reach Settings.
 
    Pure: no DOM. Used by app.js and tested by src/draft-desk/test-ui.mjs. */
 (function (root, factory) {
@@ -36,7 +36,7 @@
     // ── Draft ──
     { id: "draft-format", where: "Write", name: "Format: bold, italic, headings, lists" },
     { id: "draft-redraft", where: "Write", name: "Edit: edit in focus, read aloud" },
-    // ── Writing checks ──
+    // ── Ask tutor ──
     { id: "ask-extras", where: "Writing checks", name: "Extras for a request: short summary, earlier summary, paragraph numbers" },
     // ── Drafts page ──
     { id: "drafts-backup", where: "Drafts page", name: "Back up all drafts, restore a backup" },

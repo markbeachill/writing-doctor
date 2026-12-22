@@ -70,11 +70,11 @@
      an option that is off needs no value. */
   function fillTemplate(template, values, fillIns, options) {
     const problems = checkTemplate(template, fillIns);
-    if (problems.length) throw new Error("This prompt template does not match Draft Desk: " + problems.join("; "));
+    if (problems.length) throw new Error("This prompt template does not match Writing Doctor: " + problems.join("; "));
     const on = optionSet(options);
     for (const f of fillIns) {
       if (f.option && !on.has(f.option)) continue;
-      if (!(f.name in values)) throw new Error(`Draft Desk has no value for [[${f.name}]]`);
+      if (!(f.name in values)) throw new Error(`Writing Doctor has no value for [[${f.name}]]`);
     }
     return applyOptions(template, on).replace(FILL_IN_RE, (_m, name) => {
       const v = String(values[name]);
@@ -138,8 +138,8 @@
         : `A selected passage (${formatNumber(words)} words) from a longer piece`;
     const ret =
       s.returnMode === "summary"
-        ? "A summary of the whole conversation (the student will type summary at the end)"
-        : "Feedback (the student will copy your feedback reply)";
+        ? "A summary of the whole conversation (the writer will type summary at the end)"
+        : "Feedback (the writer will copy your feedback reply)";
     const line = (v) => {
       const t = String(v || "").replace(/\s+/g, " ").trim();
       return t || NOT_GIVEN;
@@ -177,8 +177,8 @@
     { key: "where", label: "Where", list: "," },
     { key: "nextStep", label: "Next step" },
     { key: "openPoints", label: "Open points", list: ";" },
-    { key: "attempt", label: "Student's attempt" },
-    { key: "unsure", label: "Tutor unsure about" },
+    { key: "attempt", label: "Writer's attempt" },
+    { key: "unsure", label: "Coach unsure about" },
   ];
   const SHORT_SUMMARY_MAX = 2000;
   const NONE_WORDS = /^(none|none yet|nothing|n\/a|-)\.?$/i;
@@ -258,7 +258,7 @@
         text:
           (tool.base_code || tool.code) === "WT4"
             ? `This is ${formatNumber(words)} words. WT4 checks every paragraph, so a long piece makes a very long reply. Free AI plans may cut it off: send a section at a time.`
-            : `This is ${formatNumber(words)} words. The tutor reviews long inputs only in part; around 300 to 800 words works best, and free AI plans may struggle.`,
+            : `This is ${formatNumber(words)} words. The coach reviews long inputs only in part; around 300 to 800 words works best, and free AI plans may struggle.`,
       });
     }
     if (tool && tool.recommended_scope === "whole" && words < 150) {
@@ -512,9 +512,9 @@
 
   /* How a prompt reached the AI, for the history and the record. */
   function viaLine(via) {
-    if (!via || !via.provider) return "copied into the student's own AI chat";
-    const names = { openai: "OpenAI", anthropic: "Anthropic", google: "Google", openrouter: "OpenRouter", ollama: "Ollama on the student's computer", chatgpt: "ChatGPT (signed in)" };
-    return `sent by Draft Desk to ${names[via.provider] || via.provider}${via.model ? " (" + via.model + ")" : ""}`;
+    if (!via || !via.provider) return "copied into the writer's own AI chat";
+    const names = { openai: "OpenAI", anthropic: "Anthropic", google: "Google", openrouter: "OpenRouter", ollama: "Ollama on the writer's computer", chatgpt: "ChatGPT (signed in)" };
+    return `sent by Writing Doctor to ${names[via.provider] || via.provider}${via.model ? " (" + via.model + ")" : ""}`;
   }
 
   /* The AI-use record a student can keep or show a teacher. */
@@ -526,18 +526,18 @@
     L.push(`# AI-use record: ${piece.title || "Untitled piece"}`);
     L.push("");
     L.push(
-      `Made with Draft Desk from the AI Personal Tutor Toolkit${info.promptVersion ? ` (app prompts v${info.promptVersion})` : ""}. Exported ${fmtDate(info.now || new Date().toISOString())}.`
+      `Made with Writing Doctor${info.promptVersion ? ` (app prompts v${info.promptVersion})` : ""}. Exported ${fmtDate(info.now || new Date().toISOString())}.`
     );
     L.push("");
     L.push(
       sent.some((s) => s.via)
-        ? "Draft Desk builds a tutor prompt from the student's chosen tool, settings and writing. Some prompts were sent by Draft Desk to an AI service the student chose (named below), and the reply was put into a separate feedback panel; others were pasted into the student's own AI chat and the reply pasted back. Draft Desk never writes AI text into the draft: every change to the draft was typed by the student."
-        : "Draft Desk builds a tutor prompt from the student's chosen tool, settings and writing. The student pasted it into their own AI chat and pasted the AI's reply into a separate feedback panel. Draft Desk never writes AI text into the draft: every change to the draft was typed by the student."
+        ? "Writing Doctor builds a coach prompt from the writer's chosen tool, settings and writing. Some prompts were sent by Writing Doctor to an AI service the writer chose (named below), and the reply was put into a separate feedback panel; others were pasted into the writer's own AI chat and the reply pasted back. Writing Doctor never writes AI text into the draft: every change to the draft was typed by the writer."
+        : "Writing Doctor builds a coach prompt from the writer's chosen tool, settings and writing. The writer pasted it into their own AI chat and pasted the AI's reply into a separate feedback panel. Writing Doctor never writes AI text into the draft: every change to the draft was typed by the writer."
     );
     L.push("");
     L.push("## Overview");
     L.push("");
-    if (piece.practice) L.push("- This is a practice draft: made-up writing that came with Draft Desk, not the student's own work.");
+    if (piece.practice) L.push("- This is a practice draft: made-up writing that came with Writing Doctor, not the writer's own work.");
     L.push(`- Piece started: ${fmtDate(piece.created)}`);
     L.push(`- Prompts sent to an AI: ${sent.length}`);
     L.push(`- Feedback or summaries received: ${fb.length}`);
@@ -555,7 +555,7 @@
         L.push(
           `- What was sent: ${step.scope === "topic" ? "a topic or question" : step.scope === "whole" ? "the whole piece" : step.scope === "mistake" ? "one mistake from a sentence review, to have it explained" : "a selected passage"} (${formatNumber(step.words)} words)`
         );
-        if (step.previousText) L.push("- Included the previous version, as a revision for the tutor to review");
+        if (step.previousText) L.push("- Included the previous version, as a revision for the coach to review");
         const ex = step.options || {};
         const extrasUsed = [
           ex.reply_summary ? "asked for a short summary at the end of the reply" : "",
@@ -573,7 +573,7 @@
         L.push(quoteBlock(step.text));
         if (step.previousSummary) {
           L.push("");
-          L.push("Short summary of earlier feedback sent with it (kept by Draft Desk and checked by the student):");
+          L.push("Short summary of earlier feedback sent with it (kept by Writing Doctor and checked by the writer):");
           L.push("");
           L.push(quoteBlock(step.previousSummary));
         }
@@ -583,60 +583,60 @@
             ? "AI summary of the conversation (the AI's own account)"
             : step.kind === "sentence_review"
               ? "AI sentence review"
-              : "AI tutor feedback";
+              : "Writing feedback";
         L.push(`### ${fmtDate(step.time)}: ${label}${step.toolCode ? ` from ${step.toolCode}` : ""}`);
         L.push("");
         if (step.via) {
-          L.push(`Received directly from ${viaLine(step.via).replace(/^sent by Draft Desk to /, "")}.`);
+          L.push(`Received directly from ${viaLine(step.via).replace(/^sent by Writing Doctor to /, "")}.`);
           L.push("");
         }
         if (step.imported) {
           L.push("Imported conversation reproduced by the external AI. Check against the original chat.", "");
           for (const t of step.turns) {
-            L.push(t.role === "user" ? "Student" : "Tutor", "", quoteBlock(t.content), "");
+            L.push(t.role === "user" ? "Writer" : "Coach", "", quoteBlock(t.content), "");
           }
         }
         if (step.studentTurn) {
-          L.push("The student's reply to the tutor before this:");
+          L.push("The writer's reply to the coach before this:");
           L.push("");
           L.push(quoteBlock(step.studentTurn));
           L.push("");
         }
         if (step.rewriteFlag) {
           L.push(
-            `Draft Desk noted that this reply seemed to contain reworded versions of ${step.rewriteFlag} of the student's sentences.`
+            `Writing Doctor noted that this reply seemed to contain reworded versions of ${step.rewriteFlag} of the writer's sentences.`
           );
           L.push("");
         }
         if (!step.imported) L.push(quoteBlock(step.text));
         if (step.shortSummary && step.shortSummary.text) {
           L.push("");
-          L.push(`Short summary Draft Desk kept from this reply (the AI's own account${step.shortSummary.edited ? ", changed by the student" : ""}):`);
+          L.push(`Short summary Writing Doctor kept from this reply (the AI's own account${step.shortSummary.edited ? ", changed by the writer" : ""}):`);
           L.push("");
           L.push(quoteBlock(step.shortSummary.text));
         } else if (step.shortSummaryRemoved) {
           L.push("");
-          L.push("The student deleted the short summary Draft Desk kept from this reply.");
+          L.push("The writer deleted the short summary Writing Doctor kept from this reply.");
         }
         if (step.kind === "sentence_review") {
-          if (step.setAside) L.push("The student set this review aside in Revise.");
+          if (step.setAside) L.push("The writer set this review aside in Revise.");
           const entries = Object.keys(step.review || {})
             .map((n) => Object.assign({ n: Number(n) }, step.review[n]))
             .filter((e) => e.status && e.status !== "open")
             .sort((a, b) => a.n - b.n);
           L.push("");
-          L.push("Sentence review decisions (every revised sentence was typed by the student):");
+          L.push("Sentence review decisions (every revised sentence was typed by the writer):");
           L.push("");
           if (!entries.length) L.push("- None recorded yet.");
           for (const e of entries) {
             const word = { fixed: "revised", skipped: "skipped", unsure: "for later", kept: "original kept" }[e.status] || e.status;
             L.push(`- Sentence ${e.n}: ${word}${e.status === "fixed" && e.applied === false ? " (put into the draft by hand)" : ""}`);
             if (e.original) L.push(`  - Before: ${String(e.original).replace(/\s+/g, " ")}`);
-            if (e.status === "fixed" && e.revised) L.push(`  - After, typed by the student: ${String(e.revised).replace(/\s+/g, " ")}`);
+            if (e.status === "fixed" && e.revised) L.push(`  - After, typed by the writer: ${String(e.revised).replace(/\s+/g, " ")}`);
           }
         }
       } else if (step.type === "revision") {
-        L.push(`### ${fmtDate(step.time)}: sentence revised by the student`, "", "Before:", "",
+        L.push(`### ${fmtDate(step.time)}: sentence revised by the writer`, "", "Before:", "",
           quoteBlock(step.original), "", "After:", "", quoteBlock(step.revised));
       } else if (step.type === "rewrite") {
         const what = { rewritten: "paragraph rewritten beside the original", kept: "paragraph kept as it was", unsure: "paragraph rewrite marked not sure" }[step.status] || "paragraph rewrite";
@@ -647,7 +647,7 @@
         L.push(quoteBlock(step.original));
         if (step.status === "rewritten") {
           L.push("");
-          L.push("After, typed by the student:");
+          L.push("After, typed by the writer:");
           L.push("");
           L.push(quoteBlock(step.revised));
         }
@@ -734,7 +734,7 @@
   ].join("\n");
 
   function webPage({ title, meta = [], body = "", foot = "" } = {}) {
-    const t = escapeHtml(title || "Draft Desk");
+    const t = escapeHtml(title || "Writing Doctor");
     return (
       '<!DOCTYPE html>\n<html lang="en-GB">\n<head>\n<meta charset="utf-8">\n' +
       '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
@@ -742,7 +742,7 @@
       `<h1>${t}</h1>\n` +
       (meta.length ? `<p class="dd-page-meta">${meta.map(escapeHtml).join("<br>")}</p>\n` : "") +
       body +
-      `\n<p class="dd-page-foot">${escapeHtml(foot || "Saved from Draft Desk.")}</p>\n</body>\n</html>\n`
+      `\n<p class="dd-page-foot">${escapeHtml(foot || "Saved from Writing Doctor.")}</p>\n</body>\n</html>\n`
     );
   }
 

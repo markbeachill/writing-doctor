@@ -15,10 +15,10 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
-  const REPO = "markbeachill/tutorprompts";
+  const REPO = "markbeachill/writing-doctor";
   const RELEASES_API = "https://api.github.com/repos/" + REPO + "/releases";
   const LATEST_API = RELEASES_API + "/latest";
-  const DOWNLOAD_PAGE = "https://markbeachill.github.io/tutorprompts/draft-desk/#desktop";
+  const DOWNLOAD_PAGE = "https://markbeachill.github.io/writing-doctor/#desktop";
   const FILES = {
     windows: ["Windows", "win-x64.exe"],
     linux: ["Linux", "linux-x86_64.AppImage"],
@@ -43,7 +43,7 @@
     return 0;
   }
   function assetName(version, key) {
-    return "Draft-Desk-" + version + "-" + FILES[key][1];
+    return "Writing-Doctor-Desktop-" + version + "-" + FILES[key][1];
   }
   /** A GitHub release (its JSON) -> its version, if it is published and has every installer */
   function completeRelease(release) {
@@ -70,7 +70,7 @@
     const v = latest && latest.version ? latest.version : versionFromTag(latest && latest.tag_name);
     if (!v) return { ok: false, current, message: "Couldn’t find the newest version just now. Try again later, or look on the website." };
     const order = compareVersions(current, v);
-    if (order === -1) return { ok: true, newer: true, current, latest: v, url: DOWNLOAD_PAGE, message: "Draft Desk " + v + " is out (you have " + current + ")." };
+    if (order === -1) return { ok: true, newer: true, current, latest: v, url: DOWNLOAD_PAGE, message: "Writing Doctor " + v + " is out (you have " + current + ")." };
     return { ok: true, newer: false, current, latest: v, message: "You have the newest version (" + current + ")." };
   }
 

@@ -120,8 +120,8 @@
 
   const MAX_OUTPUT_TOKENS = 16000;
   const ANTHROPIC_VERSION = "2026-10-21";
-  const APP_TITLE = "Draft Desk (AI Personal Tutor Toolkit)";
-  const SITE = "https://markbeachill.github.io/tutorprompts/draft-desk/";
+  const APP_TITLE = "Writing Doctor";
+  const SITE = "https://markbeachill.github.io/writing-doctor/";
 
   function defaultModel(provider) {
     const p = PROVIDERS[provider];
@@ -241,7 +241,7 @@
 
   /* Read the text of a reply. Returns { text, model, stop } or throws with a plain message. */
   function readResponse(provider, data) {
-    if (!data || typeof data !== "object") throw new Error("The AI service sent back something Draft Desk could not read.");
+    if (!data || typeof data !== "object") throw new Error("The AI service sent back something Writing Doctor could not read.");
     if (data.error) throw new Error(errorText(provider, 0, data));
     let text = "";
     let stop = "";

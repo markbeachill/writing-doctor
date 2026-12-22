@@ -19,7 +19,7 @@
       try {
         h = H.give(window.sessionStorage, box.value, pick ? pick.value : "");
       } catch (err) {
-        h = { error: "This browser blocked Draft Desk from keeping your text. Open Draft Desk and paste it into a new draft instead." };
+        h = { error: "This browser blocked Writing Doctor from keeping your text. Open Writing Doctor and paste it into a new draft instead." };
       }
       if (h.error) {
         if (msg) msg.textContent = h.error;

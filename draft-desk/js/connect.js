@@ -1,4 +1,4 @@
-/* Writing Doctor: the "How you use AI" settings and the connection to an AI service.
+/* Draft Desk: the "How you use AI" settings and the connection to an AI service.
    Loaded in the browser as window.DraftDeskConnect; app.js creates one with create().
 
    - Copy and paste (default) needs nothing here but the chosen chat app.
@@ -456,7 +456,7 @@
           if (cfg().mode === "apikey" && k.value.trim() !== (secrets["key:" + cfg().apiProvider] || "")) await setSecret("key:" + cfg().apiProvider, k.value);
           msg(out, "Sending a one-line test message…");
           try {
-            const r = await ask([{ role: "user", content: "This is a connection test from Draft Desk. Reply with the single word: ready" }]);
+            const r = await ask([{ role: "user", content: "This is a connection test from Writing Doctor. Reply with the single word: ready" }]);
             msg(out, `Connected: ${r.model || "the model"} replied "${r.text.slice(0, 60)}".`);
           } catch (e) {
             msg(out, e.message, true);

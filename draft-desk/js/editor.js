@@ -78,7 +78,7 @@
         const mod = await import(new URL("vendor/milkdown-editor.js", document.baseURI).href);
         return await mod.createMilkdownEditor(parent, options);
       } catch (err) {
-        console.warn("Draft Desk: the Word-like editor did not load, using the plain text editor instead.", err);
+        console.warn("Writing Doctor: the Word-like editor did not load, using the plain text editor instead.", err);
         parent.innerHTML = "";
       }
     }
@@ -87,7 +87,7 @@
       const mod = await import(url);
       return mod.createCodeMirrorEditor(parent, options);
     } catch (err) {
-      console.warn("Draft Desk: CodeMirror did not load, using a plain text box instead.", err);
+      console.warn("Writing Doctor: CodeMirror did not load, using a plain text box instead.", err);
       return textareaEditor(parent, options);
     }
   }

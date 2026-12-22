@@ -1,3 +1,23 @@
+/* Draft Desk: practice drafts (after ChordMusic's Songbook).
+
+   Made-up pieces of student writing, written for Draft Desk, with the kinds of problem
+   students really have: grammar and punctuation slips, writing that describes instead of
+   analysing, a muddled structure, wordy style. A student can try each tutor tool on one
+   safely, without sending their own assessed work, and a teacher can show how a tool works.
+   The same drafts make the UI review and the reply test kit repeatable
+   (tools/reply-test-kit, `--student practice:<id>`).
+
+   Rules for a practice draft:
+   - Made up for Draft Desk. No real student's work, no real people, no invented references
+     or quotations presented as real (a draft may say "one study" vaguely: that is one of its
+     weaknesses).
+   - UK English, apart from the mistakes that are there on purpose.
+   - `lookFor` says what a good tutor should notice. It is for the student to check the
+     tutor against afterwards, and for testers. It is never sent to the tutor.
+   - Its title starts "Practice:", so it is never mistaken for the student's own work, and
+     the AI-use record says it is a practice draft.
+
+   Pure: no DOM. Used by app.js, tested by src/draft-desk/test-core.mjs. */
 (function (root, factory) {
   const api = factory();
   if (typeof module === "object" && module.exports) module.exports = api;
