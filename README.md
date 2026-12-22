@@ -16,7 +16,7 @@ The sync step refreshes dist and the disposable .build/app/desktop directory. It
 
 The editor is Draft Desk, turned into Writing Doctor by the builder in TutorPrompts (`tools/product-app`). `product-app.mjs` holds Writing Doctor's words, settings and practice document, `branding/` its icon and colours, and `src/guide.html` its guide. Everything in `dist/draft-desk` is built. If Draft Desk changes something a setting relies on, the build stops and names it.
 
- To update the pin, review changes in generated sources, the product exceptions and the UI integration. Check upstream generator validation and run the upstream tests in the original repo, including its AT10 tests which need the full educational catalogue.
+To update the pin, review changes in generated sources, the product exceptions and the UI integration. Check upstream generator validation and run the upstream tests in the original repo, including its AT10 tests which need the full educational catalogue.
 
 The Windows portable build uses the official electron-v39.8.10-win32-x64.zip from the Electron GitHub release, verified against its release checksum.
 
