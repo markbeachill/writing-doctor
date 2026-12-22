@@ -34,6 +34,10 @@ const words = [
   ["Send it to the tutor", "Send to AI"],
   ["Send to the tutor", "Send to AI"],
   ["Copy prompt instead", "Copy prompt and text instead"],
+  ["You are new to this, you are under 18, or the computer is shared", "You are new to this, or the computer is shared"],
+  ["If your school, university or workplace gives you", "If your workplace gives you"],
+  ["the rules on AI use where you study or work", "your organisation’s rules on AI use"],
+  ["are meant for adults, or for younger people with a parent's or guardian's agreement where the service allows it", "are meant for adults"],
   ["Assignment brief", "Document brief"],
   ["course, module or assignment", "project or client"],
   ["nursing or history", "a client briefing"],
@@ -96,6 +100,7 @@ export default {
     ["https://github.com/markbeachill/tutorprompts", "https://github.com/" + REPO],
   ],
   replace: { "js/catalogue.js": join(root, ".build/catalogue.js") },
+  pages: { "how-to-use-ai.html": join(root, "src/how-to-use-ai.html") },
   add: {
     "css/doctor.css": join(root, "branding/doctor.css"),
     "css/doctor.svg": join(root, "branding/doctor.svg"),

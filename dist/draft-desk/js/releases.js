@@ -9,14 +9,14 @@
 // - date: "14 December 2026"; changes: one line each, saying what the student can now do.
 window.DraftDeskReleases = [
   {
-    "version": "0.26.0",
-    "tag": "desktop-v0.26.0",
+    "version": "0.27.0",
+    "tag": "desktop-v0.27.0",
     "date": "22 December 2026",
     "minor": false,
-    "headline": "Newer editor, and a working check for updates",
+    "headline": "Help with choosing how to use AI",
     "changes": [
-      "Writing Doctor now has Draft Desk 0.25.0's editor. Your drafts and libraries stay where they are.",
-      "Check for new versions, in the About box, looks for a newer Writing Doctor."
+      "How to use AI is now the first section in Settings.",
+      "Its Help button opens a page that explains the choices, says which suits you, and links to each AI service."
     ]
   }
 ];

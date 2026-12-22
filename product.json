@@ -1,15 +1,15 @@
 {
   "name": "Writing Doctor",
-  "version": "0.26.0",
+  "version": "0.27.0",
   "released": "22 December 2026",
-  "headline": "Newer editor, and a working check for updates",
+  "headline": "Help with choosing how to use AI",
   "changes": [
-    "Writing Doctor now has Draft Desk 0.25.0's editor. Your drafts and libraries stay where they are.",
-    "Check for new versions, in the About box, looks for a newer Writing Doctor."
+    "How to use AI is now the first section in Settings.",
+    "Its Help button opens a page that explains the choices, says which suits you, and links to each AI service."
   ],
   "slug": "writing-doctor",
   "source": "https://github.com/markbeachill/tutorprompts.git",
-  "commit": "c0de4aa6c92392a1960167416de7b49e1dd4eda7",
+  "commit": "2634fc9f0a662006aeec6f00853581fafd2da720",
   "tools": {
     "WT4-S": "Find mistakes",
     "WT9": "Test flow",
