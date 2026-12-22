@@ -1,15 +1,15 @@
 {
   "name": "Writing Doctor",
-  "version": "0.27.0",
+  "version": "0.28.0",
   "released": "22 December 2026",
-  "headline": "Help with choosing how to use AI",
+  "headline": "Clearer teaching examples",
   "changes": [
-    "How to use AI is now the first section in Settings.",
-    "Its Help button opens a page that explains the choices, says which suits you, and links to each AI service."
+    "The writing coach now picks made-up examples that are less like your own sentence, so the thinking stays with you.",
+    "Replies now tell you to go back to Writing Doctor. They used to say Draft Desk, the editor it is built from."
   ],
   "slug": "writing-doctor",
   "source": "https://github.com/markbeachill/tutorprompts.git",
-  "commit": "2634fc9f0a662006aeec6f00853581fafd2da720",
+  "commit": "14594e701ff0f7b0b69b1acc0ee4df3e6a1e7ee3",
   "tools": {
     "WT4-S": "Find mistakes",
     "WT9": "Test flow",

@@ -1,125 +1,125 @@
 {
-  "commit": "2634fc9f0a662006aeec6f00853581fafd2da720",
-  "version": "4.5.0",
+  "commit": "14594e701ff0f7b0b69b1acc0ee4df3e6a1e7ee3",
+  "version": "4.5.1",
   "tools": {
     "WT4-S": {
       "chat": {
         "source": "docs/prompt-libraries/app/wt4_s_find_my_mistakes_sentence_by_sentence_app.md",
-        "upstream": "d1aa5e4956c0105d8a427ed18394aeec1ce94c635c307de5de699934cf0f04f0",
-        "assembled": "35d4b6a0c5eafe0a67fe4214cd5cc556517f8d8596d4332b9536bc16685fc51c"
+        "upstream": "49da387c7e524bbcd2c3da66b849200acb33240788feb01cc44c228d0135704c",
+        "assembled": "b426133791400cc4d2eb3da9369098a74a5ace8baf1021c9870ac83b7d310f8f"
       },
       "direct": {
         "source": "docs/prompt-libraries/app/wt4_s_find_my_mistakes_sentence_by_sentence_app_direct.md",
-        "upstream": "ecec3d4e7ff69d10dc6f1df05378fa94a83f06d18ef94c3a05fc189da46e3926",
-        "assembled": "ba902224921e713032fb4c72efce5276f9f700d7ef85d09df2864be205f7f2c6"
+        "upstream": "85c449ac4b195f7ce8e5233a82322894a0ac2b9712cf07115440bcc9ebea7cd1",
+        "assembled": "34155008e55e6c84dd2ac7611be2fca17903e27ae988effba7d557eacddd1334"
       }
     },
     "WT9": {
       "chat": {
         "source": "docs/prompt-libraries/app/wt9_flow_and_coherence_the_running_subject_app.md",
-        "upstream": "8c533c5b0b61b82d6e84fc932130aa104a41b9825b4e74e223fbef0a6413825a",
-        "assembled": "b2ffc380dd33344ff7467513d8975520306363ba9379f1c1a2d155cdfeb9b655"
+        "upstream": "fad583a3b91653a44a6ed697262ce978c7d4f6468cf7a14200c4cbd6305607d7",
+        "assembled": "ae2191333f256fe7e28bcb1e8c3fe94f43b7da64e9b2c60284921ac9121d1c40"
       },
       "direct": {
         "source": "docs/prompt-libraries/app/wt9_flow_and_coherence_the_running_subject_app_direct.md",
-        "upstream": "3530f4a3efd1f44dbf2bd6a3becc147836dd9f77904ae5877e30b908de17d5b2",
-        "assembled": "70cf58fc7676f52bf87aa2fadf43f0713fb8276bc194df5f2d1c8ae50a98f679"
+        "upstream": "40d436f7a9a0395c3b6a9379cd00a1bf49b4cd3bb8a0025142a21d1f50fee77f",
+        "assembled": "e17fc3f68de08997d76201a20a68cc5fec0804af30862c55d92dbddfbfeaf9c4"
       }
     },
     "WT2": {
       "chat": {
         "source": "docs/prompt-libraries/app/wt2_clarity_clinic_app.md",
-        "upstream": "f3709013fe308ce4c172454cfd237c5de933dfbfbb4e33ea5523c8bfc6cad6b6",
-        "assembled": "93f63f76d719c6550efb9e04da39c127a0e41e68c9725ae5833b0f606615b40c"
+        "upstream": "5230ceb351c9e0dd394e7fde2a5a46f3b5b05ca2683c4e7378ec54192333495b",
+        "assembled": "812369fbc6fa106b7ef0d6ebcef4f66274e5e92281ac92e4251d60bea65997e8"
       },
       "direct": {
         "source": "docs/prompt-libraries/app/wt2_clarity_clinic_app_direct.md",
-        "upstream": "07fa583a7d8a42bb422e7cbd3d0eeb296f224a190c239713662c0813b52171be",
-        "assembled": "d7ceecce520cc79c062cbbbd2b2759bce73522f1fb10d75f2463c49cc4913957"
+        "upstream": "4d99b13e18a413590dea3aabda49d8653601c9378e55b09afeb8eb42cf2c5254",
+        "assembled": "6be7d97d55a7b0e6ca11f36b4d4f402e818347b7175155e6a95ba1b97f97cd9d"
       }
     },
     "WT3": {
       "chat": {
         "source": "docs/prompt-libraries/app/wt3_single_paragraph_analysis_app.md",
-        "upstream": "5b135536ed5652c32d47364726eb0f91f4325f50ed0d782768a8f704718544ac",
-        "assembled": "0c4c1bf09e9dcc08905346484f3a8d1d63498786f13ff0cf68a384f6e0bc93d5"
+        "upstream": "033fc0841e6676a851854a0129a51b5e884a458636006d8c8eae1ff7cf309194",
+        "assembled": "de3c1c269a071f9dcbab4344f698ce2fe20d1d14091a65da3fec1aabf1b78d1e"
       },
       "direct": {
         "source": "docs/prompt-libraries/app/wt3_single_paragraph_analysis_app_direct.md",
-        "upstream": "2f674ca269585fcfd31c635a6be0e13b3ef08c61a8057b76cec50f200e6a1616",
-        "assembled": "4f97e36aa7a0f5a3c76197f9c1b4914573effcf011160048d827db73db857c18"
+        "upstream": "9260b24677f2ae4d4934716afa8bba11079ca781a0eff26f945a98d96198f3c5",
+        "assembled": "53603e5c58c9809c414bcb21183c8a5ba36bb750d6fad54d1dff8a378236f1f7"
       }
     },
     "WT6": {
       "chat": {
         "source": "docs/prompt-libraries/app/wt6_style_and_clarity_review_app.md",
-        "upstream": "f863f2b5c11a0f8f51e5bc796461093b3b66fe903ef15f9ecfe96f96d81da54e",
-        "assembled": "e462e33c2c17fd861536fcec7cef3cd455fb54045863921e6a4ebaef0c3dd31c"
+        "upstream": "e0e3b38c3feb6aae4dfb0d4220190dd261cc6ef46ae7ee4ffe4fa4d25baef8bc",
+        "assembled": "4a6d1f063c141d31d53de909d20b0ca6676bad11bd640cb06fb60a6cae231bf2"
       },
       "direct": {
         "source": "docs/prompt-libraries/app/wt6_style_and_clarity_review_app_direct.md",
-        "upstream": "b1d8fa82f09854c07bee0efa2d164a053477d6a558e75ab2e6eddca93161953a",
-        "assembled": "ab3e113219aee30c0657e99747e1d502681caf8e857a6a5284c58cd4d1275766"
+        "upstream": "8d000a2713ba09f46452ff8e0c394b5e8b92cd19dc24e6ae23c607a9d0b3fcdf",
+        "assembled": "6aaba5761b486fe4f48e0cebb08ab4e8618f94721a249898e61aa4236f6859e4"
       }
     },
     "WT10": {
       "chat": {
         "source": "docs/prompt-libraries/app/wt10_learn_subjects_parsing_your_own_sentences_app.md",
-        "upstream": "80907b521352f52f47db3b4bcff985da7c9e02ef8a1c9f564b63f6400cfeeb3a",
-        "assembled": "4b9c3632335e27208910c5341ed0bfad9c427530d01d42b7bdcb6ed81749c23a"
+        "upstream": "dabe37c777fee9c28c6f8a72157af1f5302f6ec2b5861bd8a008f532a9178fa4",
+        "assembled": "fae1a7292ce9aeb2fcd8df4f445d4b246f324e5e3425d75ec440cc38245512d8"
       },
       "direct": {
         "source": "docs/prompt-libraries/app/wt10_learn_subjects_parsing_your_own_sentences_app_direct.md",
-        "upstream": "de2edee13cb21a85b091e6cf5bae4ed57ec55529a9402bb7e1fcc4267f0b4190",
-        "assembled": "5af81105ccd8dfca101b387cdb51a80aa8d287fd6a1d0d74663b75372bebf283"
+        "upstream": "1ce6d5e0f6767570df89b2e8fd3ba44d2b56e6bed72458afc56dd9af1e355e7f",
+        "assembled": "41b2bc343a66422d2e9907e6bf3cee6195510ff672c4195703b1824eb977ada1"
       }
     },
     "ST1": {
       "chat": {
         "source": "docs/prompt-libraries/app/st1_paragraph_structure_review_across_a_whole_draft_app.md",
-        "upstream": "84a7d2a45f4fef8e8ef8a33d1ab5a7639a65eef9d3e090b0a10d5e51a83a4c46",
-        "assembled": "4798aa0ad47c2b5ac73efd2dbfbdb00248eb7675e00b3cb53ea784e3f483416c"
+        "upstream": "2f676baaf626e6ea1ce01080ec6e49962dfd1459cb8542e6b41308191bf93d70",
+        "assembled": "d0c993490cae6db73fc5c338229796f72ccb014e7e828bb6c66debf15997e3eb"
       },
       "direct": {
         "source": "docs/prompt-libraries/app/st1_paragraph_structure_review_across_a_whole_draft_app_direct.md",
-        "upstream": "04aeb587c61b75d254833d395d250651ead8c1b9b5c4caeb806d8f2f739ab3a3",
-        "assembled": "6c3edd4d7b32bdbde7703f60683a8dedfd83f3db9e2036f7a025b2fa2d66ab4b"
+        "upstream": "e4f5a50edc04e60249738edac5eead5bc2a1a3adbd0168d409ecde7d5ec84d40",
+        "assembled": "06a37a5005f18520ac026cd8a2ef4bdbff7197aee9bec09671ffcb535bb45f69"
       }
     },
     "ST2": {
       "chat": {
         "source": "docs/prompt-libraries/app/st2_whole_work_structure_review_app.md",
-        "upstream": "3bfb297784ed8fbfaff4334fd04f805ad78b7478f8c849a819f98a9bf2ea1f83",
-        "assembled": "01f1a704b7ed5a8319374434cac4ceda25b3cb2a7e57e356fba4a261c6ded564"
+        "upstream": "fe368abf13893e0882e641d1e639596ac6995fbd51fc7b2a21d5a6da58bd8e25",
+        "assembled": "ca96378e066ca4ab016bebf588008e44ed990f4d9aaa463f21d9cfe4ed20eed7"
       },
       "direct": {
         "source": "docs/prompt-libraries/app/st2_whole_work_structure_review_app_direct.md",
-        "upstream": "9cc166765c2368ef545788abfb2e4b505d4991c7809c57588203942170f6109f",
-        "assembled": "57cce29afa3d9e72d8382af5c4e13f9f364a45853f6d7cdd441fabc53839db6a"
+        "upstream": "4ff7247da0bfb47cba01fed40dda39944c87d61fd8a36a9994be6df9c8354db2",
+        "assembled": "df031a6db7b5d2330cf808c38b7cc204896060132df176f1d8a6a0f8124d48ee"
       }
     },
     "ST4": {
       "chat": {
         "source": "docs/prompt-libraries/app/st4_reverse_outline_mapper_app.md",
-        "upstream": "c33e655bfba60a4e4c7f463aefd7dc4d950ff46bab929a64a80e3eac0b862fe2",
-        "assembled": "c0c208447a77d2739e43ea14b96bacef847d1c672efbaff5c2889b9695892ec1"
+        "upstream": "d443d90992b284a2851446951e36e64b49f955585c79f21193d8e814ae94658f",
+        "assembled": "751b755e78055b8925dd8f656857797023f91977866605ecf6c1627f33bc30fe"
       },
       "direct": {
         "source": "docs/prompt-libraries/app/st4_reverse_outline_mapper_app_direct.md",
-        "upstream": "afd7aa3e239b66593ddbb1406cfff6779460156d2ba9e787b8a48c7bdb690e39",
-        "assembled": "036a8f63029045b048893053c003baad1f238d166ea7d34d2189bdb119efdae2"
+        "upstream": "22ebc690a374eeea916038e5a0a3ce0d1fb6eaa591f8cbd084a5a8a53fd62f94",
+        "assembled": "6c9e791c69db7d5b00742623ebb161739e77feb98d7bd1442d6fd7e04005a5f6"
       }
     },
     "WT5-E": {
       "chat": {
         "source": "docs/prompt-libraries/app/wt5_e_explain_this_mistake_app.md",
-        "upstream": "b6b6248e389268e8f0c006f8f6a2be99ffb71f80559cdc492df02940fcd06242",
-        "assembled": "3ff4529946c137930dbbf696ba718f7a703889f615c4c07e74cc19faf92f6cb0"
+        "upstream": "babeae2764fedf1be9631d9aa9f6db3d9492c37461a0848f2a8d7226225db757",
+        "assembled": "3cc403b3afc40bbe2217ed687a4cf8f87c163931cfb1fb3ac0e181852b3a9e78"
       },
       "direct": {
         "source": "docs/prompt-libraries/app/wt5_e_explain_this_mistake_app_direct.md",
-        "upstream": "274c4e14f1127571c4de9df4c453145ea6ba3b5d4992073bbfc40109da6b2bb5",
-        "assembled": "619ad09c7e5dffa3752c112df19c2470bf8d5821a67903e847d3d8d6eba3d8dd"
+        "upstream": "d2521fdcfd81ed37873648becbb303565b5281a4ea520c2281f111fe90b9f6f4",
+        "assembled": "5c68b271a36565aca510b105a81d3561dec33b055eb809b6f0e8ea1e205ef1f0"
       }
     }
   },
@@ -132,5 +132,15 @@
       "Do not use the student's own sentence as the \u201cAfter\u201d version unless the student has already attempted a rewrite or explicitly asks for a model.",
       "Do not use the student\u2019s own sentence as the \u201cAfter\u201d version. Use an invented example."
     ]
+  },
+  "app_name": {
+    "copy this feedback into Draft Desk": "copy this feedback into Writing Doctor",
+    "copy this into Draft Desk": "copy this into Writing Doctor",
+    "copy the summary into Draft Desk": "copy the summary into Writing Doctor",
+    "help me take this back to Draft Desk": "help me take this back to Writing Doctor",
+    "Help you take this back to Draft Desk": "Help you take this back to Writing Doctor",
+    "choose another tool in Draft Desk": "choose another tool in Writing Doctor",
+    "in Draft Desk's reply box": "in Writing Doctor's reply box",
+    "press \"Ask for a summary\" in Draft Desk": "press \"Ask for a summary\" in Writing Doctor"
   }
 }
