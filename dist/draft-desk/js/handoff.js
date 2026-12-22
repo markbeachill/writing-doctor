@@ -1,16 +1,16 @@
-/* Writing Doctor: the paste box (after ChordMusic's website paste box).
+/* Draft Desk: the paste box (after ChordMusic's website paste box).
 
-   On the Writing Doctor intro page (and the toolkit's home page) a student pastes a paragraph,
-   chooses what they want help with and presses Open in Writing Doctor. The page keeps the text
+   On the Draft Desk intro page (and the toolkit's home page) a student pastes a paragraph,
+   chooses what they want help with and presses Open in Draft Desk. The page keeps the text
    in this browser tab's session storage (sessionStorage, which the browser clears when the
-   tab closes) and opens app.html#start. Writing Doctor takes it once, makes a new draft with the
-   text as v0 and opens Writing checks with that tool chosen. Nothing is sent anywhere: both pages
+   tab closes) and opens app.html#start. Draft Desk takes it once, makes a new draft with the
+   text as v0 and opens Ask tutor with that tool chosen. Nothing is sent anywhere: both pages
    are on this site and the text never leaves the browser.
 
    #practice opens New draft at the practice drafts instead.
 
    Pure apart from the small `give` and `take` helpers, which are passed the storage to use.
-   Tested by src/draft-desk/test-core.mjs (the tool codes must be Writing Doctor tools). */
+   Tested by src/draft-desk/test-core.mjs (the tool codes must be Draft Desk tools). */
 (function (root, factory) {
   const api = factory();
   if (typeof module === "object" && module.exports) module.exports = api;
@@ -20,10 +20,10 @@
 
   const KEY = "draftDesk.handoff";
   const MAX_CHARS = 30000;
-  // A handoff older than this is ignored (the student came back to Writing Doctor much later).
+  // A handoff older than this is ignored (the student came back to Draft Desk much later).
   const MAX_AGE_MS = 30 * 60 * 1000;
 
-  // What the student can ask for, in plain words, and the Writing Doctor tool for each.
+  // What the student can ask for, in plain words, and the Draft Desk tool for each.
   const CHOICES = [
   {
     "tool": "WT4-S",
@@ -76,7 +76,7 @@
     "choiceId": "subjects"
   }
 ];
-  const TOOLS = new Set(["WT4-S", "WT9", "WT2", "WT3", "WT6", "WT10", "ST1", "ST2", "ST4"]);
+  const TOOLS = new Set(CHOICES.map((c) => c.tool));
 
   /* The handoff for this text and tool, or an error in plain words. */
   function make(text, tool, now) {
@@ -98,7 +98,11 @@
     const age = (Number(now) || Date.now()) - Number(h.time);
     if (!(age >= 0 && age <= MAX_AGE_MS)) return null;
     const ok = make(h.text, h.tool, h.time);
-    return ok.error ? null : {...ok, choiceId: String(h.choiceId || ""), focus: String(h.focus || ""), audience: String(h.audience || "")};
+    if (ok.error) return null;
+    // Which of two choices that share a prompt (a product's labels file); not used by Draft Desk.
+    if (h.choiceId) ok.choiceId = String(h.choiceId).slice(0, 60);
+    ok.audience = String(h.audience || "");
+    return ok;
   }
 
   // A title from the first words: "Pasted: Students need quiet places to work …".

@@ -9,7 +9,7 @@
   const options={useWebWorkers:false};
   const prefix='{"pieces":[';
   const encode=new TextEncoder();
-  const bad=()=>new Error("Incomplete or damaged Draft Desk backup.");
+  const bad=()=>new Error("Incomplete or damaged Writing Doctor backup.");
   function snapshot(state,encodeDraft,project) {
     const {pieces,...rest}=state;
     const list=project===undefined ? pieces : pieces.filter(p=>(p.project||"")===project);
@@ -36,7 +36,7 @@
     const writer=new zip.ZipWriter(destination || new zip.BlobWriter("application/zip"),{...options,level:6,zip64:true});
     const add=(name,text)=>writer.add(name,new zip.TextReader(text));
     await writer.add(Z.BACKUP_JSON,streamOf(machine(snap)));
-    await add("README.txt","Restore this ZIP in Draft Desk using Restore a backup. The JSON holds the original data. The drafts folder contains readable copies. Keep private writing safe.");
+    await add("README.txt","Restore this ZIP in Writing Doctor using Restore a backup. The JSON holds the original data. The drafts folder contains readable copies. Keep private writing safe.");
     for(let i=0;i<snap.drafts.length;i++){
       const p=JSON.parse(snap.drafts[i]);
       const folder="drafts/"+String(i+1).padStart(2,"0")+" "+Z.safeName(p.title)+"/";
@@ -120,7 +120,7 @@
         }}),{checkSignature:true});
         if(size!==entry.uncompressedSize)throw bad();
       }
-      if(!found)throw Error("Choose a Draft Desk backup, not an individual draft file.");
+      if(!found)throw Error("Choose a Writing Doctor backup, not an individual draft file.");
       return data.finish();
     } finally {await archive.close();}
   }

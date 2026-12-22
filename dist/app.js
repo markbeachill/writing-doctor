@@ -70,7 +70,7 @@ if(!lesson)$('#transfer').onclick=()=>{
 try{
 const h=DraftDeskHandoff.make(draft,code(id))
 if(h.error){$('#transferNote').textContent=h.error;return}
-sessionStorage.setItem(DraftDeskHandoff.KEY,JSON.stringify({...h,choiceId:id,focus:q,audience:context}))
+sessionStorage.setItem(DraftDeskHandoff.KEY,JSON.stringify({...h,choiceId:id,audience:context}))
 location.assign('draft-desk/app.html#start')
 }catch{$('#transferNote').textContent='Storage is unavailable. Copy your text and open the editor separately.'}
 }

@@ -38,10 +38,10 @@ for(const t of bundle.tools){
  }
  if(t.picker!=='hidden'){
   const h=ctx.DraftDeskHandoff.make('A sample.',t.code)
-  const result=ctx.DraftDeskHandoff.read({...h,focus:'Tone',audience:'Colleagues'})
+  const result=ctx.DraftDeskHandoff.read({...h,choiceId:'tone',audience:'Colleagues'})
   assert.equal(result.tool,t.code)
-  assert.equal(result.focus,'Tone')
   assert.equal(result.audience,'Colleagues')
+  assert.equal(result.choiceId,'tone')
  }
 }
 assert.ok(vm.runInContext("prepare(0,'A draft. Next part.','')",ctx).includes('[S1] A draft. [S2] Next part.'))
