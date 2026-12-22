@@ -18,6 +18,12 @@ The editor is Draft Desk, turned into Writing Doctor by the builder in TutorProm
 
 To update the pin, review changes in generated sources, the product exceptions and the UI integration. Check upstream generator validation and run the upstream tests in the original repo, including its AT10 tests which need the full educational catalogue.
 
+## The website
+
+The live site is the `gh-pages` branch. `scripts/website.py OUTPUT COMMIT` makes its files from `dist`. It gives the website its own browser storage names, because the family's sites share one web address. Never publish `dist` directly: people's saved drafts would seem to vanish.
+
+## The portable build
+
 The Windows portable build uses the official electron-v39.8.10-win32-x64.zip from the Electron GitHub release, verified against its release checksum.
 
     python windows.py /path/to/electron-v39.8.10-win32-x64.zip /output/Writing-Doctor-Windows-x64.zip
