@@ -10,3 +10,6 @@ button:disabled{opacity:.55;cursor:default}#context{min-height:52px}#original{fo
 #desktop .actions{flex-wrap:wrap;gap:10px}
 
 .screens{display:grid;margin:14px 0;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:18px}.screens figure{margin:0}.screens img{display:block;width:100%;height:auto;border:1px solid #cdd6d2;border-radius:10px}.screens figcaption{margin-top:6px;font-size:.92rem}
+
+nav a{color:inherit;text-decoration:none;font-size:15px;font-weight:500;padding:10px 0}nav a:hover{color:#006e5d}
+@media(max-width:730px){nav a{font-size:14px}}

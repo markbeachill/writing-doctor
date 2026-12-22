@@ -32,6 +32,7 @@ jobs:
           npm ci --prefix ../upstream/tools/product-app
           python sync.py ../upstream
           python tools/label-review/map.py --check
+          python scripts/examples.py --check
           node test.cjs
           node test-desk.cjs
           node test-desk.cjs --desktop

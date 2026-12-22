@@ -1,0 +1,31 @@
+.examples{padding:34px 0 60px;max-width:860px}
+.examples h1{font-size:clamp(36px,5vw,54px);margin-bottom:14px}
+.examples h2{font-size:28px;margin-top:34px}
+.examples .lead{font-size:19px;color:inherit}
+.examples .back{margin:0 0 18px}
+.examples a:not(.action){color:#076858}
+.list{list-style:none;margin:28px 0 0;padding:0}
+.list li{border-top:1px solid #d5dcd3;padding:16px 0}
+.list a{display:block;font:24px Georgia,serif;letter-spacing:-.5px}
+.list span{display:block;color:#4d605e;margin-top:4px}
+.chat{margin:30px 0}
+.turn{margin:0 0 22px;max-width:88%}
+.turn.writer{margin-left:auto}
+.examples .turn h2{font:bold 14px Arial,sans-serif;letter-spacing:0;margin:0 0 6px;color:#526560}
+.context{font-size:14px;margin:0 0 6px}
+.bubble{background:#fff;border:1px solid #dedfd7;border-radius:15px;padding:16px 20px;overflow-wrap:anywhere}
+.writer .bubble{background:#ddf1e8;border-color:#bfe0d1}
+.bubble p,.bubble li{color:inherit;margin:0 0 12px}
+.bubble li{margin-bottom:6px}
+.bubble>:last-child{margin-bottom:0}
+.bubble h3,.bubble h4,.bubble h5,.bubble h6{font:bold 18px Georgia,serif;margin:20px 0 8px}
+.bubble h5,.bubble h6{font-size:16px}
+.bubble>:first-child{margin-top:0}
+.bubble ul,.bubble ol{padding-left:24px;margin:0 0 12px}
+.bubble code{background:#eff1ea;border-radius:4px;padding:1px 5px}
+.bubble hr{border:0;border-top:1px solid #d5dcd3}
+.scroll{overflow-x:auto;margin-bottom:12px}
+.bubble table{border-collapse:collapse;min-width:560px;overflow-wrap:normal;font-size:15px}
+.bubble th,.bubble td{border:1px solid #cdd6d2;padding:8px 10px;text-align:left;vertical-align:top}
+.bubble th{background:#eff6f1}
+@media(max-width:730px){.turn{max-width:100%}.bubble{padding:14px 15px}}
