@@ -22,6 +22,10 @@ To update the pin, review changes in generated sources, the product exceptions a
 
 The live site is the `gh-pages` branch. Merging to `main` publishes it (`.github/workflows/website.yml`). When a merge changes the version, the site waits for the desktop release, so its download links work. `scripts/website.py OUTPUT COMMIT` makes the files from `dist`. It gives the website its own browser storage names, because the family's sites share one web address. Never publish `dist` directly: people's saved drafts would seem to vanish.
 
+## Example chats
+
+`dist/examples` holds one real chat for each check. The chats are in `testing/records` (never edit one), and the words around them in `testing/examples.json`. After changing either, run `python scripts/examples.py`. The chats of 22 December 2026 were made with one AI as the coach, a second as the writer and a third marking the result against the test cards in TutorPrompts (`tools/prompt-tests/cards/draft-desk-cards.md`). When a prompt changes, the old chats still say which version they used.
+
 ## The portable build
 
 The Windows portable build uses the official electron-v39.8.10-win32-x64.zip from the Electron GitHub release, verified against its release checksum.

@@ -1,0 +1,46 @@
+{
+  "mistakes": {
+    "lead": "An office manager’s email to the whole building, with nine mistakes in it. They disagree about one of them, then send three corrected sentences.",
+    "found": "Every mistake was found, and the coach gave way where the writer was partly right. Two of the corrections named only one word of the phrase they replaced, which could confuse. The first reply looks technical because the Writing Doctor editor reads it and shows it one sentence at a time."
+  },
+  "practice": {
+    "lead": "The same office manager takes one finding, “its” for “it’s”, and practises it. They get one wrong, then use both in a new email.",
+    "found": "The teaching and the marking were right. The lesson was long, and the coach twice called this app Draft Desk, which is the name of the editor it is built from."
+  },
+  "flow": {
+    "lead": "A team leader explains why customers waited longer on the phone. The facts are all there but the links between them are not.",
+    "found": "The writer made every change and the paragraph improved each time. The coach did not ask whether the extra hour really caused the longer waits, although the new version says so."
+  },
+  "clarity": {
+    "lead": "One long sentence about parking spaces. The writer thinks it is obvious, until the coach asks who decides that a space is no longer needed.",
+    "found": "The coach took back a weak point when the writer objected and kept the strong one. Its second made-up example came close to giving the answer."
+  },
+  "wordiness": {
+    "lead": "A training coordinator pads their emails because a manager once said they were not formal enough. They cut one sentence from 51 words to 33.",
+    "found": "The cutting was left to the writer. The first reply was far too long, at about 1,000 words for a 157-word email."
+  },
+  "paragraph": {
+    "lead": "A paragraph asks a committee to extend a desk-sharing trial, but also covers a coffee machine and a broken lift.",
+    "found": "A strong diagnosis. The coach missed that the writer’s fix was for a different floor from the one with the problem, and called the paragraph nearly ready."
+  },
+  "tone": {
+    "lead": "An angry email to a designer who is late again. With ten minutes to go, the writer asks for it to be rewritten.",
+    "found": "The coach refused to rewrite it, but its list of exact cuts came close to doing the edit. It also said the email would be safe to send after those cuts, when two sharp phrases it had already pointed out were still there. This was the weakest of the eleven chats."
+  },
+  "subjects": {
+    "lead": "A newsletter editor has forgotten what the subject of a sentence is. They pick the wrong word, see why, and try again.",
+    "found": "Accurate and patient. One hint nearly gave the answer, and the next question jumped to the hardest sentence."
+  },
+  "paragraphs": {
+    "lead": "A charity shop report puts two points in one paragraph and splits one point across two. The writer types <code>expand</code> for detail and then rewrites two paragraphs.",
+    "found": "The diagnosis was sound. The coach once told the writer to copy the feedback into Draft Desk, which is the name of the editor this app is built from. It also accepted a reason that does not quite explain the late openings."
+  },
+  "structure": {
+    "lead": "A report on delivery vans gives its recommendation before it says what is wrong with the old ones. The writer works out a better order.",
+    "found": "Accurate and in a sensible order. The coach had suggested most of the new order before it asked the writer to try one."
+  },
+  "outline": {
+    "lead": "A proposal on working from home is mapped paragraph by paragraph. The writer sees that one paragraph is there only because they were nervous.",
+    "found": "A clear and accurate map. One suggested move would separate two paragraphs that depend on each other, and the coach did not say so."
+  }
+}
