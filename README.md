@@ -20,7 +20,7 @@ To update the pin, review changes in generated sources, the product exceptions a
 
 ## The website
 
-The live site is the `gh-pages` branch. `scripts/website.py OUTPUT COMMIT` makes its files from `dist`. It gives the website its own browser storage names, because the family's sites share one web address. Never publish `dist` directly: people's saved drafts would seem to vanish.
+The live site is the `gh-pages` branch. Merging to `main` publishes it (`.github/workflows/website.yml`). When a merge changes the version, the site waits for the desktop release, so its download links work. `scripts/website.py OUTPUT COMMIT` makes the files from `dist`. It gives the website its own browser storage names, because the family's sites share one web address. Never publish `dist` directly: people's saved drafts would seem to vanish.
 
 ## The portable build
 
