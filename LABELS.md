@@ -14,4 +14,4 @@ Check my tone and Identify unnecessary words share WT6. Each stores its choice I
 
 See [the review guide](tools/label-review/README.md) for the searchable label map, comparison commands and limitations. Run the commands at the repository root. Rebuild this product with `python sync.py ../tutorprompts`. Use the pinned checkout specified in the product instructions when applicable.
 
-Windows users can double-click Review-UI.cmd and then Copy-to-Website.cmd at the repository root. The second command stages a local website preview. See tools/label-review/README.md for logs, the capture index, repeat commands and optional GitHub Pages publishing.
+Windows users can run `.\Review-UI.cmd` and then `.\Copy-to-Website.cmd` at the repository root. The second makes a website copy, opens it, and asks before publishing it to [UI Review](https://markbeachill.github.io/ui-review/). To see the published screens without running anything, read [screens.txt](https://markbeachill.github.io/ui-review/ui-review/writing-doctor/screens.txt).

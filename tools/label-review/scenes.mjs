@@ -1,14 +1,14 @@
-// Based on TutorPrompts tools/ui-review/scene.js. Only injected into a fresh review context.
+// Sets up the quick set's screens. Only injected into a fresh review context.
 export function seed({cfg,scene,app,dark}){
   const desktop=scene.app.endsWith('-desktop')
-  if(dark)for(const key of ['draftDesk.theme','reflective.theme'])localStorage.setItem(key,'dark')
+  if(dark)for(const key of ['draftDesk.theme','reflective.theme','sportsReporter.theme'])localStorage.setItem(key,'dark')
   if(cfg.engine==='journal'){
     window.desktop={load:async()=>({format:'reflective-desktop/1',entries:[]}),save:async()=>{},onClose(){}}
     return
   }
   if(desktop)window.draftDeskDesktop={isDesktop:true}
   if(!location.pathname.endsWith('/app.html')||scene.step==='transfer')return
-  const {text,topic,reply}=cfg, time='2026-12-12T14:00:00Z'
+  const {text,topic}={...cfg,...cfg.examples?.[scene.choice]}, {reply}=cfg, time='2026-12-12T14:00:00Z'
   const finding=scene.step==='finding'
   const tool=finding?Object.values(app.tools).find(t=>t.code==='WT4-S'):app.tools[scene.choice]
   const steps=[{type:'snapshot',id:'v0',v:0,text,time,note:'First draft'}]
@@ -25,7 +25,7 @@ export function seed({cfg,scene,app,dark}){
   }
   const piece={id:'example',title:topic,created:time,updated:time,text,steps,options:{}}
   const ui={tab:finding?'feedback':'draft',scope:'whole',askStep:1,tool:tool?.code}
-  localStorage.setItem('draftDesk.v1',JSON.stringify({version:1,pieces:[piece],currentPieceId:piece.id,ui,trash:[],settings:{}}))
+  localStorage.setItem(cfg.store||'draftDesk.v1',JSON.stringify({version:1,pieces:[piece],currentPieceId:piece.id,ui,trash:[],settings:{}}))
 }
 
 export async function exercise(page,{cfg,scene,app}){
@@ -52,6 +52,11 @@ export async function exercise(page,{cfg,scene,app}){
     return
   }
   if(step==='guide'){
+    if(cfg.product==='sports-reporter'){
+      for(const tool of Object.values(app.tools))await check('main',tool.code)
+      await page.evaluate(()=>scrollTo(0,0))
+      return
+    }
     for(const key of ['tone','wordiness','practice','mistakes'])await check('body',app.tools[key].title)
     return
   }
