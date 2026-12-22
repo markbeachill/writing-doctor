@@ -1,6 +1,6 @@
 """Assemble the site and desktop from the same upstream sources. No upstream writes."""
 from pathlib import Path
-import re,hashlib,json,subprocess,sys,shutil
+import hashlib,json,re,shutil,subprocess,sys
 sys.dont_write_bytecode=True
 here=Path(__file__).resolve().parent
 product=json.loads((here/'product.json').read_text())
@@ -69,81 +69,30 @@ dest.mkdir(parents=True,exist_ok=True)
 (dest/'app_prompts.js').write_text('window.DRAFT_DESK_PROMPTS = '+json.dumps(bundle,ensure_ascii=False)+';\n')
 (here/'sources.json').write_text(json.dumps(dict(commit=product['commit'],version=bundle['release_version'],tools=audit,exceptions=edits),indent=2)+'\n')
 print('Verified 20 source assemblies and built',bundle['title'])
-# Use Draft Desk's own web application, preserving its file layout and backing store.
-desk=dist/'draft-desk'
-desk.mkdir(exist_ok=True)
-for folder in ('js','vendor','css','fonts'):
-    shutil.copytree(root/'docs/draft-desk'/folder,desk/folder,dirs_exist_ok=True)
-shutil.copyfile(root/'docs/draft-desk/app.html',desk/'app.html')
-def patch(file,old,new):
-    source=file.read_text()
-    if source.count(old)!=1:raise ValueError(f'Review {file}: {old}')
-    file.write_text(source.replace(old,new))
-patch(desk/'app.html','Draft Desk (pilot) | AI Personal Tutor Toolkit','Writing Doctor | Draft Desk')
-patch(desk/'app.html','class="dd-home-name">Draft Desk','class="dd-home-name">Writing Doctor')
-patch(desk/'js/app.js','    openAskWith(h.tool);','''    p.options.focus = h.focus || "";
-    p.options.subject = h.audience || "Professional writing";
-    writeOptionsToForm();
-    saveSoon();
-    openAskWith(h.tool);''')
-patch(desk/'js/handoff.js','const TOOLS = new Set(CHOICES.map((c) => c.tool));','const TOOLS = new Set('+json.dumps([t['code'] for t in bundle['tools'] if t.get('picker')!='hidden'])+');')
-patch(desk/'js/handoff.js','return ok.error ? null : ok;', '''return ok.error ? null : {...ok, focus: String(h.focus || ""), audience: String(h.audience || "")};''')
-# Do not offer the unrelated upstream desktop installer as a product update.
-patch(desk/'js/app.js','  async function checkNewVersion() {','''  async function checkNewVersion() {
-    $("dd-check-line").hidden=false;
-    $("dd-check-link").hidden=true;
-    $("dd-check-text").textContent="Writing Doctor uses Draft Desk 0.24.2. Updates are distributed separately.";
-  }
-  async function upstreamVersionCheck() {''')
-patch(desk/'js/core.js','const DEFAULT_LEVEL = "university";','const DEFAULT_LEVEL = "work";')
-patch(desk/'app.html','<option>Essay</option>','<option>Email</option><option>Briefing</option><option>Letter</option><option>Essay</option>')
-js=desk/'js/app.js'
-text=js.read_text()
-js.write_text(text[:text.index('  async function upstreamVersionCheck()')] + text[text.index('  // ---------------------------------------------------------------- automatic backup'):])
+# Turn Draft Desk into Writing Doctor with TutorPrompts' own builder (settings: product-app.mjs).
 sys.path.insert(0,str(here/'scripts'))
-from editor_labels import install, desktop_name
-install(desk,patch,bundle)
-# Keep the web editor and packaged desktop on the same product theme.
-patch(desk/'app.html','</head>', '<link rel="icon" href="css/doctor.svg"/>\n<link rel="stylesheet" href="css/doctor.css"/>\n</head>')
-patch(desk/'app.html','<header class="dd-bar">','<header class="dd-bar">\n  <img class="doctor-mark" src="css/doctor.svg" width="28" height="28" alt=""/>')
-# Desktop is a generated build directory. The original packaging script reads ../docs.
-stage=here/'.build'
+from check_labels import apps
+from product_labels import emit
+web=apps['writing-doctor-web']
+if {t['code'] for t in web['tools'].values()}!={t['code'] for t in bundle['tools']}:
+    raise ValueError('Review tool mapping')
+builder=root/'tools/product-app'
+if not (builder/'node_modules/acorn').is_dir():raise SystemExit(f'First run: npm ci --prefix {builder}')
+stage=here/'.build/app'
+stage.parent.mkdir(exist_ok=True)
+emit(here/'src/product.labels.json',here/'.build/catalogue.js')
+print(run('node',str(builder/'build.mjs'),str(here/'product-app.mjs'),cwd=here))
 desktop=stage/'desktop'
-for path in (desktop,stage/'docs'):
-    if path.exists():shutil.rmtree(path)
-shutil.copytree(root/'desktop',desktop,ignore=shutil.ignore_patterns('node_modules','web','dist'))
-for folder in ('draft-desk','prompt-libraries'):
-    shutil.copytree(dist/folder,stage/'docs'/folder)
-shutil.copyfile(here/'branding/icon.png',desktop/'build/icon.png')
-pkg=json.loads((desktop/'package.json').read_text())
-pkg.update(version=product['version'],name=product['slug'],productName=desktop_name,desktopName='writing-doctor.desktop',description='Writing checks for professional writers')
-pkg['build'].update(appId='io.github.markbeachill.writingdoctor',productName=desktop_name,artifactName='Writing-Doctor-${version}-${os}-${arch}.${ext}')
-pkg['build']['nsis']['shortcutName']=desktop_name
-pkg['build']['files'].append('desktop-platform.json')
-pkg['build']['win']['artifactName']='Writing-Doctor-Desktop-${version}-win-x64.${ext}'
-pkg['build']['linux']['artifactName']='Writing-Doctor-Desktop-${version}-linux-x86_64.${ext}'
-pkg['build']['linux']['category']='Office'
-pkg['homepage']='https://markbeachill.github.io/writing-doctor/'
-pkg['repository']['url']='https://github.com/markbeachill/writing-doctor.git'
-(desktop/'package.json').write_text(json.dumps(pkg,indent=2))
-native=desktop/'main.js'
-patch(native,'const SMOKE =', '''// Keep the pre-upgrade Windows profile.
-if (process.env.DRAFT_DESK_SMOKE !== "1") {
-  const profile = path.join(app.getPath("appData"),"Writing Doctor");
-  fs.mkdirSync(profile,{recursive:true});
-  app.setPath("userData",profile);
-}
-const SMOKE =''')
-patch(native,'github.io/tutorprompts/','github.io/writing-doctor/')
-patch(native,'SITE + "draft-desk/"','SITE')
-native.write_text(''.join(line.replace('Draft Desk',desktop_name) for line in native.read_text().splitlines(True)
-                          if 'AI Personal Tutor Toolkit website' not in line))
 print(run('node','scripts/copy-web.mjs',cwd=desktop))
 print(run('node','scripts/check-web.mjs',cwd=desktop))
 for file in (desktop/'web').rglob('*'):
     if file.is_file() and file.read_bytes()!=(dist/file.relative_to(desktop/'web')).read_bytes():
         raise ValueError(f'Desktop diverged: {file}')
 
+def patch(file,old,new):
+    source=file.read_text()
+    if source.count(old)!=1:raise ValueError(f'Review {file}: {old}')
+    file.write_text(source.replace(old,new))
 tests=stage/'src/draft-desk'
 tests.mkdir(exist_ok=True,parents=True)
 for file in ('test-libraries.cjs','test-archive.cjs'):
@@ -153,5 +102,3 @@ for file in ('test-libraries.cjs','test-archive.cjs'):
         patch(tests/file,'app:{getPath:()=>home,',
               'app:{setPath:(key,val)=>{assert.equal(key,"userData");assert.equal(val,path.join(home,"Writing Doctor"))},getPath:()=>home,')
     print(run('node','src/draft-desk/'+file,cwd=stage))
-
-verify_platform(stage,'desktop')

@@ -114,9 +114,9 @@
   function backupEntries(state, recordFor, date = new Date()) {
     const entries = [{ name: BACKUP_JSON, data: JSON.stringify(state, null, 2) }];
     entries.push({ name: "README.txt", data: [
-      "Draft Desk backup, " + date.toISOString().slice(0, 10) + ".",
+      "Writing Doctor backup, " + date.toISOString().slice(0, 10) + ".",
       "",
-      "To put these drafts back into Draft Desk, choose Restore a backup on the Drafts page and",
+      "To put these drafts back into Writing Doctor, choose Restore a backup on the Drafts page and",
       "choose this .zip file (not a file inside it).",
       "",
       BACKUP_JSON + " holds everything: every draft, its versions, requests and feedback.",
@@ -150,12 +150,12 @@
     if (isZip) {
       const files = await readZip(u8, (n) => n === BACKUP_JSON || n === "draft-desk-draft.json");
       if (files.has("draft-desk-draft.json") && !files.has(BACKUP_JSON)) throw new Error("That is a single draft, not a backup. Open it with Open a file.");
-      if (!files.has(BACKUP_JSON)) throw new Error("That zip file is not a Draft Desk backup.");
+      if (!files.has(BACKUP_JSON)) throw new Error("That zip file is not a Writing Doctor backup.");
       data = JSON.parse(text(files.get(BACKUP_JSON)));
     } else {
-      try { data = JSON.parse(text(u8)); } catch (e) { throw new Error(`${fileName || "That file"} is not a Draft Desk backup.`); }
+      try { data = JSON.parse(text(u8)); } catch (e) { throw new Error(`${fileName || "That file"} is not a Writing Doctor backup.`); }
     }
-    if (!data || !Array.isArray(data.pieces)) throw new Error("not a Draft Desk backup");
+    if (!data || !Array.isArray(data.pieces)) throw new Error("not a Writing Doctor backup");
     return data;
   }
 
@@ -174,10 +174,10 @@
   async function readDraftFile(bytes) {
     const files = await readZip(bytes, (n) => n === "draft-desk-draft.json" || n === BACKUP_JSON);
     if (files.has(BACKUP_JSON) && !files.has("draft-desk-draft.json")) throw new Error("That is a backup of all your drafts. Use Restore a backup on the Drafts page.");
-    if (!files.has("draft-desk-draft.json")) throw new Error("That is not a Draft Desk draft file.");
+    if (!files.has("draft-desk-draft.json")) throw new Error("That is not a Writing Doctor draft file.");
     let d;
     try { d = JSON.parse(text(files.get("draft-desk-draft.json"))); } catch (e) { throw new Error("That draft file is damaged."); }
-    if (!d || d.format !== DRAFT_FORMAT || typeof d.text !== "string") throw new Error("That is not a Draft Desk draft file.");
+    if (!d || d.format !== DRAFT_FORMAT || typeof d.text !== "string") throw new Error("That is not a Writing Doctor draft file.");
     return { title: typeof d.title === "string" ? d.title : "", text: d.text, level: typeof d.level === "string" ? d.level : "" };
   }
 

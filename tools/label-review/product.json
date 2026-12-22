@@ -12,7 +12,7 @@
     "dist/draft-desk/js/app.js",
     "dist/app.js",
     "dist/draft-desk/guide.html",
-    "scripts/editor_labels.py",
+    "product-app.mjs",
     "dist/draft-desk/js/features.js",
     "dist/draft-desk/js/connect.js",
     "sync.py"

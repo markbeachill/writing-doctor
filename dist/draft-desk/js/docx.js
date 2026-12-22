@@ -231,7 +231,7 @@
     return (
       '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
       '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">' +
-      `<dc:title>${xmlEsc(title || "Draft")}</dc:title><dc:creator>Draft Desk</dc:creator>` +
+      `<dc:title>${xmlEsc(title || "Draft")}</dc:title><dc:creator>Writing Doctor</dc:creator>` +
       `<dcterms:created xsi:type="dcterms:W3CDTF">${now}</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">${now}</dcterms:modified>` +
       "</cp:coreProperties>"
     );

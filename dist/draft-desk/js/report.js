@@ -85,7 +85,7 @@
 
   // ---------------------------------------------------------------- analysis
   const STATUS = ["fixed", "unsure", "skipped", "open"];
-  const STATUS_LABEL = { fixed: "Revised by the student", unsure: "Marked not sure", skipped: "Left as it was", open: "Not looked at yet" };
+  const STATUS_LABEL = { fixed: "Revised by the writer", unsure: "Marked not sure", skipped: "Left as it was", open: "Not looked at yet" };
   const SCOPE_LABEL = { whole: "the whole piece", selection: "a selected passage", mistake: "one mistake, to have it explained" };
 
   function typeKey(t) {
@@ -371,7 +371,7 @@ mark{background:#ffe9a8;color:inherit;border-radius:2px;padding:0 1px}
         .map((k) => `<i class="s-${k}" style="flex:${byStatus[k]}" title="${esc(STATUS_LABEL[k])}: ${byStatus[k]}"></i>`)
         .join("");
       const legend = STATUS.map((k) => `<li><span class="sw s-${k}"></span>${esc(STATUS_LABEL[k])}: <b>${num(byStatus[k])}</b></li>`).join("");
-      return `<div class="stack" role="img" aria-label="What the student did with each sentence">${bar}</div><ul class="legend">${legend}</ul>`;
+      return `<div class="stack" role="img" aria-label="What the writer did with each sentence">${bar}</div><ul class="legend">${legend}</ul>`;
     }
 
     /* Paragraph strip: one square per paragraph, darker with more mistakes, linking to its detail. */
@@ -407,7 +407,7 @@ mark{background:#ffe9a8;color:inherit;border-radius:2px;padding:0 1px}
           (m, i) => `<div class="mistake"><b>${i + 1}. ${esc(m.type || "Mistake")}</b><dl>${m.words ? `<dt>Words</dt><dd>${esc(m.words)}</dd>` : ""}${m.correction ? `<dt>Correction</dt><dd>${esc(m.correction)}</dd>` : ""}${m.explanation ? `<dt>Why</dt><dd>${esc(m.explanation)}</dd>` : ""}${m.note ? `<dt>Grammar note</dt><dd>${esc(m.note)}</dd>` : ""}</dl></div>`
         )
         .join("");
-      const after = c.status === "fixed" && c.revised ? `<p><b>After, typed by the student:</b></p><div class="quote">${esc(c.revised)}</div>` : "";
+      const after = c.status === "fixed" && c.revised ? `<p><b>After, typed by the writer:</b></p><div class="quote">${esc(c.revised)}</div>` : "";
       return details(`Sentence ${c.n}${tag}<span class="sumline">${esc(short(c.original, 70))}</span>`, `<div class="quote">${highlight(c.original, c.mistakes)}</div>${mist}${after}`);
     }
 
@@ -430,7 +430,7 @@ mark{background:#ffe9a8;color:inherit;border-radius:2px;padding:0 1px}
           )}</div>`;
         })
         .join("");
-      const head = `${esc(r.toolCode)} sentence review, ${date(r.time)}<span class="sumline">${plural(r.mistakes, "mistake")} in ${plural(r.cards.length, "sentence")}${r.checked ? ` of ${num(r.checked)} checked` : ""}${r.version !== null ? `, draft v${r.version}` : ""}${r.setAside ? ", set aside by the student" : ""}</span>`;
+      const head = `${esc(r.toolCode)} sentence review, ${date(r.time)}<span class="sumline">${plural(r.mistakes, "mistake")} in ${plural(r.cards.length, "sentence")}${r.checked ? ` of ${num(r.checked)} checked` : ""}${r.version !== null ? `, draft v${r.version}` : ""}${r.setAside ? ", set aside by the writer" : ""}</span>`;
       const focus = (r.firstFocus ? `<p><b>First focus:</b> ${esc(r.firstFocus)}</p>` : "") + (r.meaning ? `<p><b>Most affects meaning:</b> ${esc(r.meaning)}</p>` : "");
       return details(head, focus + (paraHtml || `<p class="empty">No mistakes were found in this review.</p>`), isLatest);
     }
@@ -445,17 +445,17 @@ mark{background:#ffe9a8;color:inherit;border-radius:2px;padding:0 1px}
     }
 
     function feedbackBlock(f) {
-      const kind = f.kind === "summary" ? "AI summary of the conversation" : "Tutor feedback";
+      const kind = f.kind === "summary" ? "AI summary of the conversation" : "Coach feedback";
       const head = `${esc(f.toolCode)} ${esc(f.toolTitle)}, ${date(f.time)}<span class="sumline">${esc(kind)}${f.version !== null ? `, on draft v${f.version}` : ""}</span>${f.rewriteFlag ? `<span class="tag">reworded sentences noted</span>` : ""}`;
       const sum = f.summary
-        ? `<p class="lead">Short summary the tutor gave at the end of its reply${f.summary.edited ? " (edited by the student)" : ""}:</p>${summaryHtml(f.summary)}`
+        ? `<p class="lead">Short summary the coach gave at the end of its reply${f.summary.edited ? " (edited by the writer)" : ""}:</p>${summaryHtml(f.summary)}`
         : f.preview
           ? `<p class="lead">Opening of the reply:</p><p>${esc(f.preview)}</p>`
           : "";
       const what = `<p class="meta">Sent: ${esc(SCOPE_LABEL[f.scope] || "text from the draft")}${f.words ? ` (${plural(f.words, "word")})` : ""}. How: ${via(f.via)}.</p>`;
-      const student = f.studentTurn ? details("The student's reply to the tutor before this", quote(f.studentTurn)) : "";
+      const student = f.studentTurn ? details("The writer's reply to the coach before this", quote(f.studentTurn)) : "";
       const flag = f.rewriteFlag
-        ? `<p class="meta">Draft Desk noticed that this reply seemed to contain reworded versions of ${plural(f.rewriteFlag, "of the student's sentences", "of the student's sentences")}. Every change to the draft is still typed by the student.</p>`
+        ? `<p class="meta">Writing Doctor noticed that this reply seemed to contain reworded versions of ${plural(f.rewriteFlag, "of the writer's sentences", "of the writer's sentences")}. Every change to the draft is still typed by the writer.</p>`
         : "";
       const full = f.text ? details("Read the whole reply", `<div class="fb">${C.renderFeedbackHtml(f.text)}</div>`) : "";
       return details(head, what + sum + flag + student + full);
@@ -475,7 +475,7 @@ mark{background:#ffe9a8;color:inherit;border-radius:2px;padding:0 1px}
     function timeline(m) {
       const items = [];
       for (const v of m.versions) if (v.key !== "now") items.push({ time: v.time, what: `Saved ${v.key}${v.note ? ": " + v.note : ""}`, tool: "", extra: `${num(v.words)} words` });
-      for (const s of m.sent) items.push({ time: s.time, what: `Asked the tutor about ${SCOPE_LABEL[s.scope] || "text"}`, tool: `${s.toolCode} ${s.toolTitle}`, extra: `${num(s.words)} words${s.version !== null ? ", v" + s.version : ""}`, text: s.text, settings: s.settings, via: s.via });
+      for (const s of m.sent) items.push({ time: s.time, what: `Asked the coach about ${SCOPE_LABEL[s.scope] || "text"}`, tool: `${s.toolCode} ${s.toolTitle}`, extra: `${num(s.words)} words${s.version !== null ? ", v" + s.version : ""}`, text: s.text, settings: s.settings, via: s.via });
       for (const f of m.feedback) items.push({ time: f.time, what: f.kind === "sentence_review" ? "Sentence review came back" : f.kind === "summary" ? "Conversation summary came back" : "Feedback came back", tool: `${f.toolCode} ${f.toolTitle}`, extra: f.via ? "direct" : "pasted" });
       for (const r of m.revisions || []) items.push({ time: r.time, what: "Revised a sentence", tool: "", extra: "" });
       for (const r of m.rewrites) items.push({ time: r.time, what: r.status === "rewritten" ? "Rewrote a paragraph beside the original" : r.status === "kept" ? "Kept a paragraph as it was" : "Marked a paragraph rewrite not sure", tool: "", extra: "" });
@@ -501,10 +501,10 @@ mark{background:#ffe9a8;color:inherit;border-radius:2px;padding:0 1px}
       const tiles = [
         tile(num(m.wordsNow), "words now", m.versions.length > 1 ? `${delta >= 0 ? "+" : "−"}${num(Math.abs(delta))} since ${esc(m.versions[0].key)}` : ""),
         tile(num(m.savedVersions), m.savedVersions === 1 ? "version saved" : "versions saved"),
-        tile(num(m.sent.length), m.sent.length === 1 ? "question to the tutor" : "questions to the tutor", m.tools.length ? `${plural(m.tools.length, "tool")}` : ""),
+        tile(num(m.sent.length), m.sent.length === 1 ? "question to the coach" : "questions to the coach", m.tools.length ? `${plural(m.tools.length, "tool")}` : ""),
         tile(num(m.feedback.length), m.feedback.length === 1 ? "reply" : "replies", m.summaries ? `${num(m.summaries)} with a short summary` : ""),
         m.reviews.length ? tile(num(m.mistakeCount), "mistakes found", `in ${plural(m.sentencesWithMistakes, "sentence")}, ${plural(m.reviews.length, "review")}`) : "",
-        m.reviews.length ? tile(`${num(m.byStatus.fixed)}<small style="display:inline;font-size:1rem"> of ${num(fixedOf)}</small>`, "sentences revised by the student") : "",
+        m.reviews.length ? tile(`${num(m.byStatus.fixed)}<small style="display:inline;font-size:1rem"> of ${num(fixedOf)}</small>`, "sentences revised by the writer") : "",
         m.rewrites.length ? tile(num(m.rewrites.filter((r) => r.status === "rewritten").length), "paragraphs rewritten beside the original") : "",
       ].join("");
 
@@ -528,9 +528,9 @@ mark{background:#ffe9a8;color:inherit;border-radius:2px;padding:0 1px}
         add(
           "mistakes",
           "Mistakes found in sentence reviews",
-          `<p class="lead">From ${plural(m.reviews.length, "sentence review")} (${esc(r.toolCode)}). The tutor named each mistake and explained it; any revised sentence was typed by the student. Open a paragraph, then a sentence, for the detail.</p>` +
+          `<p class="lead">From ${plural(m.reviews.length, "sentence review")} (${esc(r.toolCode)}). The coach named each mistake and explained it; any revised sentence was typed by the writer. Open a paragraph, then a sentence, for the detail.</p>` +
             `<div class="grid2"><div class="chart"><h3>Mistakes by type</h3>${m.byType.length ? hbars(m.byType, "Mistakes by type") : `<p class="empty">None found.</p>`}</div>` +
-            `<div class="chart"><h3>What the student did</h3>${statusChart(m.byStatus) || `<p class="empty">No sentences to act on.</p>`}</div></div>` +
+            `<div class="chart"><h3>What the writer did</h3>${statusChart(m.byStatus) || `<p class="empty">No sentences to act on.</p>`}</div></div>` +
             (m.byParagraph.length ? `<div class="chart" style="margin-top:14px"><h3>Mistakes in each paragraph (latest review, ${date(r.time)})</h3>${paragraphStrip(m.byParagraph, r.id)}<p class="meta">Darker squares have more mistakes. Select one to go to it.</p></div>` : "") +
             `<h3>Each review</h3>` +
             m.reviews
@@ -564,8 +564,8 @@ mark{background:#ffe9a8;color:inherit;border-radius:2px;padding:0 1px}
           : "";
         add(
           "feedback",
-          "Feedback from the tutor",
-          `<p class="lead">Every reply the student saved, grouped by tool, newest first.</p>${summaryNote}${standing}` +
+          "Feedback from the coach",
+          `<p class="lead">Every reply the writer saved, grouped by tool, newest first.</p>${summaryNote}${standing}` +
             `<table><thead><tr><th>Tool</th><th class="num">Asked</th><th class="num">Replies</th></tr></thead><tbody>${m.tools
               .map((t) => `<tr><td><b>${esc(t.code)}</b> ${esc(t.title)}</td><td class="num">${num(t.sends)}</td><td class="num">${num(t.replies)}</td></tr>`)
               .join("")}</tbody></table>` +
@@ -579,7 +579,7 @@ mark{background:#ffe9a8;color:inherit;border-radius:2px;padding:0 1px}
         add(
           "rewrites",
           "Paragraphs rewritten beside the original",
-          `<p class="lead">The student rewrote these paragraphs in their own words, with the original beside them.</p>` +
+          `<p class="lead">The writer rewrote these paragraphs in their own words, with the original beside them.</p>` +
             m.rewrites
               .map((r) =>
                 details(
@@ -591,11 +591,11 @@ mark{background:#ffe9a8;color:inherit;border-radius:2px;padding:0 1px}
         );
       }
 
-      add("timeline", "Every step", `<p class="lead">Everything recorded for this draft, in time order. Open "What was sent" to see the exact text the tutor saw.</p>${timeline(m)}`);
+      add("timeline", "Every step", `<p class="lead">Everything recorded for this draft, in time order. Open "What was sent" to see the exact text the coach saw.</p>${timeline(m)}`);
 
       const how = m.direct
-        ? "Some questions were sent by Draft Desk to an AI service the student chose; others were copied into the student's own AI chat."
-        : "The student copied each question into their own AI chat and pasted the reply back.";
+        ? "Some questions were sent by Writing Doctor to an AI service the writer chose; others were copied into the writer's own AI chat."
+        : "The writer copied each question into their own AI chat and pasted the reply back.";
       const title = `Analysis report: ${m.title}`;
       return (
         '<!DOCTYPE html>\n<html lang="en-GB"' + (info.theme === "dark" || info.theme === "light" ? ` data-theme="${info.theme}"` : "") + '>\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
@@ -603,12 +603,12 @@ mark{background:#ffe9a8;color:inherit;border-radius:2px;padding:0 1px}
         `<header><h1>${esc(title)}</h1>` +
         (metaBits.length ? `<p class="meta">${metaBits.map(esc).join(" · ")}</p>` : "") +
         (dates ? `<p class="meta">${esc(dates)}</p>` : "") +
-        (m.practice ? `<div class="note practice">This is a practice draft: made-up writing that came with Draft Desk, not the student's own work.</div>` : "") +
+        (m.practice ? `<div class="note practice">This is a practice draft: made-up writing that came with Writing Doctor, not the writer's own work.</div>` : "") +
         `<div class="tiles">${tiles}</div>` +
-        `<div class="note">Made with Draft Desk, a writing tutor that teaches rather than writes. ${esc(how)} Draft Desk never puts AI text into the draft: every word of it was typed by the student. This report is built from what Draft Desk saved on the student's computer; nothing was sent anywhere to make it.</div>` +
+        `<div class="note">Made with Writing Doctor, a writing coach that teaches rather than writes. ${esc(how)} Writing Doctor never puts AI text into the draft: every word of it was typed by the writer. This report is built from what Writing Doctor saved on the writer's computer; nothing was sent anywhere to make it.</div>` +
         `<nav class="toc" aria-label="Sections">${toc.join("")}</nav></header>\n` +
         sec.join("\n") +
-        `\n<p class="foot">Saved from Draft Desk${info.appVersion ? " " + esc(info.appVersion) : ""}${info.promptVersion ? `, app prompts v${esc(info.promptVersion)}` : ""}, on ${date(info.now || new Date().toISOString())}. Open any row marked ▸ for more detail; printing shows everything.</p>\n</body>\n</html>\n`
+        `\n<p class="foot">Saved from Writing Doctor${info.appVersion ? " " + esc(info.appVersion) : ""}${info.promptVersion ? `, app prompts v${esc(info.promptVersion)}` : ""}, on ${date(info.now || new Date().toISOString())}. Open any row marked ▸ for more detail; printing shows everything.</p>\n</body>\n</html>\n`
       );
     };
   }

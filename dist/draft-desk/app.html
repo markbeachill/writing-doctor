@@ -30,9 +30,9 @@
     <button class="dd-btn" id="dd-help-btn" type="button" data-icon="help" aria-haspopup="menu" aria-expanded="false" aria-controls="dd-help-menu" title="How to use Writing Doctor, and About (F1 opens the guide)">Help &#9662;</button>
     <div class="dd-menu" id="dd-help-menu" role="menu" aria-label="Help" hidden>
       <a role="menuitem" id="dd-guide-link" href="guide.html" target="_blank" rel="noopener">How to use Writing Doctor <kbd>F1</kbd></a>
-      <button type="button" role="menuitem" id="dd-check-open">Update information</button>
+      <button type="button" role="menuitem" id="dd-check-open">Check for new versions</button>
       <div class="dd-ctx-sep" role="separator"></div>
-      <button type="button" role="menuitem" data-label="about-app" id="dd-about-open">About Writing Doctor</button>
+      <button type="button" role="menuitem" id="dd-about-open">About Writing Doctor</button>
     </div>
   </div>
   <button class="dd-btn dd-btn-quiet" id="dd-settings-btn" type="button" aria-haspopup="dialog" data-icon="gear" title="Settings for all your drafts">Settings</button>
@@ -231,7 +231,7 @@
 
   <div class="dd-splitter" id="dd-splitter" role="separator" tabindex="0" aria-orientation="vertical" aria-controls="dd-draft-pane" aria-label="Resize the draft and coach panels" aria-valuemin="25" aria-valuemax="75" aria-valuenow="55" title="Drag to resize. Arrow keys also work; double-click to reset."></div>
 
-  <section class="dd-pane dd-side" aria-label="Writing coach">
+  <section class="dd-pane dd-side" aria-label="Coach">
     <div class="dd-panel" role="tabpanel" id="dd-panel-ask" aria-labelledby="dd-tab-ask" hidden>
       <div class="dd-head dd-head-ask"><strong>Writing checks</strong><span>Choose one check. You make every revision.</span></div>
       <ol class="dd-stepper" id="dd-stepper" aria-label="Steps">
@@ -289,7 +289,7 @@
           <div class="dd-send">
             <button class="dd-btn dd-btn-primary" id="dd-send-direct" type="button" hidden>Send to AI</button>
             <button class="dd-btn dd-btn-primary" id="dd-copy-open" type="button">Copy and open ChatGPT</button>
-            <button class="dd-btn" data-label="copy" id="dd-copy" type="button">Copy prompt</button>
+            <button class="dd-btn" id="dd-copy" type="button">Copy prompt</button>
             <button class="dd-btn" id="dd-download-prompt" type="button">Save prompt as a file</button>
           </div>
           <p class="dd-status" id="dd-send-status" role="status" aria-live="polite"></p>
@@ -454,7 +454,7 @@
         <h2>Project</h2>
         <p class="dd-small">The project or client this draft belongs to. The Drafts page can sort and show your drafts by project. It is not sent to the coach.</p>
         <label class="dd-block">Project
-          <input id="dd-project" type="text" maxlength="80" list="dd-project-names" placeholder="For example, History module 2"/>
+          <input id="dd-project" type="text" maxlength="80" list="dd-project-names" placeholder="For example, Board papers"/>
         </label>
       </section>
       <section class="dd-sheet-section">
@@ -499,7 +499,7 @@
           </label>
         </div>
         <label class="dd-block">What are you worried about? <span class="dd-small">(optional)</span>
-          <input id="dd-focus" type="text" maxlength="200" placeholder="For example, I'm not sure my argument is clear"/>
+          <input id="dd-focus" type="text" maxlength="200" placeholder="For example, I'm not sure the request is clear"/>
         </label>
         <label class="dd-block">Document brief <span class="dd-small">(optional: the coach uses it as context and does not review it)</span>
           <textarea id="dd-brief" rows="4" placeholder="Paste the question or brief."></textarea>
@@ -547,10 +547,10 @@
       <form class="dd-newdraft" id="dd-newdraft" hidden>
         <h2>New draft</h2>
         <label class="dd-block">Title
-          <input id="dd-new-title" type="text" maxlength="120" placeholder="For example, Essay 2: attendance and timetables"/>
+          <input id="dd-new-title" type="text" maxlength="120" placeholder="For example, Briefing for department heads"/>
         </label>
         <label class="dd-block">Project <span class="dd-small">(optional: the project or client this draft belongs to)</span>
-          <input id="dd-new-project" type="text" maxlength="80" list="dd-project-names" placeholder="For example, History module 2"/>
+          <input id="dd-new-project" type="text" maxlength="80" list="dd-project-names" placeholder="For example, Board papers"/>
         </label>
         <label class="dd-block">Paste the text you are working on <span class="dd-small">(optional: you can also start with an empty page)</span>
           <textarea id="dd-new-text" rows="10" placeholder="Paste your writing here, or leave this empty."></textarea>
@@ -564,7 +564,7 @@
         <p class="dd-small">Pasted text is saved as version v0 of the new draft.</p>
         <section class="dd-practice" id="dd-new-practice" aria-labelledby="dd-practice-heading">
           <h3 id="dd-practice-heading">Or start from a practice draft</h3>
-          <p class="dd-small">Try a fictional workplace document before sharing any of your own writing.</p>
+          <p class="dd-small">Try a fictional workplace document before sharing any of your own writing. Try a writing check on one before you send your own work: it is not anyone's real work, so you can send it to any AI. Each says what a good coach should notice, so you can check the coach afterwards.</p>
           <div class="dd-practice-list" id="dd-practice-list"></div>
         </section>
       </form>
@@ -747,7 +747,7 @@
         <p class="dd-status" id="dd-api-msg" role="status" aria-live="polite"></p>
       </div>
 
-      <p class="dd-note" id="dd-ai-safety" hidden>With sign-in or an API key, Writing Doctor sends your writing and settings to that AI service, under its terms and privacy policy, and any cost is charged to your account there. These options are meant for adults, or for younger writers with a parent's or guardian's agreement. Follow your course rules on AI use. If a request fails, you can always copy the prompt into a chat instead.</p>
+      <p class="dd-note" id="dd-ai-safety" hidden>With sign-in or an API key, Writing Doctor sends your writing and settings to that AI service, under its terms and privacy policy, and any cost is charged to your account there. These options are meant for adults. Follow your organisation’s rules on AI use. If a request fails, you can always copy the prompt into a chat instead.</p>
     </section>
     <section class="dd-sheet-section dd-set-group" id="dd-set-defaults" data-feature="set-defaults">
       <h2>Defaults for every draft</h2>
@@ -812,7 +812,7 @@
   </div>
 </div>
 
-<!-- The analysis report: one page about this draft, for the writer or a colleague. Shown in a frame
+<!-- The analysis report: one page about this draft, for the student or a teacher. Shown in a frame
      with no scripts; Print and Save as a web page (the same page as one .html file). -->
 <div class="dd-overlay" id="dd-report" hidden>
   <div class="dd-sheet dd-report-sheet" role="dialog" aria-modal="true" aria-labelledby="dd-report-heading">
@@ -828,11 +828,11 @@
   </div>
 </div>
 
-<!-- About Writing Doctor (Help > About): version, new versions, what's new and what it is made with. -->
+<!-- About Draft Desk (Help > About): version, new versions, what's new and what it is made with. -->
 <div class="dd-overlay" id="dd-about" hidden>
   <div class="dd-sheet dd-about" role="dialog" aria-modal="true" aria-labelledby="dd-about-heading">
     <div class="dd-sheet-head">
-      <h1 data-label="about-app" id="dd-about-heading">About Writing Doctor</h1>
+      <h1 id="dd-about-heading">About Writing Doctor</h1>
       <span class="dd-bar-gap"></span>
       <button class="dd-btn dd-btn-primary" data-close type="button">Close</button>
     </div>
@@ -844,13 +844,13 @@
     <section class="dd-sheet-section">
       <h2>New versions</h2>
       <div class="dd-check-row">
-        <button class="dd-btn" id="dd-check-btn" type="button" title="Ask GitHub, where Writing Doctor is published, for the newest version">Update information</button>
+        <button class="dd-btn" id="dd-check-btn" type="button" title="Ask GitHub, where Writing Doctor is published, for the newest version">Check for new versions</button>
         <p class="dd-small" id="dd-check-line" aria-live="polite" hidden><span id="dd-check-text"></span> <a id="dd-check-link" href="https://markbeachill.github.io/writing-doctor/#desktop" target="_blank" rel="noopener" hidden>Download it from the website</a></p>
       </div>
     </section>
     <section class="dd-sheet-section">
       <h2>What&rsquo;s new</h2>
-      <p>Each writing check now keeps its name from selection through feedback.</p>
+      <div class="dd-about-changes" data-dd-changes></div>
     </section>
     <section class="dd-sheet-section">
       <h2>Made with</h2>
@@ -858,9 +858,9 @@
         <li><strong>CodeMirror 6</strong>, Marijn Haverbeke and others: the editor. MIT licence.</li>
         <li><strong>Atkinson Hyperlegible Next</strong>, Braille Institute of America: the easy-to-read font. SIL Open Font License 1.1.</li>
         <li data-desktop-only hidden><strong>Electron</strong> and <strong>electron-builder</strong>: the desktop app and its installers. MIT licence.</li>
-        <li>The coach prompts come from <strong>TutorPrompts</strong> by Mark Beachill.</li>
+        <li>The writing checks come from the <strong>TutorPrompts</strong> by Mark Beachill.</li>
       </ul>
-      <p class="dd-small"><a href="https://markbeachill.github.io/writing-doctor/" target="_blank" rel="noopener">Writing Doctor website</a> · <a href="guide.html" target="_blank" rel="noopener">How to use Writing Doctor</a> · <a href="https://github.com/markbeachill/tutorprompts" target="_blank" rel="noopener">Source on GitHub</a></p>
+      <p class="dd-small"><a href="https://markbeachill.github.io/writing-doctor/" target="_blank" rel="noopener">Writing Doctor website</a> · <a href="guide.html" target="_blank" rel="noopener">How to use Writing Doctor</a> · <a href="https://github.com/markbeachill/writing-doctor" target="_blank" rel="noopener">Source on GitHub</a></p>
     </section>
   </div>
 </div>
@@ -897,6 +897,7 @@
 <script src="js/icons.js"></script>
 <script src="js/product-labels.js"></script>
 <script src="js/catalogue.js"></script>
+<script src="js/identity.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
