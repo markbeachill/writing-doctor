@@ -86,9 +86,11 @@
 
   /* The levels a draft can be written for (Options, and the default in Settings). A draft
      stores the id; "" means "use my default". The prompt gets the label and the line on how
-     to pitch the feedback (LEVEL fill-in). Ages make the school levels clear outside the UK. */
+     to pitch the feedback (LEVEL fill-in). `about` is shown to the student; `pitch`, where a
+     level has one, is the fuller line sent to the AI in its place. Ages make the school levels clear outside the UK. */
   const LEVELS = [
-    { id: "gcse", label: "School, age 14 to 16 (GCSE)", about: "Plain words, two or three main points only." },
+    { id: "gcse", label: "School, age 14 to 16 (GCSE)", about: "Plain words, two or three main points only.",
+      pitch: "Plain words. Give only the two or three points that matter most, even where the tool asks for more: shorten its tables, lists and questions to fit. Do not ask for citations unless the brief does. In Find My Mistakes, still list every mistake." },
     { id: "alevel", label: "School, age 16 to 18 (A level)", about: "Argument and evidence, with terms explained." },
     { id: "university", label: "University", about: "Academic writing: sources, referencing, argument." },
     { id: "postgraduate", label: "Postgraduate", about: "Independent, critical, subject-specific writing." },
@@ -125,7 +127,7 @@
      level is passed on as it is. */
   function levelLine(v) {
     const l = LEVELS.find((x) => x.id === levelId(v));
-    return l ? `${l.label}. Pitch the feedback for this level: ${l.about}` : String(v || "");
+    return l ? `${l.label}. Pitch the feedback for this level: ${l.pitch || l.about}` : String(v || "");
   }
 
   /* Turn the student's settings and chosen writing into fill-in values. */
