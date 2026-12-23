@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: markbeachill/tutorprompts
-          ref: 14594e701ff0f7b0b69b1acc0ee4df3e6a1e7ee3
+          ref: 17596a0c7ee7a95446d6565130b44a23699599b3
           path: upstream
       - uses: actions/setup-node@v4
         with:
