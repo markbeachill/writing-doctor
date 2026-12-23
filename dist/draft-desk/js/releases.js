@@ -9,14 +9,17 @@
 // - date: "14 December 2026"; changes: one line each, saying what the student can now do.
 window.DraftDeskReleases = [
   {
-    "version": "0.28.0",
-    "tag": "desktop-v0.28.0",
-    "date": "22 December 2026",
+    "version": "0.29.0",
+    "tag": "desktop-v0.29.0",
+    "date": "23 December 2026",
     "minor": false,
-    "headline": "Clearer teaching examples",
+    "headline": "Hear the coach's feedback read aloud",
     "changes": [
-      "The writing coach now picks made-up examples that are less like your own sentence, so the thinking stays with you.",
-      "Replies now tell you to go back to Writing Doctor. They used to say Draft Desk, the editor it is built from."
+      "Every reply under Feedback has a Play button that reads it to you. Press Pause to stop, and Play to carry on.",
+      "Settings has a Read aloud section, near the top, for the voice, the speed, and downloading or removing the voice that runs on your computer.",
+      "Choose a voice opens a box with every type of voice you have: how natural it sounds, how fast it starts and whether your text is sent. Preview a voice before you choose it.",
+      "While a downloaded voice gets ready, Read aloud shows that it is working.",
+      "At the GCSE level, the coach is now asked to keep to the two or three points that matter most. Find mistakes still lists every mistake."
     ]
   }
 ];
