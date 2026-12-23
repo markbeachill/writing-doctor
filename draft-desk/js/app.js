@@ -1160,7 +1160,6 @@
     const was = { draft: reader.playing, feedback: heard.playing };
     if (was.draft) pauseReading();
     pauseFeedback();
-    const windows = /Windows/i.test(navigator.userAgent || "");
     const block = (kind, more) => {
       const k = SP.KINDS[kind];
       return `<section class="dd-voices" data-kind="${kind}">
@@ -1173,12 +1172,7 @@
     const d = popup(
       "Choose a voice",
       block("builtin", '<div data-download></div>') +
-        block(
-          "narrator",
-          `<details class="dd-small"><summary>How to add them (free, Windows)</summary>
-          <p>Windows 11 has natural voices for Narrator, but does not offer them to other apps. A free add-on, <a href="https://github.com/gexgd0419/NaturalVoiceSAPIAdapter" target="_blank" rel="noopener">NaturalVoiceSAPIAdapter</a>, makes them available to every app. You install it yourself (ask first on a shared or work computer); it is not part of Writing Doctor. After installing it and adding voices in Narrator's settings, restart Writing Doctor.</p></details>`
-        ) +
-        ["local", "natural", "online"].map((kind) => block(kind)).join("") +
+        ["narrator", "local", "natural", "online"].map((kind) => block(kind)).join("") +
         '<p class="dd-voices-state" data-note role="status"></p>'
     );
     const sample = { name: "", stage: "" }; // the voice being previewed
@@ -1199,7 +1193,7 @@
       if (sample.name === c.name) stopSample();
       else {
         Object.assign(sample, { name: c.name, stage: "" });
-        const spoken = utter(SAMPLE, "", {
+        const spoken = utter(SAMPLE, [], {
           voice: c,
           onStage: (stage) => {
             sample.stage = stage;
@@ -1225,10 +1219,10 @@
       for (const sec of d.querySelectorAll("[data-kind]")) {
         const kind = sec.dataset.kind;
         const list = all.filter((c) => c.kind === kind);
-        // Not there, but can be added: the voice to download, and on Windows the Narrator voices.
-        const add = kind === "builtin" ? BV.supported : kind === "narrator" && windows;
+        // Not there, but can be added: the voice to download.
+        const add = kind === "builtin" && BV.supported;
         sec.hidden = !list.length && !add;
-        const more = sec.querySelector("[data-download], details");
+        const more = sec.querySelector("[data-download]");
         if (more) more.hidden = !!list.length;
         const to = SP.sentTo(kind, list);
         sec.querySelector("[data-sent]").textContent = to ? `Not private: your text goes to ${to}` : "Private: stays on this computer";
@@ -1324,8 +1318,10 @@
   }
 
   /* Read one sentence with the chosen voice, for the draft or for feedback: only one of them
-     is ever heard. With the built-in voice, the next sentence is made meanwhile. Returns false
+     is ever heard. next: the sentences after it (up to AHEAD), which the built-in voice makes
+     meanwhile, so that one slow sentence does not stop the reading. Returns false
      when this browser has no voice. */
+  const AHEAD = 4;
   function utter(say, next, { voice, onStage, done, failed }) {
     const token = ++reader.token;
     const live = () => token === reader.token;
@@ -1333,9 +1329,8 @@
     const v = voice || readVoice();
     if (v && v.kind === "builtin") {
       const opts = { voice: v.id, rate: readSettings().rate };
-      const h = BV.speak(say, { ...opts, onStage: (stage) => live() && onStage(stage) });
+      const h = BV.speak(say, { ...opts, ahead: next, onStage: (stage) => live() && onStage(stage) });
       reader.handle = h;
-      if (next) BV.prefetch(next, opts);
       h.done.then(
         () => live() && done(),
         (err) => {
@@ -1391,7 +1386,7 @@
     reader.playing = true;
     markReading();
     readerNote();
-    const spoken = utter(say, i < reader.last ? reader.list[i + 1].say : "", {
+    const spoken = utter(say, reader.list.slice(i + 1, Math.min(i + AHEAD, reader.last) + 1).map((u) => u.say), {
       onStage: (stage) => (stage === "playing" ? endWait() : showWait(stage, say)),
       done: () => reader.playing && speakFrom(i + 1),
       failed: (why) => {
@@ -1504,7 +1499,7 @@
       heard.i = 0;
       return pauseFeedback();
     }
-    const spoken = utter(heard.list[i], heard.list[i + 1], {
+    const spoken = utter(heard.list[i], heard.list.slice(i + 1, i + 1 + AHEAD), {
       onStage: (stage) => {
         heard.stage = stage;
         paintHear();
